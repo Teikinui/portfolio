@@ -46,26 +46,26 @@
 :global(:root[data-theme='dark']) .captureImage { outline-color: oklch(1 0 0 / 0.1); }
 .screenshot:hover .captureToolbar, .screenshot:focus-visible .captureToolbar { background: var(--color-band); }
 .ansible { background: #112236; color: #f1f5fc; border: 1px solid #7995b4; padding: clamp(20px, 3vw, 36px); }
-.ansibleHeader, .ansibleFooter { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 13px; color: #bdcee2; }
-.ansibleHeader { padding-bottom: 20px; border-bottom: 1px solid #56718d; }
-.ansibleFlow { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.2fr); align-items: center; gap: 12px; padding-block: clamp(28px, 5vw, 52px); }
-.ansibleSource, .ansibleTarget { display: grid; align-content: center; gap: 10px; min-height: 158px; padding: 18px; border: 1px solid #7995b4; border-radius: var(--radius-sm); }
-.ansibleFlow strong { font-family: var(--font-heading); font-size: clamp(18px, 2vw, 24px); font-weight: 600; line-height: 1.2; }
-.ansibleFlow span, .ansibleFlow small { color: #bdcee2; font-size: 13px; }
-.ansibleArrow { height: 1px; background: #bdcee2; position: relative; }
-.ansibleArrow::after { content: ''; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid #bdcee2; border-right: 1px solid #bdcee2; transform: rotate(45deg); }
-.ansibleServices { display: flex; flex-wrap: wrap; gap: 8px; }
-.ansibleServices span { padding: 5px 8px; border: 1px solid #7995b4; border-radius: 4px; color: #f1f5fc; }
-.ansibleFooter { justify-content: flex-start; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid #56718d; }
-.ansibleFooter strong { color: #f1f5fc; font-weight: 500; margin-left: 12px; }
+.ansibleHeader { margin: 0 0 20px; font-family: var(--font-heading); font-size: clamp(18px, 2vw, 23px); font-weight: 600; line-height: 1.3; }
+.ansibleHost { padding: clamp(18px, 3vw, 26px); border: 1px solid #7995b4; border-radius: var(--radius-md); background: #1b3048; }
+.ansibleHostTitle { display: block; margin-bottom: 20px; font-family: var(--font-heading); font-size: 22px; }
+.ansibleFlow { display: grid; grid-template-columns: minmax(0, .9fr) 42px minmax(0, 1.2fr); gap: 10px; align-items: center; }
+.ansibleSource, .ansibleTarget { display: grid; align-content: start; gap: 8px; min-height: 180px; padding: 18px; border-radius: var(--radius-sm); }
+.ansibleSource { background: #e9e0d1; color: #112236; }
+.ansibleTarget { background: #304b68; color: #f1f5fc; }
+.ansibleSource strong, .ansibleTarget strong { font-family: var(--font-heading); font-size: 18px; line-height: 1.35; }
+.ansibleSource span, .ansibleTarget span { font-size: 15px; line-height: 1.4; }
+.ansibleSource small { margin-top: 12px; font-size: 14px; }
+.ansibleTarget strong { margin-bottom: 6px; }
+.ansibleArrow { position: relative; height: 1px; background: #bdcee2; }
+.ansibleArrow::after { content: ''; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 1px solid #bdcee2; border-right: 1px solid #bdcee2; transform: rotate(45deg); }
 .mobileSchema { display: none; }
 @media (max-width: 700px) {
   .schema { display: none; }
-  .ansibleFlow { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px; }
-  .ansibleSource, .ansibleTarget { min-height: 110px; }
+  .ansibleFlow { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ansibleSource, .ansibleTarget { min-height: 0; }
   .ansibleArrow { width: 1px; height: 28px; margin-left: 24px; }
-  .ansibleArrow::after { right: -4px; top: auto; bottom: 0; transform: rotate(135deg); }
-  .ansibleFooter strong { margin-left: 0; }
+  .ansibleArrow::after { right: -5px; top: auto; bottom: 0; transform: rotate(135deg); }
   .mobileSchema { display: block; padding: 24px 20px; color: var(--diagram-ink); }
   .mobileTitle { margin-bottom: 24px; font-family: var(--font-heading); font-size: 20px; line-height: 1.3; letter-spacing: -.025em; }
   .mobileNode { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--diagram-line); border-radius: var(--radius-sm); font-size: 14px; line-height: 1.5; }

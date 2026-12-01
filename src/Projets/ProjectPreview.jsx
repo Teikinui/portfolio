@@ -103,14 +103,16 @@ function NasPreview() {
 
 function AnsiblePreview() {
   return (
-    <div className={`${styles.frame} ${styles.ansible}`} role="img" aria-label="Schéma de principe : un playbook Ansible configure une VM Debian et ses services Nginx, PHP et MariaDB ; la réponse HTTP et la configuration Nginx sont vérifiées.">
-      <div className={styles.ansibleHeader}><span>Automatisation du serveur</span><span>Schéma de principe</span></div>
-      <div className={styles.ansibleFlow} aria-hidden="true">
-        <div className={styles.ansibleSource}><span>01 / Configuration</span><strong>Playbook Ansible</strong><small>Rôles · inventaire local</small></div>
-        <div className={styles.ansibleArrow} />
-        <div className={styles.ansibleTarget}><span>02 / VM Debian</span><strong>Services configurés</strong><div className={styles.ansibleServices}><span>Nginx</span><span>PHP-FPM</span><span>MariaDB</span></div></div>
+    <div className={`${styles.frame} ${styles.ansible}`} role="img" aria-label="Architecture de la VM Debian : Ansible s’exécute en localhost sur cette VM et configure Nginx, PHP-FPM et MariaDB sur la même machine.">
+      <p className={styles.ansibleHeader}>Automatisation du serveur</p>
+      <div className={styles.ansibleHost} aria-hidden="true">
+        <strong className={styles.ansibleHostTitle}>VM Debian</strong>
+        <div className={styles.ansibleFlow}>
+          <div className={styles.ansibleSource}><strong>Ansible</strong><span>Playbook + rôles</span><span>Cible : localhost</span><small>Configure et vérifie</small></div>
+          <div className={styles.ansibleArrow} />
+          <div className={styles.ansibleTarget}><strong>Services sur cette même VM</strong><span>Nginx</span><span>PHP-FPM</span><span>MariaDB</span></div>
+        </div>
       </div>
-      <div className={styles.ansibleFooter}><span>Vérification</span><strong>nginx -t</strong><strong>HTTP 200 · PHP exécuté</strong></div>
     </div>
   );
 }
