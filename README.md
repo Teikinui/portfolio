@@ -1,6 +1,6 @@
 # Portfolio — Teikinui Decian
 
-Portfolio React/Vite : cinq projets, compétences, parcours, CV et formulaire de contact.
+Portfolio React/Vite : six projets, compétences, parcours, CV et formulaire de contact.
 
 ## Version principale
 
@@ -36,7 +36,7 @@ Playwright utilise Microsoft Edge sur Windows. Ailleurs, installer Chromium avec
 
 ## Fonctionnalités conservées
 
-- Cinq projets et filtres technologiques dans la section Projets.
+- Six projets dans la section Projets.
 - Le bouton Voir mes projets réinitialise les filtres et place le focus sur cette section.
 - CV PDF, liens GitHub/LinkedIn, coordonnées et contenu factuel conservés.
 - Navigation sticky, menu mobile, Échap et retour du focus au bouton.
@@ -54,6 +54,7 @@ Playwright utilise Microsoft Edge sur Windows. Ailleurs, installer Chromium avec
 | NAS personnel et accès distant | Schéma WireGuard dans Docker sur le NAS | Non renseigné |
 | TripTrap | Composition avec les sprites originaux de Tahiti | [projet-jeu-java](https://github.com/Teikinui/projet-jeu-java) |
 | Candidatures | Vraie capture du Kanban avec données fictives isolées | [suivi-alternance](https://github.com/Teikinui/suivi-alternance) |
+| Serveur Debian automatisé avec Ansible | Schéma de principe des rôles et vérifications | Non renseigné |
 
 Les schémas ne prétendent pas montrer un état de production et les aperçus ne sont pas des démos jouables. Aucune donnée de candidature privée n’a été capturée.
 
@@ -63,7 +64,7 @@ Provenance et licences : `public/projects/candidatures/SOURCE.md`, `public/proje
 
 Commandes exécutées : lint et build réussis ; **6 tests Playwright Edge réussis**.
 
-- Deux thèmes aux largeurs 320, 390, 768, 820, 1024 et 1440px : fontes chargées, cinq dossiers présents, absence de débordement horizontal et action principale entièrement dans le premier écran.
+- Deux thèmes aux largeurs 320, 390, 768, 820, 1024 et 1440px : fontes chargées, six dossiers présents, absence de débordement horizontal et action principale entièrement dans le premier écran.
 - Axe WCAG A/AA à 390 et 1440px, dans les deux thèmes : aucune violation détectée dans les états testés. Ce n’est pas une certification exhaustive d’accessibilité.
 - Filtres, réinitialisation, ancre et focus de la section Projets, CV PDF, image agrandie et police locale servis.
 - Un seul portrait dans l’accueil ; une seule capture Candidatures, exclusivement dans son dossier.

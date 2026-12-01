@@ -101,6 +101,20 @@ function NasPreview() {
   );
 }
 
+function AnsiblePreview() {
+  return (
+    <div className={`${styles.frame} ${styles.ansible}`} role="img" aria-label="Schéma de principe : un playbook Ansible configure une VM Debian et ses services Nginx, PHP et MariaDB ; la réponse HTTP et la configuration Nginx sont vérifiées.">
+      <div className={styles.ansibleHeader}><span>Automatisation du serveur</span><span>Schéma de principe</span></div>
+      <div className={styles.ansibleFlow} aria-hidden="true">
+        <div className={styles.ansibleSource}><span>01 / Configuration</span><strong>Playbook Ansible</strong><small>Rôles · inventaire local</small></div>
+        <div className={styles.ansibleArrow} />
+        <div className={styles.ansibleTarget}><span>02 / VM Debian</span><strong>Services configurés</strong><div className={styles.ansibleServices}><span>Nginx</span><span>PHP-FPM</span><span>MariaDB</span></div></div>
+      </div>
+      <div className={styles.ansibleFooter}><span>Vérification</span><strong>nginx -t</strong><strong>HTTP 200 · PHP exécuté</strong></div>
+    </div>
+  );
+}
+
 function CandidaturesPreview() {
   const base = `${import.meta.env.BASE_URL}projects/candidatures/`;
   return (
@@ -125,6 +139,7 @@ export default function ProjectPreview({ project }) {
     case 'nas': return <NasPreview />;
     case 'triptrap': return <TripTrapPreview href={project.github} />;
     case 'candidatures': return <CandidaturesPreview />;
+    case 'ansible': return <AnsiblePreview />;
     default: return null;
   }
 }

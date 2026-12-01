@@ -34,4 +34,11 @@ export const projects = [
     preview: 'candidatures',
     demo: null, github: 'https://github.com/Teikinui/suivi-alternance',
   },
+  {
+    number: '06', title: 'Serveur Debian automatisé avec Ansible',
+    type: 'Projet de formation · Administration système', technologies: ['Ansible', 'Debian', 'Nginx', 'PHP', 'MariaDB'],
+    description: 'Configuration d’une VM Debian avec des rôles Ansible pour le système, Nginx, PHP et MariaDB. Correction de la configuration FastCGI dans le rôle Nginx pour exécuter le PHP sans exposer son code source ; vérification par requêtes HTTP et nginx -t.',
+    preview: 'ansible',
+    demo: null, github: null,
+  },
 ];

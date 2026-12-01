@@ -5,7 +5,7 @@ import styles from './Competences.module.css';
 const categories = [
   { title: 'Développement', number: '01', skills: [
     { title: 'Web & programmation', text: 'HTML, CSS, JavaScript, React, Python, Java.' },
-    { title: 'Automatisation', text: 'PowerShell, Bash, Rundeck, n8n. Déploiement de scripts et d’applications via Intune.' },
+    { title: 'Automatisation', text: 'Ansible, PowerShell, Bash, Rundeck, n8n, Intune.' },
     { title: 'Outils de développement', text: 'Git, Forgejo.' },
   ] },
   { title: 'Cloud, systèmes & sécurité', number: '02', skills: [
