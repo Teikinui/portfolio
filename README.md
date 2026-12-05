@@ -4,14 +4,14 @@ Portfolio React/Vite : six projets, compétences, parcours, CV et formulaire de 
 
 ## Version principale
 
-**Studio technique beige et bleu.** Version issue de `modification-design`, validée par l’utilisateur pour fusion et publication sur le site principal. Le choix a été confirmé par l’utilisateur ; l’identité ocre/verte et la navigation latérale ont été écartées.
+**Studio technique sombre et bleu.** Portfolio React/Vite centré sur des réalisations techniques concrètes et une lecture accessible.
 
-- Papier beige dominant, encre marine, grandes régions bleues pour les compétences et le contact.
+- Fond bleu nuit, surfaces ardoise et accent cyan pour une hiérarchie nette.
 - Titres Manrope locaux, corps DM Sans et navigation horizontale.
 - Accueil simple : grand titre, portrait réel, présentation et boutons. Aucun aperçu de projet dans l’accueil ; Candidatures reste dans la section Projets.
 - Dossiers alternant descriptions et grands visuels ; Candidatures en pleine largeur.
 - Schémas techniques verticaux sur téléphone, plutôt que libellés SVG trop réduits.
-- Thème clair initial sans préférence enregistrée ; préférence claire/sombre persistante. L’accueil reste beige dans les deux modes.
+- Deux variantes sombres persistantes, sans dominante beige ; l’accent cyan reste lisible dans les deux modes.
 
 Le système effectivement construit est documenté dans `DESIGN.md` et `.impeccable/design.json`. Le contrat de cette proposition est dans `.impeccable/surfaces/portfolio.md`. Le remplacement de DESIGN.md sur cette branche a été autorisé par l’utilisateur.
 
@@ -58,7 +58,7 @@ Playwright utilise Microsoft Edge sur Windows. Ailleurs, installer Chromium avec
 
 Les schémas ne prétendent pas montrer un état de production et les aperçus ne sont pas des démos jouables. Aucune donnée de candidature privée n’a été capturée.
 
-Provenance et licences : `public/projects/candidatures/SOURCE.md`, `public/projects/triptrap/SOURCE.md`, `public/projects/infrastructure/SOURCE.md` et `public/fonts/SOURCE.md`. Portrait et CV utilisateur préexistants conservés.
+Provenance et licences : `public/projects/triptrap/SOURCE.md`, `public/projects/infrastructure/SOURCE.md` et `public/fonts/SOURCE.md`. Portrait et CV utilisateur préexistants conservés.
 
 ## Vérifications de cette proposition
 

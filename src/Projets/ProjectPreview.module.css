@@ -1,7 +1,7 @@
 .frame { display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: var(--radius-md); text-decoration: none; }
 .frame:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; }
 /* Palette du job board source ; la vue est illustrative, pas une capture. */
-.jobboard { --job-ink: #1e140e; --job-muted: #6b3e22; --job-accent: #a4501f; --job-paper: #fbf5ee; --job-surface: #fffdf9; --job-line: #dcc9b6; background: var(--job-paper); color: var(--job-ink); border: 1px solid var(--job-line); }
+.jobboard { --job-ink: #edf4ff; --job-muted: #a9bad3; --job-accent: #69d7ff; --job-paper: #111c2f; --job-surface: #192941; --job-line: #3b506c; background: var(--job-paper); color: var(--job-ink); border: 1px solid var(--job-line); }
 .browserBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--job-line); }
 .brand { font-family: var(--font-heading); font-size: 23px; line-height: 1; letter-spacing: -.04em; }
 .browserBar > span:last-child { display: inline-flex; align-items: center; gap: 8px; color: var(--job-muted); font-size: 13px; }
@@ -9,7 +9,7 @@
 .boardTitle { font-family: var(--font-heading); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.025em; margin-bottom: 16px; }
 .search { display: flex; align-items: center; gap: 10px; border: 1px solid var(--job-line); background: var(--job-surface); border-radius: 4px; padding: 10px 12px; font-size: 13px; color: var(--job-muted); margin-bottom: 12px; }
 .offer { display: grid; grid-template-columns: 32px minmax(0, 1fr) 18px; gap: 12px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--job-line); }
-.initial { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #f1e3d1; color: var(--job-accent); font-size: 15px; }
+.initial { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #243b5a; color: var(--job-accent); font-size: 15px; }
 .offer strong { display: block; font-size: 14px; font-weight: 500; line-height: 1.4; }
 .offer div > span { display: block; font-size: 13px; line-height: 1.5; color: var(--job-muted); margin-top: 4px; }
 .offer > svg { color: var(--job-accent); }
@@ -37,7 +37,7 @@
 .nasHost { fill: #163a3e; stroke: var(--diagram-line); stroke-width: 1.6; }
 .hostDivider { stroke: #507b77; }
 .container { fill: #102c30; stroke: #507b77; }
-.wireguard { fill: #f4f1e9; }
+.wireguard { fill: #d9e7f5; }
 .wireguardLabel { fill: #142139; font-size: 17px; font-weight: 500; }
 .screenshot { background: var(--color-surface); color: var(--color-ink); }
 .captureToolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; font-size: 13px; line-height: 1.5; color: var(--color-muted); transition: background-color 150ms var(--ease); }
@@ -51,7 +51,7 @@
 .ansibleHostTitle { display: block; margin-bottom: 20px; font-family: var(--font-heading); font-size: 22px; }
 .ansibleFlow { display: grid; grid-template-columns: minmax(0, .9fr) 42px minmax(0, 1.2fr); gap: 10px; align-items: center; }
 .ansibleSource, .ansibleTarget { display: grid; align-content: start; gap: 8px; min-height: 180px; padding: 18px; border-radius: var(--radius-sm); }
-.ansibleSource { background: #e9e0d1; color: #112236; }
+.ansibleSource { background: #243b5a; color: #edf4ff; }
 .ansibleTarget { background: #304b68; color: #f1f5fc; }
 .ansibleSource strong, .ansibleTarget strong { font-family: var(--font-heading); font-size: 18px; line-height: 1.35; }
 .ansibleSource span, .ansibleTarget span { font-size: 15px; line-height: 1.4; }
@@ -78,7 +78,7 @@
   .mobileHost { padding: 16px; border: 1px solid var(--diagram-line); border-radius: var(--radius-md); }
   .mobileHost > strong { display: block; margin-bottom: 16px; font-family: var(--font-heading); font-size: 16px; }
   .mobileHost .mobileNode { border: 0; padding: 0; }
-  .mobileWireguard { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 8px; border-radius: var(--radius-sm); background: #f4f1e9; color: #142139; font-size: 14px; }
+  .mobileWireguard { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 8px; border-radius: var(--radius-sm); background: #d9e7f5; color: #142139; font-size: 14px; }
 }
 @media (max-width: 600px) { .captureToolbar { padding-inline: 16px; } }
 @media (max-width: 375px) { .board, .browserBar { padding-inline: 16px; } .offer { gap: 8px; } }
