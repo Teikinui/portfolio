@@ -1,20 +1,20 @@
 .hero {
-  --color-accent: #204f9d;
-  --color-button: #174687;
-  --color-button-ink: #fffaf1;
-  --color-line: #c9c1b3;
-  --color-band: #e9e0d1;
-  --color-surface: #fffaf1;
-  --color-ink: #17365f;
-  --color-muted: #526078;
+  --color-accent: #69d7ff;
+  --color-button: #69d7ff;
+  --color-button-ink: #07121e;
+  --color-line: #3b506c;
+  --color-band: #192941;
+  --color-surface: #111c2f;
+  --color-ink: #edf4ff;
+  --color-muted: #a9bad3;
   color: var(--color-ink);
-  background: #f3ede2;
-  color-scheme: light;
+  background: #0b1220;
+  color-scheme: dark;
 }
 .cover { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: clamp(32px, 6vw, 88px); row-gap: 40px; padding-block: clamp(40px, 5vw, 72px) 32px; }
 .introduction { min-width: 0; align-self: center; }
 .cover h1 { margin: 0; max-width: 19ch; font-size: clamp(42px, 5.8vw, 84px); line-height: 1.04; }
-.cover h1 span { color: #3569ab; }
+.cover h1 span { color: #79e1ff; }
 .portrait { grid-column: 2; grid-row: 1; margin: 0; align-self: end; }
 .portrait img { width: 100%; height: auto; border-radius: 6px; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px; }
 .portrait figcaption { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; line-height: 1.5; }
@@ -22,7 +22,7 @@
 .portrait figcaption > span { font-size: 13px; color: var(--color-muted); }
 .copy { grid-column: 1 / -1; min-width: 0; max-width: 75ch; }
 .availability { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.availability > span { flex: 0 0 7px; height: 7px; background: #174687; border-radius: 50%; }
+.availability > span { flex: 0 0 7px; height: 7px; background: #69d7ff; border-radius: 50%; }
 .description { margin: 0; font-size: 16px; line-height: 1.75; text-wrap: pretty; color: var(--color-muted); }
 .socials { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px; font-size: 14px; }
 .socials a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }

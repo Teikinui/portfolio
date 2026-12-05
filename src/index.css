@@ -34,23 +34,23 @@
   --radius-lg: 18px;
   --nav-height: 80px;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --color-paper: #f3ede2;
-  --color-surface: #fffaf1;
-  --color-band: #e9e0d1;
-  --color-ink: #17365f;
-  --color-muted: #526078;
-  --color-accent: #204f9d;
-  --color-line: #c9c1b3;
-  --color-button: #174687;
-  --color-button-ink: #fffaf1;
-  --color-glass: #f3ede2;
-  --color-brand: #174687;
-  --color-brand-deep: #112f5b;
-  --color-brand-ink: #fffaf1;
-  --color-brand-muted: #d0def4;
-  --color-status: #325a30;
-  --color-error: #a83226;
-  color-scheme: light;
+  --color-paper: #0b1220;
+  --color-surface: #111c2f;
+  --color-band: #192941;
+  --color-ink: #edf4ff;
+  --color-muted: #a9bad3;
+  --color-accent: #69d7ff;
+  --color-line: #3b506c;
+  --color-button: #69d7ff;
+  --color-button-ink: #07121e;
+  --color-glass: #0b1220;
+  --color-brand: #69d7ff;
+  --color-brand-deep: #07121e;
+  --color-brand-ink: #edf4ff;
+  --color-brand-muted: #bad1e8;
+  --color-status: #8de0b0;
+  --color-error: #ff9f9f;
+  color-scheme: dark;
   font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-paper);
@@ -61,18 +61,18 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-paper: #0e1c30;
-  --color-surface: #172941;
-  --color-band: #213752;
-  --color-ink: #f3ede2;
-  --color-muted: #b8c7df;
-  --color-accent: #b2ceff;
-  --color-line: #4b5e79;
-  --color-button: #dce8ff;
-  --color-button-ink: #15365f;
-  --color-glass: #0e1c30;
-  --color-status: #bfd8b3;
-  --color-error: #ffb9ac;
+  --color-paper: #070d18;
+  --color-surface: #0e192b;
+  --color-band: #16263d;
+  --color-ink: #f4f8ff;
+  --color-muted: #b4c6df;
+  --color-accent: #79e1ff;
+  --color-line: #405775;
+  --color-button: #79e1ff;
+  --color-button-ink: #06101d;
+  --color-glass: #070d18;
+  --color-status: #98e5b7;
+  --color-error: #ffaaaa;
 }
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 24px); scrollbar-color: var(--color-line) var(--color-paper); }
@@ -93,7 +93,7 @@ p { text-wrap: pretty; }
 input, textarea { caret-color: var(--color-accent); scroll-margin-top: calc(var(--nav-height) + 24px); }
 img { display: block; max-width: 100%; height: auto; }
 svg { flex-shrink: 0; vertical-align: middle; }
-::selection { color: #fffaf1; background: #174687; }
+::selection { color: #06101d; background: #79e1ff; }
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; }
 section[tabindex='-1']:focus, main[tabindex='-1']:focus, article[tabindex='-1']:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

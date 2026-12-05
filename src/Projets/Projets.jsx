@@ -6,7 +6,7 @@ import ProjectPreview from './ProjectPreview';
 
 function ProjectCard({ project }) {
   return (
-    <article tabIndex={-1} id={`projet-${project.number}`} className={`${styles.project} ${project.preview === 'candidatures' ? styles.featured : ''}`} aria-labelledby={`projet-${project.number}-title`}>
+    <article tabIndex={-1} id={`projet-${project.number}`} className={styles.project} aria-labelledby={`projet-${project.number}-title`}>
       <div className={styles.content}>
         <h3 id={`projet-${project.number}-title`}>{project.title}</h3>
         <p className={styles.type}>{project.type}</p>

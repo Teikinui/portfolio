@@ -18,7 +18,7 @@ Présenter les projets, compétences, expériences et formations de Teikinui, do
 
 - React 19, Vite, React Router, CSS Modules, Framer Motion existants ; pas de remplacement de stack.
 - Publication GitHub Pages sur `/portfolio/`, anciennes routes redirigées vers les sections.
-- Navigation sticky, menu mobile, filtres technologiques, thèmes clair/sombre persistants (clair initial sur la proposition beige/bleu), réduction des animations et navigation clavier à conserver.
+- Navigation sticky, menu mobile, thèmes sombre/bleu nuit persistants, réduction des animations et navigation clavier à conserver.
 - Le formulaire valide les champs puis prépare un lien `mailto:`. Aucun backend d’envoi ; ne pas présenter un message prêt comme envoyé.
 - Textes, liens existants et cinq projets à conserver. Aucune expérience, qualification, entreprise ou performance à inventer.
 - Version Studio technique validée par l’utilisateur pour publication principale : vérifier, commiter et pousser main, publier avec npm run deploy, puis contrôler les assets servis.
@@ -27,7 +27,7 @@ Présenter les projets, compétences, expériences et formations de Teikinui, do
 
 Teikinui Decian, étudiant en Master of Science Cloud à EPITECH Paris. Conserver le nom de l’établissement et le parcours exacts ; ne pas fabriquer de logo officiel, d’agrément ou de partenariat. Voix française, concrète et professionnelle. L’utilisateur demande une refonte de tout le site avec Impeccable et make-interfaces-feel-better.
 
-Préférence explicite : beige et bleu. La proposition Studio technique a été choisie : beige clair dominant, bleu profond, grands titres, projets visuels et navigation haute sans rail latéral. L’identité ocre/verte précédente a été rejetée.
+Préférence explicite : design sombre et bleu cyan. Le Studio technique conserve les grands titres, les projets visuels et la navigation haute sans rail latéral. L’identité ocre/verte précédente a été rejetée.
 
 ## Evidence on Hand
 

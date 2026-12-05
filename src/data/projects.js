@@ -28,14 +28,7 @@ export const projects = [
     demo: null, github: 'https://github.com/Teikinui/projet-jeu-java',
   },
   {
-    number: '05', title: 'Candidatures — suivi d’alternance',
-    type: 'Application personnelle · Auto-hébergement', technologies: ['React', 'Express', 'SQLite', 'Docker'],
-    description: 'Application auto-hébergée pour organiser les candidatures en Kanban ou en tableau, suivre les relances et consulter les statistiques. Les données sont conservées dans SQLite, avec export CSV/JSON et déploiement Docker. La capture présente des candidatures fictives dans une instance locale isolée.',
-    preview: 'candidatures',
-    demo: null, github: 'https://github.com/Teikinui/suivi-alternance',
-  },
-  {
-    number: '06', title: 'Serveur Debian automatisé avec Ansible',
+    number: '05', title: 'Serveur Debian automatisé avec Ansible',
     type: 'Projet de formation · Administration système', technologies: ['Ansible', 'Debian', 'Nginx', 'PHP', 'MariaDB'],
     description: 'Configuration d’une VM Debian avec des rôles Ansible pour le système, Nginx, PHP et MariaDB. Correction de la configuration FastCGI dans le rôle Nginx pour exécuter le PHP sans exposer son code source ; vérification par requêtes HTTP et nginx -t.',
     preview: 'ansible',

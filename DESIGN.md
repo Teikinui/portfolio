@@ -1,22 +1,22 @@
 ---
 name: Portfolio — Studio technique
-description: Papier beige, bleu profond et réalisations techniques concrètes.
+description: Fond bleu nuit, surfaces ardoise et réalisations techniques concrètes.
 colors:
   blue: "#174687"
   navy: "#112f5b"
-  beige: "#f3ede2"
-  ivory: "#fffaf1"
-  band: "#e9e0d1"
-  ink: "#17365f"
-  muted: "#526078"
-  accent: "#204f9d"
-  line: "#c9c1b3"
-  dark-paper: "#0e1c30"
-  dark-surface: "#172941"
-  dark-ink: "#f3ede2"
-  dark-muted: "#b8c7df"
-  dark-accent: "#b2ceff"
-  dark-line: "#4b5e79"
+  paper: "#0b1220"
+  surface: "#111c2f"
+  band: "#192941"
+  ink: "#edf4ff"
+  muted: "#a9bad3"
+  accent: "#69d7ff"
+  line: "#3b506c"
+  dark-paper: "#070d18"
+  dark-surface: "#0e192b"
+  dark-ink: "#f4f8ff"
+  dark-muted: "#b4c6df"
+  dark-accent: "#79e1ff"
+  dark-line: "#405775"
 typography:
   display:
     fontFamily: "Manrope, sans-serif"
@@ -52,8 +52,8 @@ spacing:
   section: "clamp(64px, 7vw, 112px)"
 components:
   button-primary:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.ivory}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.sm}"
     padding: "12px 20px"
     height: "48px"
@@ -63,8 +63,8 @@ components:
     rounded: "{rounded.sm}"
     padding: "12px 20px"
   input:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.ivory}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
     padding: "12px 16px"
     height: "48px"
 ---
@@ -75,10 +75,10 @@ components:
 
 **Creative North Star: "Studio technique"**
 
-Un papier beige dominant et une encre marine, avec de grandes régions bleues pour les passages techniques. La typographie porte la structure ; les visuels montrent les réalisations, pas une interface de contrôle fictive. Le thème clair est initial sans préférence enregistrée ; le thème sombre conserve les contrastes et le papier beige de l’accueil.
+Un fond bleu nuit, des surfaces ardoise et un accent cyan structurent les passages techniques. La typographie porte la structure ; les visuels montrent les réalisations, pas une interface de contrôle fictive. Les deux variantes restent sombres et conservent des contrastes accessibles.
 
 **Key Characteristics:**
-- Beige dominant et bleu profond.
+- Bleu nuit dominant et cyan lumineux.
 - Grands titres sans-serif, navigation horizontale.
 - Réalisations visuelles, espacements généreux et densité variable.
 - États explicites et mouvements mesurés.
@@ -91,7 +91,7 @@ Le bleu des actions et le marine des grandes régions techniques structurent la 
 
 ### Neutral
 
-Le beige constitue le sol, l’ivoire sépare les surfaces, l’encre marine reste lisible sur les deux. Dans le thème sombre, les surfaces deviennent bleutées et les textes ivoire. Les régions bleues conservent leurs couleurs propres dans les deux thèmes.
+Le bleu nuit constitue le sol, les surfaces ardoise séparent les niveaux, et l’encre claire reste lisible partout. Le cyan signale les actions et les liens. Les visuels de projets conservent leurs couleurs et leur provenance.
 
 **The Evidence Rule.** Les captures, sprites et schémas gardent leurs couleurs et leur provenance. Ne pas recolorer artificiellement un projet pour le faire entrer dans la palette.
 
@@ -148,7 +148,7 @@ Capture Candidatures agrandissable, uniquement dans la section Projets, avec cha
 ## Do's and Don'ts
 
 ### Do:
-- **Do** garder le beige dominant et employer le bleu à l’échelle de régions entières.
+- **Do** garder le bleu nuit dominant et employer le cyan à l’échelle de régions entières.
 - **Do** conserver des visuels réels ou explicitement illustratifs.
 - **Do** vérifier les deux thèmes, le clavier et les petits écrans.
 
