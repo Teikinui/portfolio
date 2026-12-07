@@ -1,10 +1,6 @@
 import { portfolio } from './content/portfolio'
 import './App.css'
 
-function Panel({ label, children, className = '' }) {
-  return <section className={`panel ${className}`}><div className="panel-label">{label}</div>{children}</section>
-}
-
 function App() {
   return (
     <main>
