@@ -19,7 +19,7 @@ function App() {
         </div>
         <aside className="profile-panel" aria-label="Profil de Teikinui Decian">
           <div className="panel-top"><span>PROFILE_CARD</span><span>ONLINE</span></div>
-          <div className="portrait" role="img" aria-label="Portrait de Teikinui Decian à ajouter"><span>TD</span><small>PHOTO / À AJOUTER</small></div>
+          <div className="portrait"><img src="/assets/photo-profil.webp" alt="Portrait de Teikinui Decian" /><small>PROFIL / TEIKINUI DECIAN</small></div>
           <div className="profile-name"><strong>{portfolio.name}</strong><span>{portfolio.role}</span></div>
           <div className="profile-meta"><span>LOC</span><b>{portfolio.location}</b><span>AVAILABILITY</span><b>{portfolio.availability}</b></div>
         </aside>
