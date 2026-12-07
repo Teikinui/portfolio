@@ -7,12 +7,12 @@ function App() {
       <nav className="topbar" aria-label="Navigation principale">
         <a className="brand" href="#top">TD<span>/cloud</span></a>
         <div className="nav-links"><a href="#experience">Parcours</a><a href="#projects">Projets</a><a href="#contact">Contact</a></div>
-        <a className="status-chip" href={portfolio.links.email}><i /> Disponible</a>
+        <a className="status-chip" href={portfolio.links.email}><i /> Disponible dès janvier 2027</a>
       </nav>
 
       <div id="top" className="shell-grid">
         <div className="hero-copy">
-          <p className="eyebrow"><span>SYS://PROFILE</span> · 01.01</p>
+          <p className="eyebrow"><span>Profil professionnel</span> · Architecte cloud</p>
           <h1>{portfolio.headline}</h1>
           <p className="hero-intro">{portfolio.intro}</p>
           <div className="hero-actions"><a className="button primary" href={portfolio.links.email}>Me contacter <span>↗</span></a><a className="text-link" href="#projects">Voir les systèmes ↓</a></div>
