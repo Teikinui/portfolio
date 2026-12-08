@@ -91,9 +91,9 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <div class="nav__links">
+          <a href="#competences">Compétences</a>
           <a href="#parcours">Parcours</a>
           <a href="#projets">Projets</a>
-          <a href="#competences">Compétences</a>
           <a href={cvUrl} download>CV</a>
         </div>
         <a class="btn btn--solid btn--sm nav__mail" href={mailto} aria-label="Écrire un e-mail à Teikinui Decian">
@@ -157,6 +157,21 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
       </div>
     </section>
 
+    <section class="section" id="competences" aria-labelledby="competences-t">
+      <div class="wrap">
+        <div class="grid section__head">
+          <h2 class="h2" id="competences-t">Compétences</h2>
+          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets.</p>
+        </div>
+        {stack.map((s) => (
+          <div class="grid skill">
+            <h3 class="skill__group">{s.group}</h3>
+            <ul class="skill__items">{s.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <section class="section" id="parcours" aria-labelledby="parcours-t">
       <div class="wrap">
         <div class="grid section__head">
@@ -215,21 +230,6 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
             </article>
           );
         })}
-      </div>
-    </section>
-
-    <section class="section" id="competences" aria-labelledby="competences-t">
-      <div class="wrap">
-        <div class="grid section__head">
-          <h2 class="h2" id="competences-t">Compétences</h2>
-          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets.</p>
-        </div>
-        {stack.map((s) => (
-          <div class="grid skill">
-            <h3 class="skill__group">{s.group}</h3>
-            <ul class="skill__items">{s.items.map((it) => <li>{it}</li>)}</ul>
-          </div>
-        ))}
       </div>
     </section>
 
