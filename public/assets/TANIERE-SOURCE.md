@@ -1,0 +1,5 @@
+# Capture de Tanière Jobboard
+
+Source : dépôt public du projet d’équipe https://github.com/Teikinui/projet-jobboard, commit `b1e5102f460941ed3c56d7506bc3f14f0726c9c2`. Lien confirmé dans l’ancien portfolio (`src/data/projects.js`) ; ne pas confondre avec `suivi-alternance`.
+
+`/assets/taniere-jobboard-desktop.png` et `/assets/taniere-jobboard-mobile.png` sont des **captures réelles du frontend React lancé localement**, prises avec le navigateur Orca aux formats 900 × 550 et 390 × 550. Le dépôt ne fournit pas de démo publique. Pour afficher l’interface et ses états non connectés sans lancer de base ni d’authentification, les réponses de l’API de liste ont été simulées localement avec les intitulés, entreprises, lieux et contrats du fichier de démonstration `backend/sql/seed.sql` ; la date d’affichage `01/01/2026` et le total sont des données de démonstration de la capture, **pas** des preuves d’offres actives. Aucun compte, secret, numéro de téléphone ni donnée de candidature n’apparaît dans les captures. Ne pas présenter ces captures comme une production ou comme un backend réel connecté.
