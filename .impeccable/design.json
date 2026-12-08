@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:45:00Z",
+  "title": "Design System: Teikinui Decian — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "night-ground": { "role": "neutral", "displayName": "Night Ground", "tonalRamp": ["#050506", "#0b0c0e", "#111215", "#1b1c1f", "#2a2b2e", "#46464a", "#77767a", "#b6b5b2"] },
+      "bone-ink": { "role": "neutral", "displayName": "Bone Ink", "tonalRamp": ["#2b2b29", "#4a4a47", "#6c6b67", "#8d8c88", "#a3a29c", "#c4c3be", "#ecebe6", "#f7f6f2"] },
+      "ash-ink": { "role": "neutral", "displayName": "Ash Ink" },
+      "dust-ink": { "role": "neutral", "displayName": "Dust Ink" },
+      "paper-ground": { "role": "neutral", "displayName": "Paper Ground", "tonalRamp": ["#c9c8c2", "#d8d7d1", "#e7e6e0", "#efeee9", "#f4f3ef", "#f8f7f4", "#fbfbf9", "#ffffff"] },
+      "carbon-ink": { "role": "neutral", "displayName": "Carbon Ink" },
+      "graphite-ink": { "role": "neutral", "displayName": "Graphite Ink" },
+      "pencil-ink": { "role": "neutral", "displayName": "Pencil Ink" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titre du profil et appel de contact, deux lignes, la seconde en encre secondaire." },
+      "headline": { "displayName": "Headline", "purpose": "Titres des scènes du film et des sections." },
+      "title": { "displayName": "Title", "purpose": "Postes, projets, diplômes." },
+      "lede": { "displayName": "Lede", "purpose": "Paragraphe d'une scène." },
+      "body": { "displayName": "Body", "purpose": "Texte courant." },
+      "label": { "displayName": "Label", "purpose": "Données mesurées uniquement : heures, dates, index, temps de chargement." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Révélations de titres, remplissage des boutons." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Bascule de thème (0.6s)." },
+      { "name": "film-morph", "value": "lerp 1 - exp(-dt * 3.2)", "purpose": "Passage d'une formation de particules à la suivante, avec paliers entre scènes." }
+    ],
+    "breakpoints": [
+      { "name": "nav-compact", "value": "960px" },
+      { "name": "single-column", "value": "860px" },
+      { "name": "film-narrow", "value": "760px" },
+      { "name": "brand-short", "value": "560px" },
+      { "name": "mail-short", "value": "400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton plein",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Action principale : e-mail dans l'en-tête, CV au contact.",
+      "html": "<a class=\"ds-btn ds-btn--solid\" href=\"#\">Écrire un e-mail <svg viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 10 10 4M5 4h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></a>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgb(236 235 230 / 0.24); font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; color: #ecebe6; background: transparent; overflow: hidden; isolation: isolate; text-decoration: none; transition: color .4s cubic-bezier(.16,1,.3,1), border-color .4s; } .ds-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ecebe6; transform: scale(.2); opacity: 0; transition: transform .55s cubic-bezier(.16,1,.3,1), opacity .3s; } .ds-btn:hover { color: #0b0c0e; } .ds-btn:hover::before { transform: none; opacity: 1; } .ds-btn--solid { background: #ecebe6; color: #0b0c0e; border-color: #ecebe6; } .ds-btn--solid::before { background: #0b0c0e; } .ds-btn--solid:hover { color: #ecebe6; } .ds-btn:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Liens secondaires (LinkedIn, GitHub).",
+      "html": "<a class=\"ds-btn\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgb(236 235 230 / 0.24); font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; color: #ecebe6; background: transparent; text-decoration: none; transition: background .4s, color .4s; } .ds-btn:hover { background: #ecebe6; color: #0b0c0e; } .ds-btn:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+    },
+    {
+      "name": "Pastille Suivant",
+      "kind": "custom",
+      "refersTo": "button-next",
+      "description": "Seule forme arrondie : avance d'une scène dans le film.",
+      "html": "<button class=\"ds-next\"><span class=\"ds-idx\">02</span> Suivant — Accès</button>",
+      "css": ".ds-next { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgb(236 235 230 / 0.24); background: #0b0c0e; color: #ecebe6; font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; cursor: pointer; transition: border-color .4s; } .ds-next:hover { border-color: #ecebe6; } .ds-idx { font: 420 0.6875rem 'Geist Mono Variable', monospace; letter-spacing: .06em; color: #87867f; } .ds-next:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+    },
+    {
+      "name": "Bande de télémétrie",
+      "kind": "custom",
+      "description": "Données réelles sur un filet pleine largeur, en bas du film.",
+      "html": "<div class=\"ds-hud\"><span>01 / 04</span><span>Paris <b>17:40</b></span><span>Papeete <b>06:40</b></span><span>Dispo <b>janv. 2027</b></span></div>",
+      "css": ".ds-hud { display: flex; gap: 24px; padding-top: 14px; border-top: 1px solid rgb(236 235 230 / 0.11); font: 420 0.6875rem 'Geist Mono Variable', monospace; letter-spacing: .06em; text-transform: uppercase; color: #87867f; white-space: nowrap; } .ds-hud b { color: #a3a29c; font-weight: 450; }"
+    },
+    {
+      "name": "Nœud de schéma",
+      "kind": "custom",
+      "description": "Boîte d'un schéma de projet, tracée sur le fond de la page.",
+      "html": "<svg class=\"ds-dg\" viewBox=\"0 0 260 40\" width=\"260\" height=\"40\"><path d=\"M88 20 H160\" class=\"ds-edge\"/><rect x=\"8\" y=\"6\" width=\"80\" height=\"28\" rx=\"2\" class=\"ds-node\"/><text x=\"48\" y=\"20.5\">Playbook</text><rect x=\"160\" y=\"6\" width=\"80\" height=\"28\" rx=\"2\" class=\"ds-node ds-node--key\"/><text x=\"200\" y=\"20.5\">Debian</text></svg>",
+      "css": ".ds-edge { fill: none; stroke: rgb(236 235 230 / 0.24); } .ds-node { fill: #0b0c0e; stroke: rgb(236 235 230 / 0.24); } .ds-node--key { stroke: #ecebe6; } .ds-dg text { fill: #ecebe6; font: 420 12.5px 'Host Grotesk Variable', sans-serif; text-anchor: middle; dominant-baseline: central; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le champ éclairé",
+    "overview": "Une seule matière, la lumière d'un nuage de points, raconte le travail : un champ ondulant se resserre en porte d'accès, puis en grille de serveurs, puis en pile d'infrastructure. Tout le reste de la page se tient en retrait de ce film : encre sur fond, filets d'un pixel, typographie légère, aucune couleur d'accent. L'emphase vient de la lumière et de la graisse, jamais d'une teinte.\n\nLa densité est éditoriale : de grandes marges, une grille de 12 colonnes, des sections séparées par des filets plutôt que par des boîtes. Le mouvement est lent et continu (ondes, flux de particules, paquets le long des schémas) ; rien ne rebondit, rien ne clignote sans mesurer quelque chose de réel.",
+    "keyCharacteristics": [
+      "Monochrome strict, deux thèmes symétriques (nuit / papier) avec bascule.",
+      "Un seul objet WebGL, piloté par le défilement, avec des paliers entre les scènes.",
+      "Host Grotesk en graisse 300 pour l'affichage, mono réservée aux données mesurées.",
+      "Formes à angles nets (2px) ; la seule pastille est « Suivant ».",
+      "Des schémas dessinés en traits fins sur le fond même de la page, sans carte."
+    ],
+    "rules": [
+      { "name": "The No-Accent Rule", "body": "Aucune couleur d'accent, nulle part. Si quelque chose doit ressortir, il gagne de la lumière (encre plus claire) ou de la graisse, pas une teinte.", "section": "colors" },
+      { "name": "The Two-Grounds Rule", "body": "Chaque valeur existe dans les deux thèmes ; un ajout qui ne fonctionne que dans l'un des deux n'est pas terminé.", "section": "colors" },
+      { "name": "The Measured-Mono Rule", "body": "La mono est réservée aux valeurs mesurées ou datées. Elle ne sert jamais de costume « technique » ni d'étiquette au-dessus d'un titre.", "section": "typography" },
+      { "name": "The Light-Weight Rule", "body": "L'affichage reste à 300 ; l'emphase dans un paragraphe passe à 420 et à l'encre principale, jamais au gras.", "section": "typography" },
+      { "name": "The Flat-Page Rule", "body": "Rien ne se soulève au-dessus du fond : ni carte, ni panneau surélevé, ni ombre portée.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do tirer chaque titre de scène d'un fait réel du CV (chiffre, outil, employeur).",
+      "Do garder la mono pour les heures, dates, index et temps de chargement.",
+      "Do séparer par des filets d'un pixel plutôt que par des fonds ou des boîtes.",
+      "Do tester chaque ajout dans les deux thèmes et sous 400px."
+    ],
+    "donts": [
+      "Don't ajouter une couleur d'accent, un dégradé de texte ou une lueur.",
+      "Don't utiliser des cartes, des pilules ou des panneaux surélevés (seule exception : la pastille « Suivant »).",
+      "Don't poser une étiquette ou une date au-dessus d'un titre.",
+      "Don't utiliser des glyphes Unicode comme icônes ; les flèches sont des SVG au trait de 1.3."
+    ]
+  }
+}
