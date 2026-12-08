@@ -182,6 +182,7 @@ function buildPackets(svg) {
     const len = path.getTotalLength();
     const trail = document.createElementNS(NS, 'path');
     trail.setAttribute('class', 'dg-trail');
+    trail.setAttribute('d', path.getAttribute('d'));
     const dot = document.createElementNS(NS, 'circle');
     dot.setAttribute('r', '2.6');
     dot.setAttribute('class', 'dg-packet');
@@ -191,20 +192,27 @@ function buildPackets(svg) {
 }
 figs.forEach((fig) => {
   const cache = new Map();
-  const visibleSvg = () => [...fig.querySelectorAll('svg')].find((s) => s.getBoundingClientRect().width > 0);
+  const variants = [...fig.querySelectorAll('.dg')];
   function place(t) {
-    const svg = visibleSvg();
+    const svg = variants.find((variant) => variant.getBoundingClientRect().width > 0);
     if (!svg) return;
-    if (!cache.has(svg)) cache.set(svg, buildPackets(svg));
-    cache.get(svg).forEach((pk) => {
+    if (!cache.has(svg)) cache.set(svg, { packets: buildPackets(svg), scale: 0 });
+    const state = cache.get(svg);
+    const scale = svg.getScreenCTM().a;
+    if (scale > 0 && scale !== state.scale) {
+      // Les tirets suivent les unités du tracé ; seule l’épaisseur reste fixe à l’écran.
+      svg.style.setProperty('--dg-trail-width', String(1.25 / scale));
+      state.scale = scale;
+    }
+    state.packets.forEach((pk) => {
       const u = (t * pk.speed + pk.offset) % 1;
       const d = u * pk.len;
       const pt = pk.path.getPointAtLength(d);
       pk.dot.setAttribute('cx', pt.x);
       pk.dot.setAttribute('cy', pt.y);
       const tailLen = Math.min(d, 34);
-      const a = pk.path.getPointAtLength(d - tailLen);
-      pk.trail.setAttribute('d', `M${a.x},${a.y} L${pt.x},${pt.y}`);
+      pk.trail.setAttribute('stroke-dasharray', `${tailLen} ${pk.len}`);
+      pk.trail.setAttribute('stroke-dashoffset', tailLen - d);
       const fade = Math.min(u / 0.08, (1 - u) / 0.08, 1);
       pk.dot.style.opacity = fade;
       pk.trail.style.opacity = fade * 0.55;
