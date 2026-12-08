@@ -5,7 +5,7 @@ export const person = {
   role: 'apprenti architecte cloud',
   email: 'teikinui.decian@gmail.com',
   linkedin: 'https://www.linkedin.com/in/teikinui-decian',
-  github: 'https://github.com/Teikinui',
+  githubRepo: 'https://github.com/Teikinui/portfolio',
   cv: 'cv/CV_Teikinui_DECIAN_Architecte_Cloud.pdf',
 };
 
