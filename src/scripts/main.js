@@ -102,7 +102,7 @@ function setActive(i) {
   if (sceneIdx) sceneIdx.textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
   if (nextBtn) {
     const last = i === N - 1;
-    nextLabel.textContent = last ? 'Voir le parcours' : `Suivant — ${scenes[i + 1].dataset.name}`;
+    nextLabel.textContent = last ? 'Voir les compétences' : `Suivant — ${scenes[i + 1].dataset.name}`;
     if (last) nextIdx.innerHTML = ARROW_DOWN;
     else nextIdx.textContent = String(i + 2).padStart(2, '0');
     nextBtn.classList.toggle('btn--solid', last);
@@ -129,7 +129,7 @@ function update() {
 nextBtn?.addEventListener('click', () => {
   const { top, span } = filmMetrics();
   if (active >= N - 1) {
-    const el = document.querySelector('#parcours');
+    const el = document.querySelector('#competences');
     scrollToY(el.getBoundingClientRect().top + window.scrollY);
   } else {
     scrollToY(top + (span * (active + 1)) / (N - 1));

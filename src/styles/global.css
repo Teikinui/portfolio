@@ -231,7 +231,7 @@ button { font: inherit; color: inherit; }
   position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(to top, var(--bg) 0%, transparent 26%),
-    linear-gradient(to right, color-mix(in srgb, var(--bg) 66%, transparent) 0%, color-mix(in srgb, var(--bg) 22%, transparent) 36%, transparent 52%);
+    linear-gradient(to right, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 52%, transparent) 38%, transparent 62%);
 }
 .film__progress {
   position: absolute; top: calc(var(--header-h) + 4px); left: var(--margin); right: var(--margin);
@@ -265,8 +265,11 @@ button { font: inherit; color: inherit; }
   transition: opacity 0.5s var(--ease), filter 0.5s var(--ease), transform 0.6s var(--ease);
 }
 .scene.is-active .scene__meta { opacity: 1; filter: none; transform: none; transition: opacity 1s var(--ease) 0.3s, filter 1s var(--ease) 0.3s, transform 1.2s var(--ease) 0.3s; }
-.scene .lede { margin-top: clamp(18px, 2.6vh, 28px); max-width: 44ch; color: var(--ink-2); }
-.scene .lede strong { color: var(--ink); font-weight: 420; }
+.scene .lede {
+  margin-top: clamp(18px, 2.6vh, 28px); max-width: 44ch; color: var(--ink); font-weight: 380;
+  text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg);
+}
+.scene .lede strong { color: var(--ink); font-weight: 520; }
 .scene .tools { margin-top: 16px; }
 .scene .h2 { font-size: var(--t-display); letter-spacing: -0.038em; line-height: 0.95; }
 
