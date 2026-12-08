@@ -318,7 +318,10 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
 
   return {
     setMorph(v, snap = false) { state.target = v; if (snap) { state.snap = true; material.uniforms.uIntro.value = 1; } },
-    setVisible(v) { state.visible = v && !document.hidden; state.last = 0; },
+    setVisible(v) {
+      const next = v && !document.hidden;
+      if (next !== state.visible) { state.visible = next; state.last = 0; }
+    },
     setTheme,
   };
 }
