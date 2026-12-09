@@ -33,6 +33,8 @@ const vert = /* glsl */ `
   uniform vec2  uOffset;
   uniform float uShift;
   uniform vec2  uPointer;
+  uniform float uPush;
+  uniform float uAspect;
 
   varying float vAlpha;
 
@@ -101,10 +103,19 @@ const vert = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
 
+    // le curseur écarte les points autour de lui (en espace écran, quelle que soit la rotation)
+    vec2 pd = gl_Position.xy / gl_Position.w - uPointer;
+    pd.x *= uAspect;
+    float pr = length(pd);
+    float lift = uPush * smoothstep(0.34, 0.0, pr);
+    vec2 pdir = pd / max(pr, 0.001);
+    pdir.x /= uAspect;
+    gl_Position.xy += pdir * lift * lift * 0.2 * gl_Position.w;
+
     float depth = clamp(1.0 - (-mv.z - 7.0) / 26.0, 0.25, 1.0);
     float near = clamp(1.0 - (-mv.z - 6.0) / 12.0, 0.0, 1.0);
     float fieldNear = (1.0 - k0) * near;
-    gl_PointSize = uSize * uPixel * (0.55 + aRand * 0.9) * (10.0 / -mv.z) * (1.0 + (1.0 - k0) * 0.45 + 1.5 * fieldNear);
+    gl_PointSize = uSize * uPixel * (0.55 + aRand * 0.9) * (10.0 / -mv.z) * (1.0 + (1.0 - k0) * 0.45 + 1.5 * fieldNear) * (1.0 + lift * 0.6);
 
     float streamBoost = (aB.w < 0.5 && fract(aB.x + uTime * 0.035) > 0.555) ? 1.0 : 0.0;
     float fieldBoost = (1.0 + 1.6 * (1.0 - k0)) * mix(1.0, 0.8 + 0.8 * near, 1.0 - k0);
@@ -242,6 +253,8 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
       uOffset: { value: [0, 0] },
       uShift: { value: 0 },
       uPointer: { value: [0, 0] },
+      uPush: { value: 0 },
+      uAspect: { value: 1 },
       uColor: { value: new Color('#ecebe6') },
     },
   });
@@ -250,13 +263,14 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
   points.frustumCulled = false;
   scene.add(points);
 
-  const state = { target: 0, morph: 0, pointer: [0, 0], ptr: [0, 0], running: true, visible: true, t0: performance.now(), last: 0 };
+  const state = { target: 0, morph: 0, pointer: [0, 0], ptr: [0, 0], cursor: [0, 0], push: 0, pushTarget: 0, running: true, visible: true, t0: performance.now(), last: 0 };
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    material.uniforms.uAspect.value = w / h;
     const narrow = w < 760;
     state.narrow = narrow;
     const wide = w / h;
@@ -293,6 +307,13 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
     state.ptr[0] += (state.pointer[0] - state.ptr[0]) * (1 - Math.exp(-dt * 2.5));
     state.ptr[1] += (state.pointer[1] - state.ptr[1]) * (1 - Math.exp(-dt * 2.5));
 
+    // le répulseur suit le curseur avec un léger retard, et s'éteint quand il quitte la page
+    state.cursor[0] += (state.pointer[0] - state.cursor[0]) * (1 - Math.exp(-dt * 12));
+    state.cursor[1] += (state.pointer[1] - state.cursor[1]) * (1 - Math.exp(-dt * 12));
+    state.push += (state.pushTarget - state.push) * (1 - Math.exp(-dt * 6));
+    u.uPointer.value = [state.cursor[0], -state.cursor[1]];
+    u.uPush.value = state.push;
+
     // la caméra tourne doucement autour des formations construites
     const build = Math.min(Math.max(state.morph - 0.6, 0), 2.4);
     const t = u.uTime.value;
@@ -308,10 +329,13 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
   resize();
   window.addEventListener('resize', resize, { passive: true });
   if (!reducedMotion) {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     window.addEventListener('pointermove', (e) => {
       state.pointer[0] = (e.clientX / window.innerWidth) * 2 - 1;
       state.pointer[1] = (e.clientY / window.innerHeight) * 2 - 1;
+      state.pushTarget = fine.matches && e.pointerType === 'mouse' ? 1 : 0;
     }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { state.pushTarget = 0; });
   }
   document.addEventListener('visibilitychange', () => { state.visible = !document.hidden; state.last = 0; });
   requestAnimationFrame(frame);

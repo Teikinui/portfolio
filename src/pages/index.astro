@@ -206,7 +206,7 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
           const views = [['h', layout(p, 'h')], ['v', layout(p, 'v')]];
           const label = `Schéma : ${p.edges.map(([a, b]) => `${p.nodes[a].label} vers ${p.nodes[b].label}`).join(', ')}`;
           return (
-            <article class="grid project">
+            <article class="grid project" data-project={p.id}>
               <div class="project__text">
                 <h3 class="h3">{p.title}</h3>
                 <p class="body">{p.text}</p>

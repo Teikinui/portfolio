@@ -21,6 +21,13 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Tokens de motion : une seule échelle de durées pour tout le site */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-base: 450ms;
+  --m-slow: 800ms;
 }
 
 :root,
@@ -197,7 +204,12 @@ button { font: inherit; color: inherit; }
 .brand span { color: var(--ink-3); font-size: var(--t-sm); }
 .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); }
 .nav__links { display: flex; gap: clamp(14px, 2vw, 28px); font-size: var(--t-sm); }
-.nav__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); transition: color 0.3s; }
+.nav__links a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2);
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 14px) / 0 1px no-repeat;
+  transition: color var(--m-in) var(--ease), background-size var(--m-base) var(--ease);
+}
+.nav__links a:hover, .nav__links a[aria-current='true'] { background-size: 100% 1px; }
 .nav__links a:hover, .nav__links a[aria-current='true'] { color: var(--ink); }
 
 .theme-toggle {
@@ -307,6 +319,19 @@ button { font: inherit; color: inherit; }
 @media (max-width: 600px) { .telemetry .opt { display: none; } }
 @media (max-width: 460px) { .telemetry .opt4 { display: none; } }
 
+/* ───────── Vie : réponses au survol ───────── */
+@media (hover: hover) and (pointer: fine) {
+  .job, .skill, .edu, .project { transition: border-color var(--m-base) var(--ease); }
+  .job:hover, .skill:hover, .edu:hover, .project:hover { border-bottom-color: var(--line-2); }
+  .job__when, .job__org, .skill__items, .edu__place { transition: color var(--m-base) var(--ease); }
+  .job:hover .job__when, .job:hover .job__org { color: var(--ink-2); }
+  .skill:hover .skill__items, .edu:hover .edu__place { color: var(--ink); }
+  .dg-edge, .dg-node rect { transition: stroke var(--m-base) var(--ease); }
+  .project:hover .dg-edge { stroke: var(--ink-3); }
+  .project:hover .dg-node rect { stroke: var(--ink-2); }
+  .project:hover .dg-node--key rect { stroke: var(--ink); }
+}
+
 /* ───────── Sections ───────── */
 .section { position: relative; padding-block: clamp(104px, 17vh, 200px) 0; }
 .section__head { padding-bottom: clamp(40px, 7vh, 80px); border-bottom: 1px solid var(--line); align-items: end; row-gap: 20px; }
@@ -396,8 +421,8 @@ button { font: inherit; color: inherit; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vh, 44px); }
 .contact__photo { grid-column: 10 / -1; }
 .contact__photo figure { aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden; background: var(--bg-raise); }
-.contact__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); transition: filter 1s var(--ease), transform 1.4s var(--ease); }
-.contact__photo figure:hover img { filter: grayscale(0.15); transform: scale(1.03); }
+.contact__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.contact__photo figure:hover img { transform: scale(1.03); }
 .contact__photo p { margin-top: 14px; color: var(--ink-3); font-size: var(--t-sm); max-width: 30ch; }
 @media (max-width: 860px) {
   .contact__main { grid-column: 1 / -1; }
@@ -411,6 +436,49 @@ button { font: inherit; color: inherit; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer a:hover { color: var(--ink); }
 .footer nav { display: flex; gap: 24px; }
+
+/* ───────── Vie : titres, cascade, traits, texte qui s'allume, progression, magnétisme ───────── */
+/* Tout dépend de .life, posé par life.js : sans script ou en mouvement réduit, rien n'est masqué. */
+.life .mw {
+  display: inline-block; vertical-align: top;
+  clip-path: inset(-0.4em -0.3em -0.3em -0.3em);
+}
+.life .mw > span {
+  display: inline-block; transform: translateY(150%);
+  transition: transform var(--m-slow) var(--ease) var(--w, 0ms);
+}
+.life .mw-ready.is-in .mw > span { transform: none; }
+
+.life .rv:not(.is-in) { opacity: 0; }
+.life .rv.is-in { animation: rv-rise var(--m-slow) var(--ease) var(--d, 0ms) backwards; }
+@keyframes rv-rise { from { opacity: 0; transform: translateY(18px); } }
+
+.life .rl { position: relative; border-bottom-color: transparent; }
+.life .rl::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--rule, var(--line));
+  transform-origin: left; transform: scaleX(0);
+  transition: transform 1.1s var(--ease-io), background-color var(--m-base) var(--ease);
+}
+.life .rl.is-in::after { transform: scaleX(1); }
+.life .rv.is-instant { animation: none; }
+.life .is-instant .mw > span, .life .rl.is-instant::after { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .life .job:hover { --rule: var(--line-2); }
+}
+
+.life .lit-ready .lw { color: color-mix(in srgb, var(--ink-2) calc(var(--l, 0) * 100%), var(--ink-3)); }
+
+.page-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+  background: var(--ink); transform-origin: left; transform: scaleX(var(--sp, 0));
+  opacity: 0; transition: opacity 0.5s var(--ease); pointer-events: none;
+}
+.header.is-solid .page-progress { opacity: 0.9; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn, .contact__mail { translate: var(--mx, 0px) var(--my, 0px); }
+}
 
 /* Apparition douce au défilement : uniquement les schémas (pas de fondu générique) */
 .no-webgl .film__canvas { display: none; }
