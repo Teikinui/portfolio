@@ -1,0 +1,71 @@
+.project-traces {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-trace {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.project-tag { position: relative; }
+.project-tag-original { font-weight: inherit; }
+
+.project-tag-overlay {
+  position: absolute;
+  inset: 0 auto auto 0;
+  font-style: inherit;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-tag-overlay::before { content: attr(data-glyphs); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-traces { transition: opacity var(--m-out) var(--ease); }
+
+  [data-project-active] .project-traces {
+    opacity: 1;
+    transition-duration: var(--m-in);
+  }
+
+  [data-project-playing] .project-trace {
+    animation-duration: 3200ms;
+    animation-delay: var(--trace-delay);
+    animation-iteration-count: infinite;
+    animation-timing-function: var(--ease-io);
+  }
+
+  [data-project-playing] .project-trace--draw {
+    animation-name: project-draw;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-project-playing] .project-trace--pulse { animation-name: project-pulse; }
+
+  .project-tag-original, .project-tag-overlay {
+    transition: opacity var(--m-out) var(--ease);
+  }
+
+  [data-scrambling] .project-tag-original { opacity: 0; }
+  [data-scrambling] .project-tag-overlay { opacity: 1; }
+}
+
+@keyframes project-draw {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  4% { opacity: 1; }
+  14% { opacity: 1; stroke-dashoffset: 0; }
+  20%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes project-pulse {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  14%, 100% { opacity: 0; }
+}

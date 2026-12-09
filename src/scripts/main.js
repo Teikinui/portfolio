@@ -1,7 +1,13 @@
 import Lenis from 'lenis';
+import { initLife } from './life.js';
+import { initThread } from './thread.js';
+import { initProjectHover } from './project-hover.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
+initLife({ reduced });
+initThread({ reduced });
+initProjectHover({ reduced });
 
 /* ───────── Thème ───────── */
 const toggle = document.querySelector('[data-theme-toggle]');
@@ -149,11 +155,11 @@ const clocks = document.querySelectorAll('[data-clock]');
 function tick() {
   const now = new Date();
   clocks.forEach((el) => {
-    el.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.clock }).format(now);
+    el.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: el.dataset.clock }).format(now);
   });
 }
 tick();
-setInterval(tick, 10_000);
+setInterval(tick, 1000);
 
 const loadEl = document.querySelector('[data-load]');
 window.addEventListener('load', () => {
@@ -219,10 +225,21 @@ figs.forEach((fig) => {
     });
   }
   if (reduced) { place(0.35); window.addEventListener('resize', () => place(0.35), { passive: true }); return; }
-  let running = false, start = 0, raf = 0;
-  const loop = (now) => { place((now - start) / 1000); raf = requestAnimationFrame(loop); };
+  // le flux accélère quand on survole le projet, puis revient à son rythme
+  let running = false, clock = 0, last = 0, mul = 1, mulTarget = 1, raf = 0;
+  const host = fig.closest('.project') || fig;
+  host.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mulTarget = 3.2; });
+  host.addEventListener('pointerleave', () => { mulTarget = 1; });
+  const loop = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    mul += (mulTarget - mul) * (1 - Math.exp(-dt * 5));
+    clock += dt * mul;
+    place(clock);
+    raf = requestAnimationFrame(loop);
+  };
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; start = performance.now(); raf = requestAnimationFrame(loop); }
+    if (e.isIntersecting && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
     else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
   }, { threshold: 0.15 }).observe(fig);
   place(0.35);
