@@ -1,3 +1,5 @@
+Avant d'inspecter le code, lire `architecture-map.md` ; contexte projet : `C:/Users/teiki/Documents/Obisidian/memoire/Projets/Portfolio/_Projet.md`.
+
 ## Development
 
 When starting the dev server, use background mode:

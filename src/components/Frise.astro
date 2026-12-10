@@ -1,0 +1,87 @@
+---
+// Frise du parcours : deux voies (formation, postes) calculées depuis les dates de `journey`.
+import { journey } from '../data/content.js';
+
+const MONTHS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
+function part(s) {
+  const t = s.trim().toLowerCase().split(/\s+/);
+  const year = t.find((w) => /^\d{4}$/.test(w));
+  const m = t.find((w) => !/^\d{4}$/.test(w));
+  return { year: year ? +year : null, month: m ? MONTHS.findIndex((x) => m.startsWith(x)) : -1 };
+}
+function span(dates) {
+  const [a, b] = dates.split('—').map(part);
+  const ya = a.year ?? b.year; const yb = b.year ?? a.year;
+  const start = ya + (a.month >= 0 ? a.month : 0) / 12;
+  const end = yb + (b.month >= 0 ? b.month + 1 : 12) / 12;
+  return { start, end };
+}
+
+const Y0 = 2022, Y1 = 2030, X0 = 20, X1 = 780, W = 800;
+const px = (t) => X0 + ((t - Y0) / (Y1 - Y0)) * (X1 - X0);
+const CH = 7.8; // largeur moyenne d'un caractère à 16 px (Plex Sans, graisse 500)
+const LANE = { study: 84, work: 190 };
+
+const bars = journey.map((s) => {
+  const { start, end } = span(s.dates);
+  const label = s.kind === 'study' ? (s.title.startsWith('Master') ? s.title : s.title.split(',')[0]) : s.org.replace(' française', '');
+  return { kind: s.kind, label, x: px(start), w: px(end) - px(start), start, end };
+}).sort((a, b) => a.start - b.start);
+
+// étages des libellés des postes : on cherche le premier étage et le premier point d'attache où ni le libellé
+// ni son trait de liaison ne croisent un autre libellé ou un autre trait
+const placed = [];
+[...bars].reverse().filter((b) => b.kind === 'work').forEach((b) => {
+  const len = b.label.length * CH;
+  for (let s = 0; s < 6 && b.stage === undefined; s++) {
+    for (const k of [8, 16, 24, 36, 48]) {
+      const lx = b.x + Math.min(b.w / 2 + 0.01, k);
+      const hit = placed.some((p) => (p.stage === s && lx < p.lx + p.len + 12 && p.lx < lx + len + 12)
+        || (p.stage > s && p.lx > lx - 3 && p.lx < lx + len + 3)
+        || (p.stage < s && lx > p.lx - 3 && lx < p.lx + p.len + 3));
+      if (!hit) { b.stage = s; b.lx = lx; placed.push({ stage: s, lx, len }); break; }
+    }
+  }
+});
+const H = 236 + Math.max(...bars.map((b) => b.stage ?? 0)) * 26 + 14;
+
+const master = bars.find((b) => b.label.startsWith('Master'));
+const altStart = 2027;
+const future = new Date() < new Date(altStart, 0, 1);
+const aria = `Frise chronologique, de 2022 à 2029, sur deux voies, formation et postes. Dans l’ordre : ${bars.map((b) => `${b.label} (${b.kind === 'study' ? 'formation' : 'poste'}, ${Math.floor(b.start)})`).join(', ')}. Alternance dès janvier 2027.`;
+const years = Array.from({ length: Y1 - Y0 }, (_, i) => Y0 + i);
+---
+<div class="frise col" data-scene="frise" data-frise>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
+    <line class="fr-axis" x1={X0} x2={X1} y1="36" y2="36" />
+    {years.map((y) => (
+      <g>
+        <line class="fr-tick" x1={px(y)} x2={px(y)} y1="30" y2="42" />
+        <text class="fr-year" x={px(y) + 4} y="24">{y}</text>
+      </g>
+    ))}
+    <text class="fr-lane fr-lane--study" x={X0} y="68">Formation</text>
+    <text class="fr-lane fr-lane--work" x={X0} y="174">Postes</text>
+    {bars.map((b, i) => {
+      const y = LANE[b.kind];
+      const d = `${(i * 0.55).toFixed(2)}s`;
+      return (
+        <g class={`fr-item fr-item--${b.kind}`} style={`--d:${d}`}>
+          <rect class="fr-bar" x={b.x} y={y} width={b.w} height="26" rx="3" />
+          {b.kind === 'study'
+            ? <text class="fr-in" x={b.x + 12} y={y + 13}>{b.label}</text>
+            : (<>
+                <line class="fr-lead" x1={b.lx} x2={b.lx} y1={y + 26} y2={y + 30 + b.stage * 26} />
+                <text class="fr-out" x={b.lx + 5} y={y + 44 + b.stage * 26}>{b.label}</text>
+              </>)}
+        </g>
+      );
+    })}
+    <g class="fr-now" style={`--d:${(bars.length * 0.55).toFixed(2)}s`} data-state={future ? 'soon' : 'now'}>
+      <line class="fr-lead fr-lead--now" x1={px(altStart)} x2={px(altStart)} y1={LANE.study + 26} y2={LANE.study + 40} />
+      <circle class="fr-halo" cx={px(altStart)} cy={LANE.study + 26} r="7" />
+      <circle class="fr-dot" cx={px(altStart)} cy={LANE.study + 26} r="5" />
+      <text class="fr-out fr-out--now" x={px(altStart) - 8} y={LANE.study + 58} text-anchor="middle">janvier 2027 : alternance <tspan class="fr-when" data-frise-when>{future ? '· à venir' : '· en cours'}</tspan></text>
+    </g>
+  </svg>
+</div>

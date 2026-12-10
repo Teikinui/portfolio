@@ -1,0 +1,119 @@
+/* Le survol habite la piste : chaque escale a sa propre scène, jamais superposée à sa voisine. */
+#competences { position: relative; }
+.skill-flight.col { --v-teal: #35c4c0; --v-green: #44a53e; --v-sand: #e9dca4; --v-white: #f7f6ee; --v-red: #e4474f; z-index: 3; width: 100vw; min-width: 860px; padding: clamp(24px, 4vh, 56px) clamp(28px, 4vw, 72px); display: grid; grid-template-columns: minmax(270px, 31%) minmax(600px, 1fr); column-gap: clamp(16px, 3vw, 56px); align-content: center; overflow: hidden; background: var(--bg); isolation: isolate; }
+.skill-flight.col::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .7; background: radial-gradient(ellipse at 68% 50%, color-mix(in srgb, var(--v-teal, #35c4c0) 16%, var(--bg)) 0, var(--bg) 70%); }
+.skill-flight__copy { position: relative; z-index: 4; align-self: center; max-height: calc(100svh - var(--lane) - 30px); overflow-y: auto; scrollbar-width: thin; padding: 8px 0 42px; }
+.skill-flight__count { font: 600 .8rem var(--mono); letter-spacing: .12em; color: var(--accent); }
+.skill-flight__title { font-size: clamp(2.4rem, 3.8vw, 4.7rem); line-height: 1.02; letter-spacing: -.038em; font-weight: 500; margin: 18px 0 16px; max-width: 12ch; text-wrap: balance; }
+.skill-flight__lead { color: var(--ink-2); font-size: clamp(1rem, 1.2vw, 1.25rem); max-width: 34ch; line-height: 1.45; }
+.skill-flight .skill__items { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; }
+.skill__tool, .skill-flight__actions button, .skill-flight__steps button { cursor: pointer; font: inherit; color: var(--ink); background: color-mix(in srgb, var(--bg) 84%, var(--ink) 16%); border: 1px solid var(--line-2); border-radius: 4px; padding: 7px 10px; transition: background .22s, color .22s, border-color .22s; }
+.skill__tool { font-size: .85rem; }
+.skill__tool:hover, .skill__tool[aria-pressed='true'], .skill-flight__actions button:hover, .skill-flight__actions button[aria-pressed='true'], .skill-flight__steps button:hover { border-color: var(--accent); color: var(--accent); }
+.skill-flight button:focus-visible, .skill-flight a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skill-flight__fact { margin-top: 24px; min-height: 100px; max-width: 40ch; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: .9rem; line-height: 1.4; }
+.skill-flight__fact span { color: var(--accent); font-weight: 600; }
+.skill-flight__fact p { margin: 6px 0 0; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.skill-flight__actions, .skill-flight__steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.skill-flight__actions button { font-size: .85rem; border-color: var(--accent); }
+.skill-flight__steps button { font-size: .75rem; padding: 5px 8px; }
+.skill-flight__feedback { min-height: 2.4em; font-size: .85rem; line-height: 1.35; color: var(--ink-2); margin: 14px 0 0; }
+.skill-flight__stage { position: relative; min-width: 0; width: 100%; height: clamp(460px, 69svh, 680px); align-self: center; overflow: hidden; border: 1px solid var(--line-2); border-radius: 8px; background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--v-teal, #35c4c0) 28%, var(--bg)), var(--bg) 80%); perspective: 900px; }
+.skill-flight__webgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; }
+.skill-flight.has-sk-webgl .skill-flight__corridor, .skill-flight.has-sk-webgl .skill__scene, .skill-flight.has-sk-webgl .skill-flight__plane { visibility: hidden; }
+.skill-flight.has-sk-webgl .skill-flight__stage::before { display: none; }
+.skill-flight.has-sk-webgl .skill__scene .an { animation-play-state: paused !important; }
+.skill-flight__stage::before { content: ''; position: absolute; inset: 12% 0 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 48px, color-mix(in srgb, var(--ink) 6%, transparent) 49px 50px), linear-gradient(0deg, color-mix(in srgb, var(--ink) 12%, transparent), transparent 55%); transform-origin: 50% 100%; transform: rotateX(68deg); }
+.skill-flight__stage--cloud { background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--v-teal, #35c4c0) 25%, var(--bg)), var(--bg) 75%); }
+.skill-flight__stage--conteneurs { background-color: color-mix(in srgb, var(--v-teal, #35c4c0) 7%, var(--bg)); }
+.skill-flight__stage--automatisation { background-color: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.skill-flight__stage--reseaux { background-color: color-mix(in srgb, var(--v-sand, #e9dca4) 9%, var(--bg)); }
+.skill-flight__stage--systemes { background-color: color-mix(in srgb, var(--v-green, #44a53e) 9%, var(--bg)); }
+.skill-flight__stage .skill__scene { position: absolute; z-index: 2; inset: 9% 3% 12%; --T: 8s; transform: translateX(calc((var(--travel, .5) - .5) * -36px)); }
+.skill-flight__stage--cloud .skill__scene { inset: 44% 4% 10%; }
+.skill__scene svg { width: 100%; height: 100%; display: block; overflow: hidden; }
+.skill-flight__stage .sc-label { font-size: var(--sf, 15px); font-weight: 600; stroke-width: 1.5px; }
+.skill-flight[data-skill='cloud']:not([data-access='blocked']) [data-id='x'], .skill-flight[data-skill='cloud']:not([data-access='blocked']) [data-id='br'], .skill-flight[data-skill='cloud']:not([data-access='blocked']) .sk-no { display: none; }
+.skill-flight[data-skill='cloud'][data-access='blocked'] [data-id='t'], .skill-flight[data-skill='cloud'][data-access='blocked'] [data-id='a'], .skill-flight[data-skill='cloud'][data-access='blocked'] .sk-tun { opacity: .16; }
+.skill-flight__stage .sk-ln { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 5; opacity: .85; }
+.skill-flight__stage .sk-tun { stroke: var(--v-teal); stroke-width: 5; }
+.skill-flight__stage .sk-no { stroke: var(--v-red); stroke-width: 4; }
+.skill-flight__stage .sk-pk { fill: var(--accent); opacity: 0; }
+.skill-flight__stage .sk-g, .skill-flight__stage .sk-lit { fill: var(--v-green); }
+.skill-flight__stage .sk-r { fill: var(--v-red); }
+.skill-flight__stage .sk-stage circle { fill: var(--ink-2); stroke: var(--bg); stroke-width: 2; }
+.skill-flight__stage .sk-stage text { fill: var(--bg); font-size: var(--sf, 15px); font-weight: 700; }
+.skill-flight__stage .sk-stage.is-current circle { fill: var(--accent); }
+.skill__scene.is-focus [data-node]:not(.is-on) { opacity: .22; }
+.skill__scene [data-node].is-on { filter: drop-shadow(0 3px 6px var(--accent)); }
+.skill__scene .nd.is-stopped { opacity: .25; filter: grayscale(1); }
+.skills-flying .flight__plane { opacity: 0; }
+.skill-flight__plane { position: absolute; z-index: 4; width: clamp(150px, 26%, 285px); height: auto; left: 50%; bottom: 1%; transform: translateX(-50%) rotate(calc(var(--bank, 0) * 5deg)) scale(calc(.78 + var(--zoom, 0) * .28)); transform-origin: 50% 80%; filter: drop-shadow(0 16px 10px rgb(0 0 0 / .24)); pointer-events: none; }
+.flight-plane__shadow { fill: var(--ink-3); opacity: .25; } .flight-plane__wing, .flight-plane__tail { fill: var(--accent); stroke: var(--bg); stroke-width: 1.2; } .flight-plane__hull { fill: var(--v-white); stroke: var(--ink-2); stroke-width: 1.2; } .flight-plane__glass { fill: var(--v-teal); }
+.skill-flight__corridor { position: absolute; z-index: 1; inset: 0; perspective: 600px; pointer-events: none; clip-path: circle(calc(15% + var(--zoom, 1) * 100%) at 50% 50%); }
+.skill-flight__rack { position: absolute; top: 9%; width: 19%; height: 80%; border: 8px solid var(--ink-2); background: repeating-linear-gradient(0deg, var(--ink-3) 0 12%, var(--bg) 12% 14%, var(--ink-2) 14% 20%); box-shadow: inset 0 0 16px var(--bg), 12px 12px 26px rgb(0 0 0 / .2); display: flex; align-items: flex-start; justify-content: space-around; transform-origin: center bottom; }
+.skill-flight__rack i { width: 8px; height: 8px; margin-top: 25%; background: var(--v-green); border-radius: 50%; }
+.skill-flight__rack i:nth-child(even) { background: var(--accent); }
+.skill-flight__rack--left { left: 8%; transform: perspective(460px) rotateY(27deg) skewY(4deg); }
+.skill-flight__rack--right { right: 8%; transform: perspective(460px) rotateY(-27deg) skewY(-4deg); }
+.skill-flight__door { position: absolute; left: 35%; width: 30%; top: 9%; height: 47%; border: 7px solid var(--ink-2); background: color-mix(in srgb, var(--v-teal) 25%, var(--bg)); box-shadow: 0 16px 28px rgb(0 0 0 / .25); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--ink); font: 700 clamp(12px, 1.3vw, 18px) var(--mono); transition: transform .6s, background .4s; }
+.skill-flight__door b { color: var(--accent); } .skill-flight__door em { font: 500 .65em var(--sans); }
+.skill-flight[data-access='open'] .skill-flight__door { transform: perspective(400px) rotateY(-65deg) translateX(-30%); background: var(--v-green); }
+.skill-flight[data-access='blocked'] .skill-flight__door { border-color: var(--v-red); background: color-mix(in srgb, var(--v-red) 42%, var(--bg)); }
+.skill-flight__tooltip { position: absolute; z-index: 5; bottom: 18%; left: 50%; transform: translateX(-50%); max-width: 80%; font-size: .9rem; padding: 6px 10px; background: var(--bg); color: var(--ink); border: 1px solid var(--accent); visibility: hidden; pointer-events: none; }
+.skill-flight__tooltip:not(:empty) { visibility: visible; }
+.skill-flight__nav { position: absolute; z-index: 5; bottom: 24px; right: 7vw; display: flex; align-items: center; gap: 12px; font-size: .75rem; }
+.skill-flight__nav a { color: var(--ink-2); text-decoration: none; padding: 6px; }
+.skill-flight__nav span { color: var(--accent); }
+.skill-flight__nav a[aria-current] { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.skill-flight[data-container-off='true'] [data-node~='docker'].nd:nth-of-type(4) { opacity: .2; filter: grayscale(1); }
+.skill-flight[data-tunnel='off'] .sk-tun { opacity: .15; }
+.skill-flight[data-alert='true'] .sk-r { filter: drop-shadow(0 0 7px var(--v-red)); }
+.skill-flight[data-active='true'] .sk-lit { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill__scene.is-live:not(.is-paused) .sk-pk { animation: sk-packet 7s var(--d, 0s) ease-in-out infinite; }
+  .skill-flight[data-active='true'] .sk-lit { animation: sk-led 1s ease-in-out 4 alternate; }
+  .skill-flight[data-active='true'] .sk-stage.is-current circle { animation: sk-led .8s ease-in-out infinite alternate; }
+  .skill__scene.is-live:not(.is-paused) .sk-stage.is-current circle { animation: sk-led .8s ease-in-out infinite alternate; }
+  .skill-flight.is-visible .skill-flight__rack i { animation: sk-led 2s ease-in-out infinite alternate; }
+}
+@keyframes sk-packet { 0%, 5% { opacity: 0; transform: translate(0,0); } 9%, 28% { opacity: 1; } 32%, 100% { opacity: 0; transform: translate(var(--dx),var(--dy)); } }
+@keyframes sk-led { to { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .skill-flight__stage .sk-pk { opacity: 1; transform: translate(var(--dx),var(--dy)); } .skill-flight__plane, .skill-flight__door, .skill-flight__rack i, .sk-pk { animation: none !important; transition: none !important; } .skill-flight__plane { transform: translateX(-50%); } }
+@media (max-width: 860px) {
+  #competences.chapter { width: 100vw; height: 100svh; display: block; overflow-x: hidden; overflow-y: auto; padding-top: var(--lane); scroll-snap-type: y proximity; }
+  .skill-flight.col { width: 100%; min-width: 0; min-height: 760px; height: auto; padding: 90px 5vw 58px; display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start; overflow: visible; }
+  .skill-flight__copy { padding-bottom: 0; max-height: none; overflow: visible; }
+  .skill-flight__title { font-size: 2.5rem; }
+  .skill-flight .skill__items { margin-top: 15px; }
+  .skill-flight__fact { margin-top: 16px; min-height: 64px; }
+  .skill-flight__stage { min-height: 310px; height: 38svh; flex: none; }
+  .skill-flight__nav { position: static; justify-content: flex-end; flex-wrap: wrap; }
+  .skill-flight__rack { border-width: 4px; } .skill-flight__door { border-width: 4px; }
+}
+/* WebGL : l'escale devient un espace caméra, sans colonnes, bordure ni barre de navigation au-dessus. */
+.skill-flight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.skill-flight__webgl { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; z-index: 5000; border: 0; border-radius: 0; transition: opacity .35s ease; }
+.skill-flight.has-sk-webgl .skill-flight__copy > :not(.skill-flight__actions):not(.skill-flight__steps) { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.skill-flight.has-sk-webgl .skill-flight__copy { position: static; max-height: none; overflow: visible; }
+.skill-flight.has-sk-webgl .skill-flight__actions { position: fixed; z-index: 5010; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 78vw; justify-content: center; margin: 0; }
+.skill-flight.has-sk-webgl .skill-flight__actions button { color: #e8f4f4; background: rgb(12 30 39 / .92); border: 1px solid #8cc9cf; font-size: .95rem; padding: 10px 15px; }
+.skill-flight.has-sk-webgl .skill-flight__steps { position: fixed; z-index: 5010; left: 16px; bottom: 14px; max-width: 24vw; margin: 0; }
+.skill-flight.has-sk-webgl .skill-flight__steps button { color: #e8f4f4; background: rgb(12 30 39 / .88); font-size: .7rem; }
+.skill-flight.has-sk-webgl .skill-flight__nav { position: fixed; z-index: 5010; top: 18px; right: 24px; bottom: auto; padding: 7px 12px; background: rgb(12 30 39 / .9); border: 1px solid #598897; border-radius: 3px; }
+.skill-flight.has-sk-webgl .skill-flight__nav a { color: #dfeded; }
+.skill-flight.has-sk-webgl .skill-flight__nav a[aria-current] { color: #ffae83; }
+.skill-flight__hud { position: fixed; inset: 0; z-index: 5010; pointer-events: none; color: #e8f4f4; font-family: var(--sans); }
+.skill-flight__hud .skill-flight__nav { position: absolute; top: 16px; right: 18px; bottom: auto; display: flex; align-items: center; flex-wrap: wrap; max-width: min(840px, 85vw); justify-content: flex-end; gap: 5px 9px; padding: 8px 13px; background: rgb(9 27 35 / .92); border: 1px solid #73acb8; border-radius: 4px; pointer-events: auto; }
+.skill-flight__hud .skill-flight__nav span { color: #ffaf8a; margin-right: 10px; white-space: nowrap; }
+.skill-flight__hud .skill-flight__nav a { color: #eff8f7; font-size: .73rem; }
+.skill-flight__hud .skill-flight__nav a[aria-current] { color: #ffaf8a; }
+.skill-flight__hud .skill-flight__actions { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; justify-content: center; flex-wrap: wrap; width: max-content; max-width: 90vw; margin: 0; pointer-events: auto; }
+.skill-flight__hud .skill-flight__actions button, .skill-flight__hud .skill-flight__steps button { color: #f2f8f6; background: rgb(9 27 35 / .93); border: 1px solid #7cc0cc; font-size: .92rem; padding: 10px 15px; cursor: pointer; }
+.skill-flight__hud .skill-flight__steps { position: absolute; bottom: 15px; left: 16px; display: flex; gap: 6px; max-width: 30vw; flex-wrap: wrap; pointer-events: auto; }
+.skill-flight__hud .skill-flight__steps button { font-size: .75rem; padding: 7px 9px; }
+.skill-flight__hud button:focus-visible, .skill-flight__hud a:focus-visible { outline: 2px solid #ffaf8a; outline-offset: 3px; }
+.skill-flight__diegetic { position: fixed; z-index: 5005; max-width: min(390px, 42vw); min-width: 220px; padding: 12px 16px; background: rgb(9 28 37 / .94); color: #f0f8f6; border: 1px solid #83c8d2; box-shadow: 0 14px 36px rgb(0 0 0 / .32); font: 16px/1.35 var(--sans); pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.skill-flight__diegetic strong { display: block; color: #ffaf8a; font-weight: 650; margin-bottom: 5px; }
+.skill-flight__diegetic.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce), (max-width: 860px) { .skill-flight__webgl, .skill-flight__diegetic { display: none; } }

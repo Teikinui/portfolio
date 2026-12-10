@@ -1,0 +1,48 @@
+/* Accueil : Tahiti en 3D, grand, derrière le texte. Le fil réseau part de l'épingle de Papeete. */
+.hero { position: relative; height: 100%; min-height: 560px; overflow: visible; }
+.hero__island { position: absolute; inset: 0; }
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero.is-3d .hero__canvas { opacity: 1; }
+
+/* Repli : la même côte à plat, visible sans WebGL ou avant son démarrage. */
+.hero__flat { position: absolute; left: 50%; top: 46%; width: min(94%, 1180px); max-height: 74%; transform: translate(-50%, -50%); transition: opacity 0.6s var(--ease); }
+.hero__flat path { fill: var(--bg-raise); stroke: var(--accent); stroke-width: 0.018; stroke-linejoin: round; }
+.hero.is-3d .hero__flat { opacity: 0; pointer-events: none; }
+
+.hero__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.6s var(--ease); }
+.hero__pin.is-placed { opacity: 1; }
+.hero__pin i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg) 70%, transparent); }
+.hero__pin::before { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border: 1px solid var(--accent); border-radius: 50%; animation: pin-ping 2.4s var(--ease) infinite; }
+@keyframes pin-ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.4); opacity: 0; } }
+.hero__pin b { position: absolute; left: 14px; bottom: 10px; color: var(--ink); font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
+
+.hero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--header-h) + 24px); padding-bottom: clamp(16px, 3vh, 28px); pointer-events: none; }
+.hero__copy { max-width: min(600px, 100%); pointer-events: auto; }
+.hero .display { font-size: clamp(2.5rem, 0.9rem + 4.4vw, 4.75rem); font-weight: 500; letter-spacing: -0.035em; line-height: 0.98; max-width: 12ch; }
+.hero .display .soft { color: var(--ink-2); }
+.hero .lede { margin-top: clamp(16px, 2.6vh, 28px); max-width: 50ch; color: var(--ink-2); font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem); line-height: 1.5; }
+.hero .lede strong { color: var(--ink); font-weight: 600; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 3.4vh, 34px); }
+.hero__meta { position: relative; display: flex; gap: clamp(14px, 2.4vw, 36px); margin-top: clamp(20px, 3.6vh, 36px); padding-top: 14px; color: var(--ink-3); pointer-events: auto; }
+.hero__meta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+.hero__meta b { color: var(--ink-2); font-weight: 500; }
+
+/* Invite à faire glisser la page : le fil, lui, sort déjà de l'écran par la droite. */
+.hero__hint { position: absolute; right: var(--margin); bottom: clamp(16px, 3vh, 28px); display: flex; align-items: center; gap: 10px; color: var(--ink-3); }
+.hero__hint svg { width: 14px; height: 14px; color: var(--accent); animation: hint-nudge 2.2s var(--ease) infinite; }
+@keyframes hint-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(6px); } }
+@media (max-width: 860px) { .hero__hint { display: none; } }
+
+@media (max-width: 760px) {
+  .hero { min-height: 700px; }
+  .hero__flat { top: 30%; width: 120%; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__meta { gap: 14px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .hero .lede { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__canvas { transition: none; }
+  .hero__hint svg { animation: none; }
+}

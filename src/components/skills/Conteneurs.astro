@@ -1,0 +1,25 @@
+---
+import Graph from './Graph.astro';
+const H = 'var(--v-grey)', V = 'var(--v-teal)', C = 'var(--v-white)';
+const nodes = [
+  { x: 0, y: 0, z: 0, w: 5.4, d: 5.4, h: 1, c: H, tool: 'Proxmox', label: 'Proxmox', lx: -20 },
+  { x: 0.4, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V },
+  { x: 2.9, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V, tool: 'Docker' },
+  { id: 'c1', x: 3.1, y: 0.7, z: 1.8, w: 0.9, d: 0.9, h: 1, c: C, tool: 'Docker', label: 'Docker', pos: 'a', lx: 26 },
+  { id: 'c2', x: 3.1, y: 2.3, z: 1.8, w: 0.9, d: 0.9, h: 1, c: C, tool: 'Docker', blink: 1.5 },
+  { id: 'c3', x: 3.1, y: 3.9, z: 1.8, w: 0.9, d: 0.9, h: 1, c: C, tool: 'Docker' },
+  { x: 8.5, y: 0, z: 0, w: 5.4, d: 5.4, h: 1, c: H, tool: 'VMware', label: 'VMware', lx: -20 },
+  { x: 8.9, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V }, { x: 11.4, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V },
+  { x: 17, y: 0, z: 0, w: 5.4, d: 5.4, h: 1, c: H, tool: 'Hyper-V', label: 'Hyper-V' },
+  { x: 17.4, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V }, { x: 19.9, y: 0.4, z: 1, w: 2.2, d: 4.6, h: 0.8, c: V },
+  { id: 'ar', x: 3, y: -6, z: 0, w: 3, d: 0.8, h: 2.2, c: 'var(--accent)', key: 1, tool: 'Arcane', label: 'Arcane', pos: 'a' },
+];
+const links = [
+  { a: 'c1', b: 'c2', cls: 'sk-int', pk: [0, 2.2] },
+  { a: 'c2', b: 'c3', cls: 'sk-int', pk: [0.9] },
+  { a: 'c3', b: 'c1', cls: 'sk-int', pk: [3] },
+  { a: 'ar', b: 'c2', cls: 'sk-ctl', pk: [0.2], pc: 'sk-a' },
+];
+---
+<Graph id="conteneurs" nodes={nodes} links={links} sp={1}
+  label="Des hôtes Proxmox, VMware et Hyper-V portent des machines virtuelles ; dans l’une, des conteneurs Docker échangent entre eux et Arcane les pilote, ici en éteignant puis rallumant l’un d’eux." />

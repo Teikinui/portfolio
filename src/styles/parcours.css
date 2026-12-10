@@ -1,0 +1,112 @@
+/* Parcours animé : frise et étapes. Tout est statique par défaut (pas de script, ou mouvement réduit) ;
+   les états de départ n'existent que sous html.pj, posé par parcours.js. */
+.frise { width: clamp(720px, 60vw, 1000px); display: flex; align-items: center; --v-teal: #35c4c0; }
+.frise svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fr-axis { stroke: var(--line-2); stroke-width: 1; }
+.fr-tick { stroke: var(--line-2); stroke-width: 1; }
+.fr-year { fill: var(--ink-3); font: 500 14px var(--mono, monospace); }
+.fr-lane { font: 500 13px var(--mono, monospace); letter-spacing: 0.06em; text-transform: uppercase; }
+.fr-lane--study { fill: var(--v-teal); } .fr-lane--work { fill: var(--accent); }
+.fr-bar { transform-box: fill-box; transform-origin: left center; }
+.fr-item--study .fr-bar { fill: var(--v-teal); } .fr-item--work .fr-bar { fill: var(--accent); }
+.fr-in { fill: #0a2a30; font: 600 16px var(--sans); dominant-baseline: central; }
+.fr-out { fill: var(--ink); font: 500 16px var(--sans); }
+.fr-lead { stroke: var(--line-2); stroke-width: 1; }
+.fr-item--work .fr-lead { stroke: var(--accent); }
+.fr-dot { fill: var(--accent); }
+.fr-halo { fill: var(--accent); opacity: 0.35; transform-box: fill-box; transform-origin: center; }
+.fr-when { fill: var(--accent); }
+
+.step__live { display: none; }
+.step.step--now .step__when::after { content: ' en cours'; }
+.step--now .step__live { display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.dg-verb { fill: var(--ink-2); font: 450 12px var(--sans); dominant-baseline: central; }
+.dg-halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.step .dg-edge { vector-effect: none; stroke-width: 0.9; stroke-dasharray: 1 1; }
+.pj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.step__stat b { position: relative; }
+/* Scènes du Parcours : objets isométriques, action lisible dans chaque lien. */
+.journey-scene { --fs: 15px; }
+.journey-scene svg { overflow: visible; }
+.journey-label, .journey-note { fill: var(--ink); font: 500 15px var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.journey-label--key { fill: var(--accent); font-weight: 650; }
+.journey-note { fill: var(--ink-2); }
+.journey-alert { fill: var(--accent); }
+.journey-led { fill: var(--accent); }
+.journey-agent circle, .journey-agent path { fill: var(--v-teal); stroke: var(--bg); stroke-width: 1; }
+.journey-signal { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.journey-packet { fill: var(--accent); }
+.journey-road polygon { fill: var(--bg-raise, var(--line)); stroke: var(--line-2); stroke-width: 1; }
+.journey-road line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 10 8; }
+.journey-learned { fill: var(--accent); font-weight: 650; }
+.journey-headset { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.journey-ticket { fill: var(--v-sand); stroke: var(--ink-3); stroke-width: 1; }
+.journey-badge { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+.journey-cloud ellipse { fill: var(--v-teal); }
+@media (prefers-reduced-motion: no-preference) {
+  .step.is-live .journey-packet { animation: journey-flow 2.8s ease-in-out infinite; }
+  .step.is-live .journey-object--1 { animation: journey-rise 3.8s ease-in-out infinite; }
+  .step.is-live .journey-led { animation: journey-light 2.8s ease-in-out infinite; }
+  .step.is-live .journey-agent { animation: journey-light 4s ease-in-out infinite; }
+  .step.is-live .journey-agent:nth-of-type(even) { animation-delay: 0.6s; }
+  .step.is-live .journey-hero__walk { animation: journey-walk 6s ease-in-out infinite alternate; }
+  .step.is-live .journey-ticket { animation: journey-ticket 3s linear infinite; }
+  .step.is-live .journey-ticket--2 { animation-delay: 1.5s; }
+  .step.is-live .journey-learned { animation: journey-learn 8s ease-in-out infinite; }
+  .step.is-live .journey-signal { animation: journey-dash 5s linear infinite; }
+}
+@keyframes journey-flow { 0% { opacity: 0; transform: translate(0); } 18%, 72% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes journey-walk { to { transform: translateX(-36px); } }
+@keyframes journey-ticket { from { opacity: 1; transform: translate(0, 0); } to { opacity: 0; transform: translate(36px, 4px); } }
+@keyframes journey-learn { 0%, 45% { opacity: 0; } 60%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes journey-rise { 50% { transform: translateY(-5px); } }
+@keyframes journey-light { 50% { opacity: 0.4; } }
+@keyframes journey-dash { to { stroke-dashoffset: -40; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* état de départ */
+  .pj .fr-bar { transform: scaleX(0); }
+  .pj .fr-in, .pj .fr-out, .pj .fr-lead, .pj .fr-now { opacity: 0; }
+  .pj .step__date { display: inline-block; clip-path: inset(0 100% 0 0); }
+  .pj .step__head .h3, .pj .step__org { opacity: 0; transform: translateX(-16px); }
+  .pj .dg-node, .pj .dg-verb { opacity: 0; }
+  .pj .dg-node { transform: translateY(6px); }
+  .pj .dg-edge { stroke-dashoffset: 1; }
+  .pj .step__stat, .pj .step .tools span { opacity: 0; }
+  .pj .step .tools span { transform: translateY(6px); }
+
+  /* frise */
+  .frise.is-live .fr-bar { transform: none; transition: transform 0.7s var(--ease-io) var(--d); }
+  .frise.is-live .fr-in, .frise.is-live .fr-out, .frise.is-live .fr-lead, .frise.is-live .fr-now { opacity: 1; transition: opacity 0.5s var(--ease) var(--d); }
+  .frise.is-live .fr-in, .frise.is-live .fr-out, .frise.is-live .fr-lead { transition-delay: calc(var(--d) + 0.25s); }
+  .frise.is-live .fr-halo { animation: fr-pulse 2.4s ease-out infinite; animation-delay: 1s; }
+  @keyframes fr-pulse { from { transform: scale(0.8); opacity: 0.5; } to { transform: scale(2.6); opacity: 0; } }
+
+  /* étapes */
+  .step.is-live .step__date { clip-path: inset(0); transition: clip-path 0.7s steps(14, end); }
+  .step.is-live .step__head .h3, .step.is-live .step__head .step__org { opacity: 1; transform: none; transition: opacity 0.6s var(--ease) 0.15s, transform 0.7s var(--ease) 0.15s; }
+  .step.is-live .step__head .step__org { transition-delay: 0.3s; }
+  .step.is-live .dg-node { opacity: 1; transform: none; transition: opacity 0.45s var(--ease), transform 0.55s var(--ease); transition-delay: calc(0.5s + var(--r, 0) * 0.55s); }
+  .step.is-live .dg-edge { stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s var(--ease-io); transition-delay: calc(0.8s + var(--r, 0) * 0.55s); }
+  .step.is-live .dg-verb { opacity: 1; transition: opacity 0.5s var(--ease) calc(1.2s + var(--r, 0) * 0.55s); }
+  .step.is-live .dg-halo { animation: dg-key 3s ease-out 1.8s infinite; }
+  @keyframes dg-key { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.18, 1.5); opacity: 0; } }
+  .step.is-live .step__stat { opacity: 1; transition: opacity 0.5s var(--ease) 0.4s; }
+  .step.is-live .tools span { opacity: 1; transform: none; transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
+  .step.is-live .tools span:nth-child(1) { transition-delay: 1.2s; } .step.is-live .tools span:nth-child(2) { transition-delay: 1.3s; }
+  .step.is-live .tools span:nth-child(3) { transition-delay: 1.4s; } .step.is-live .tools span:nth-child(4) { transition-delay: 1.5s; }
+  .step.is-live .tools span:nth-child(5) { transition-delay: 1.6s; } .step.is-live .tools span:nth-child(6) { transition-delay: 1.7s; }
+  .step--now .step__live { animation: step-breathe 2.6s ease-in-out infinite; }
+  @keyframes step-breathe { 0%, 100% { transform: scale(0.8); opacity: 0.6; } 50% { transform: scale(1.35); opacity: 1; } }
+}
+
+/* Écrans bas (1366×768, 1280×720) : on réduit tailles et marges, rien n'est retiré. */
+@media (max-height: 800px) and (min-width: 761px) {
+  .step__fig { max-width: 400px; margin-top: 2px; }
+  .step__head .h3 { font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem); }
+  .step__lead { font-size: var(--t-sm); line-height: 1.4; }
+  .step__points { font-size: var(--t-xs); gap: 2px; margin-top: 4px; }
+  .step__stat { margin-top: 4px; }
+  .step__stat b { font-size: 2.2rem; }
+  .step .tools { margin-top: 4px; }
+}

@@ -1,0 +1,15 @@
+/* Interlude : une respiration de nuages en blocs, avec une grande phrase d'histoire. Décoratif. */
+.interlude { flex: none; position: relative; width: 110vw; height: 100%; overflow: visible; pointer-events: none; }
+.interlude__layer { position: absolute; top: 0; left: -40vw; width: 190vw; height: 100%; will-change: transform; }
+.interlude__layer svg { display: block; width: 100%; height: 100%; animation: cloud-drift 60s ease-in-out infinite alternate; }
+.interlude__layer .cl rect { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+.interlude__layer--far { z-index: 1; opacity: 0.35; transform: translate3d(calc(var(--px, 0) * 0.6px), 0, 0); }
+.interlude__layer--mid { z-index: 1; opacity: 0.55; transform: translate3d(calc(var(--px, 0) * 0.25px), 0, 0); }
+.interlude__layer--mid svg { animation-duration: 42s; animation-direction: alternate-reverse; }
+.interlude__layer--near { z-index: 6; opacity: 0.8; transform: translate3d(calc(var(--px, 0) * -0.35px), 0, 0); }
+.interlude__layer--near svg { animation-duration: 28s; }
+.interlude__layer--near .cl rect { fill: color-mix(in srgb, var(--ink) 8%, transparent); }
+.interlude__line { position: absolute; z-index: 2; left: 12vw; right: 18vw; top: 58%; transform: translateY(-50%); max-width: 16ch; font-size: clamp(2rem, 1rem + 3.4vw, 4.2rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 500; color: var(--ink); text-wrap: balance; }
+@keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(-70px); } }
+@media (prefers-reduced-motion: reduce) { .interlude__layer svg { animation: none; } }
+@media (max-width: 860px) { .interlude { width: 100vw; } .interlude__line { left: 8vw; right: 8vw; } }

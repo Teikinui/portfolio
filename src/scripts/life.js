@@ -1,5 +1,5 @@
-// Vie de la page sous le film : titres masqués, cascade des blocs, traits qui se tracent,
-// paragraphes qui s'allument au défilement, barre de progression, boutons magnétiques.
+// Vie de la page : entrée de l'accueil, titres masqués, cascade des colonnes, barre de progression,
+// boutons magnétiques.
 // Sans JS ou en mouvement réduit, les sections restent complètes et immobiles.
 
 const STEP = 70;
@@ -11,10 +11,8 @@ export function initLife({ reduced }) {
   const root = document.documentElement;
   maskTitles();
   cascade();
-  rules();
   reveal();
   root.classList.add('life');
-  lightParagraphs();
   progressBar();
   magnets();
 }
@@ -27,10 +25,12 @@ function reveal() {
   function update() {
     queued = false;
     const vh = window.innerHeight;
+    const vw = window.innerWidth;
     const reached = [];
     for (const el of pending) {
-      const { top, bottom } = el.getBoundingClientRect();
-      if (top < vh) reached.push({ el, passed: bottom <= 0 });
+      // La page glisse de droite à gauche : un élément est atteint quand son bord gauche entre à l'écran.
+      const { left, right, top } = el.getBoundingClientRect();
+      if (left < vw * 0.96 && top < vh) reached.push({ el, passed: right <= 0 });
     }
     for (const { el, passed } of reached) {
       if (passed) el.classList.add('is-instant');
@@ -45,7 +45,8 @@ function reveal() {
     queued = true;
     requestAnimationFrame(update);
   }
-  window.addEventListener('scroll', request, { passive: true });
+  // `rail:move` : posé par le rail une fois la piste déplacée (un `scroll` arriverait avant le déplacement).
+  window.addEventListener('rail:move', request);
   window.addEventListener('resize', request, { passive: true });
   window.addEventListener('load', request, { once: true });
   setTimeout(request, 300);
@@ -56,7 +57,6 @@ function reveal() {
 function maskTitles() {
   const titles = document.querySelectorAll('main .h2, main .display');
   titles.forEach((title) => {
-    if (title.closest('[data-film]')) return;
     const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -84,8 +84,9 @@ function maskTitles() {
 /* ── Cascade : blocs et listes arrivent l'un après l'autre ── */
 function cascade() {
   const groups = [
-    '.skill', '.job', '.project__text', '.edu', '.certs',
-    '.section__head .body', '.contact__mail', '.contact__actions .btn', '.contact__photo',
+    '.hero__copy > :not(h1)', '.hero__meta',
+    '.skill', '.step', '.project__text',
+    '.chapter__head .body', '.contact__mail', '.contact__actions .btn', '.contact__photo',
   ];
   groups.forEach((sel) => {
     document.querySelectorAll(`main ${sel}`).forEach((el) => {
@@ -96,63 +97,7 @@ function cascade() {
   });
 }
 
-/* ── Traits : les filets des en-têtes de section et du parcours se tracent de gauche à droite ── */
-function rules() {
-  const els = [...document.querySelectorAll('main .section__head, main .job')];
-  els.forEach((el) => el.classList.add('rl'));
-}
-
-/* ── Paragraphes d'introduction : les mots passent du gris au ton normal pendant le défilement ── */
-function lightParagraphs() {
-  const paras = [...document.querySelectorAll('main .section__head .body')];
-  const items = paras.map((p) => {
-    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    const words = [];
-    nodes.forEach((node) => {
-      const frag = document.createDocumentFragment();
-      node.nodeValue.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); return; }
-        const span = document.createElement('span');
-        span.className = 'lw';
-        span.textContent = part;
-        words.push(span);
-        frag.append(span);
-      });
-      node.replaceWith(frag);
-    });
-    p.classList.add('lit-ready');
-    return { p, words, last: -1 };
-  });
-  if (!items.length) return;
-
-  let queued = false;
-  function update() {
-    queued = false;
-    const vh = window.innerHeight;
-    items.forEach((it) => {
-      const r = it.p.getBoundingClientRect();
-      // 0 quand le paragraphe touche le bas de l'écran, 1 quand il atteint 45 % de la hauteur
-      const prog = clamp01((vh * 0.92 - r.top) / (vh * 0.47));
-      const n = it.words.length;
-      const key = Math.round(prog * 1000);
-      if (key === it.last) return;
-      it.last = key;
-      it.words.forEach((w, i) => {
-        const start = (i / n) * 0.7;
-        w.style.setProperty('--l', clamp01((prog - start) / 0.3).toFixed(3));
-      });
-    });
-  }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request, { passive: true });
-  update();
-}
-
-/* ── Barre de progression de la page, dans l'en-tête ── */
+/* ── Barre de progression, dans l'en-tête : sa valeur (--sp) est posée par le rail ── */
 function progressBar() {
   const header = document.querySelector('[data-header]');
   if (!header) return;
@@ -160,16 +105,6 @@ function progressBar() {
   bar.className = 'page-progress';
   bar.setAttribute('aria-hidden', 'true');
   header.append(bar);
-  let queued = false;
-  function update() {
-    queued = false;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.setProperty('--sp', max > 0 ? clamp01(window.scrollY / max).toFixed(4) : '0');
-  }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request, { passive: true });
-  update();
 }
 
 /* ── Boutons magnétiques : quelques pixels vers le pointeur, retour amorti (souris seulement) ── */

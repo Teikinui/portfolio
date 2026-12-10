@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; skipTo?: string }
+const { title, description, skipTo = '#parcours' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#0a2a30" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -32,7 +32,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip" href="#competences">Aller au contenu</a>
+    <a class="skip" href={skipTo}>Aller au contenu</a>
     <slot />
   </body>
 </html>
+
+<style is:global>
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 360ms ease-in both page-out-left; }
+  ::view-transition-new(root) { animation: 360ms ease-out both page-in-right; }
+  @keyframes page-out-left { to { transform: translateX(-8%); opacity: 0.6; } }
+  @keyframes page-in-right { from { transform: translateX(8%); opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import Graph from './Graph.astro';
+const W = 'var(--v-white)', T = 'var(--v-teal)';
+const nodes = [
+  { id: 'p1', x: 0, y: 0, z: 0, w: 1.5, d: 1.5, h: 1, c: W, tool: 'HarfangLab', label: 'Poste' },
+  { id: 'p2', x: 0, y: 4.5, z: 0, w: 1.5, d: 1.5, h: 1, c: W },
+  { id: 'an', x: -1, y: -6, z: 0, w: 1.5, d: 1.5, h: 1.4, c: 'var(--v-wood)', label: 'Analyste', pos: 'a' },
+  { id: 'sw', x: 4.5, y: 1.8, z: 0, w: 2.4, d: 1.6, h: 0.8, c: T, tool: 'Cisco', label: 'Cisco' },
+  { id: 'dn', x: 4.5, y: -4, z: 0, w: 1.6, d: 1.6, h: 1.6, c: 'var(--v-sand)', tool: 'DNS / DHCP', label: 'DNS / DHCP', pos: 'a' },
+  { id: 'f1', x: 9, y: -0.5, z: 0, w: 1.2, d: 2.4, h: 1.8, c: 'var(--accent)', key: 1, tool: 'FortiGate', label: 'FortiGate', pos: 'a', lx: -6 },
+  { id: 'f2', x: 9, y: 3, z: 0, w: 1.2, d: 2.4, h: 1.8, c: 'var(--accent)', tool: 'OPNsense', label: 'OPNsense', lx: 4 },
+  { id: 'ro', x: 13.5, y: 1.6, z: 0, w: 1.8, d: 1.8, h: 0.9, c: 'var(--v-grey)', tool: 'Routage IP', label: 'Routeur' },
+  { id: 'in', x: 18, y: 1.6, z: 0, w: 2.2, d: 2.2, h: 0.8, c: 'var(--v-sand)', label: 'Internet', pos: 'a' },
+  { id: 'si', x: 18, y: 8, z: 0, w: 1.8, d: 1.8, h: 1.2, c: W, tool: 'WireGuard', label: 'Site distant' },
+];
+const links = [
+  { a: 'p1', b: 'sw', pk: [0.5] }, { a: 'p2', b: 'sw', pk: [0.5] },
+  { a: 'dn', b: 'p1', cls: 'sk-int', pk: [0.2], pc: 'sk-y' }, { a: 'p1', b: 'dn', cls: 'sk-int', pk: [1.6], pc: 'sk-y' },
+  { a: 'sw', b: 'f1', pk: [2] }, { a: 'sw', b: 'f2', pk: [2.2] },
+  { a: 'f1', b: 'ro', pk: [3.2] }, { a: 'f2', b: 'ro', pk: [3.4] },
+  { a: 'ro', b: 'in', pk: [4.2] },
+  { a: 'ro', b: 'si', cls: 'sk-tun', pk: [3.6, 4.2], pc: 'sk-t' },
+  { a: 'p1', b: 'an', cls: 'sk-no', pk: [4.6], pc: 'sk-r' },
+];
+const lights = [{ at: [0.75, 0.75, 2.6], c: 'r', k: 'halo', d: 4.6 }];
+---
+<Graph id="reseaux" nodes={nodes} links={links} lights={lights} sp={2.1} sz={1.45}
+  label="Les postes passent par un commutateur Cisco, un pare-feu FortiGate ou OPNsense et un routeur vers Internet ; un poste obtient son adresse et résout un nom, un tunnel WireGuard chiffré relie un site distant et HarfangLab remonte une alerte à l’analyste." />

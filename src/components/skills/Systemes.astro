@@ -1,0 +1,26 @@
+---
+import Graph from './Graph.astro';
+const W = 'var(--v-white)';
+const nodes = [
+  { id: 'd', x: 0, y: 0, z: 0, w: 1.8, d: 1.8, h: 1.8, c: 'var(--v-red)', tool: 'Debian', label: 'Debian', pos: 'a' },
+  { id: 'u', x: 0, y: 4.5, z: 0, w: 1.8, d: 1.8, h: 1.8, c: 'var(--v-wood)', tool: 'Ubuntu', label: 'Ubuntu', lx: -8 },
+  { id: 'h', x: 0, y: 9, z: 0, w: 1.8, d: 1.8, h: 1.8, c: 'var(--accent)', key: 1, tool: 'Red Hat', label: 'Red Hat', lx: -14 },
+  { id: 'sy', x: 8, y: 1.5, z: 0, w: 2.6, d: 2.6, h: 1.4, c: 'var(--v-grey)', tool: 'Synology', label: 'Synology', pos: 'a' },
+  { id: 'tn', x: 8, y: 6.5, z: 0, w: 2.6, d: 2.6, h: 1.4, c: 'var(--v-teal)', tool: 'TrueNAS', label: 'TrueNAS', lx: 4 },
+  { id: 'in', x: 14, y: -1.5, z: 0, w: 2, d: 2, h: 1.2, c: 'var(--v-teal)', tool: 'Microsoft Intune', label: 'Intune', pos: 'a' },
+  { id: 'c1', x: 14, y: 4, z: 0, w: 1.6, d: 1.6, h: 0.9, c: W, label: 'Postes', lx: 14 },
+  { id: 'c2', x: 14, y: 8, z: 0, w: 1.6, d: 1.6, h: 0.9, c: W },
+];
+const links = [
+  { a: 'd', b: 'sy', cls: 'sk-int', pk: [0, 2] }, { a: 'sy', b: 'd', cls: 'sk-int', pk: [1], pc: 'sk-t' },
+  { a: 'u', b: 'sy', cls: 'sk-int', pk: [0.6] }, { a: 'u', b: 'tn', cls: 'sk-int', pk: [2.4] },
+  { a: 'h', b: 'tn', cls: 'sk-int', pk: [1.2] }, { a: 'tn', b: 'h', cls: 'sk-int', pk: [3], pc: 'sk-t' },
+  { a: 'in', b: 'c1', cls: 'sk-ctl', pk: [1, 3.2], sq: 1, pc: 'sk-a' }, { a: 'in', b: 'c2', cls: 'sk-ctl', pk: [1.6, 3.8], sq: 1, pc: 'sk-a' },
+];
+const lights = [
+  { at: [14.8, 4.8, 1.2], c: 'g', d: 4.4 }, { at: [14.8, 8.8, 1.2], c: 'g', d: 5 },
+  { at: [9.3, 2.8, 1.7], c: 'g', k: 'blk', d: 0 }, { at: [9.3, 7.8, 1.7], c: 'g', k: 'blk', d: 0.7 },
+];
+---
+<Graph id="systemes" nodes={nodes} links={links} lights={lights} sp={1.9} sz={1.6}
+  label="Des serveurs Debian, Ubuntu et Red Hat lisent et écrivent sur un stockage partagé Synology ou TrueNAS, pendant qu’Intune pousse une application vers des postes qui l’installent." />

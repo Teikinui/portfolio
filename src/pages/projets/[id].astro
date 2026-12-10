@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, person } from '../../data/content.js';
+import Infra from '../../components/scene/Infra.astro';
+import Ansible from '../../components/scene/Ansible.astro';
+import Obsidian from '../../components/scene/Obsidian.astro';
+import Jobboard from '../../components/scene/Jobboard.astro';
+import '../../styles/scene.css';
+import '../../styles/project-detail.css';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = `${base}#projets`;
+const index = projects.findIndex((item) => item.id === project.id);
+const next = projects[(index + 1) % projects.length];
+
+const details = {
+  infra: {
+    context: 'Des applications personnelles à héberger et à rendre accessibles sans exposer directement le NAS.',
+    approach: 'Les services tournent dans des conteneurs Docker. Cloudflare Tunnel les publie, Zero Trust protège les accès, et WireGuard sert à l’administration à distance.',
+    role: 'Infrastructure personnelle conçue et exploitée chez moi.',
+    flow: ['Visiteur', 'Zero Trust', 'Cloudflare Tunnel', 'NAS', 'Docker'],
+    side: ['Administration', 'WireGuard', 'NAS'],
+    caption: 'Deux chemins distincts : accès aux services et administration distante.',
+  },
+  ansible: {
+    context: 'Configurer un serveur Debian et les services nécessaires pendant le Bootcamp Sysadmin.',
+    approach: 'Un playbook répartit la configuration en rôles pour les paquets, les comptes Linux, MariaDB et les services.',
+    role: 'Playbook écrit pendant le Bootcamp Sysadmin.',
+    flow: ['Playbook Ansible', 'Rôles', 'Serveur Debian'],
+    branches: ['Paquets', 'Comptes Linux', 'MariaDB', 'Services'],
+    caption: 'Le playbook exécute des rôles distincts avant la mise en service du serveur.',
+  },
+  obsidian: {
+    context: 'Permettre à un assistant IA de retrouver le contexte de mes échanges.',
+    approach: 'Mes notes Obsidian lui servent de mémoire entre deux échanges.',
+    role: 'Projet personnel reliant mes notes Obsidian à un assistant IA.',
+    flow: ['Notes', 'Obsidian', 'Assistant IA', 'Échange suivant'],
+    caption: 'Le contexte conservé dans les notes est réutilisé lors de l’échange suivant.',
+  },
+  jobboard: {
+    context: 'Construire en équipe une interface de recherche d’alternance à EPITECH.',
+    approach: 'Une interface React communique avec une API et un back-end. Le projet a reçu le prix de la meilleure présentation à EPITECH.',
+    role: 'Développement en équipe à EPITECH.',
+    flow: ['Navigateur', 'React', 'API', 'Base'],
+    caption: 'Le parcours de la demande, de l’interface React au back-end.',
+  },
+}[project.id];
+
+const flow = details.flow;
+const mainY = details.side ? 145 : 190;
+const xAt = (i, length) => 105 + i * (710 / (length - 1));
+const mainEdges = flow.slice(0, -1).map((_, i) => ({ x1: xAt(i, flow.length) + 70, x2: xAt(i + 1, flow.length) - 70, y: mainY }));
+const side = details.side;
+const sideY = 310;
+const sideEdges = side?.slice(0, -1).map((_, i) => ({ x1: xAt(i, side.length) + 52, x2: xAt(i + 1, side.length) - 52, y: sideY })) ?? [];
+---
+
+<Base title={`${project.title} — Teikinui Decian`} description={project.text} skipTo="#contenu">
+  <header class="detail-header">
+    <div class="wrap detail-header__inner">
+      <a class="detail-brand" href={base} aria-label="Teikinui Decian, accueil">Teikinui Decian</a>
+      <a class="detail-back" href={home}>← Tous les projets</a>
+    </div>
+  </header>
+
+  <main id="contenu" class="detail-main" data-project-detail>
+    <section class="detail-hero wrap" aria-labelledby="detail-title">
+      <p class="detail-kicker">Projet {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
+      <h1 id="detail-title">{project.title}</h1>
+      <p class="detail-intro">{project.text}</p>
+      <ul class="detail-tags" aria-label="Technologies utilisées">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </section>
+
+    <div class="detail-scene wrap">
+      {project.id === 'infra' ? <Infra /> : project.id === 'ansible' ? <Ansible /> : project.id === 'obsidian' ? <Obsidian /> : <Jobboard />}
+    </div>
+
+    <section class="detail-architecture wrap" aria-labelledby="architecture-title">
+      <div class="detail-section-head">
+        <h2 id="architecture-title">Architecture</h2>
+        <p>{details.caption}</p>
+      </div>
+      <div class="detail-visual">
+        <svg class="detail-diagram" viewBox="0 0 920 420" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Schéma technique : {project.title}</title>
+          <desc id="diagram-desc">{details.caption} Chemin principal : {flow.join(' vers ')}{side ? `. Administration : ${side.join(' vers ')}` : ''}.</desc>
+          <g class="detail-diagram__edges">
+            {mainEdges.map((edge, i) => (
+              <g style={`--delay:${i * 0.6}s`}>
+                <path d={`M ${edge.x1} ${edge.y} H ${edge.x2}`} />
+                <circle class="detail-diagram__packet" r="3" cx={edge.x1} cy={edge.y}>
+                  <animate attributeName="cx" from={edge.x1} to={edge.x2} dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
+                </circle>
+              </g>
+            ))}
+            {sideEdges.map((edge, i) => (
+              <g style={`--delay:${i * 0.6}s`}>
+                <path d={`M ${edge.x1} ${edge.y} H ${edge.x2}`} />
+                <circle class="detail-diagram__packet" r="3" cx={edge.x1} cy={edge.y}>
+                  <animate attributeName="cx" from={edge.x1} to={edge.x2} dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
+                </circle>
+              </g>
+            ))}
+          </g>
+          {flow.map((label, i) => (
+            <g class="detail-diagram__node" style={`--delay:${i * 0.18}s`}>
+              <rect x={xAt(i, flow.length) - 70} y={mainY - 27} width="140" height="54" rx="2" />
+              <text x={xAt(i, flow.length)} y={mainY} text-anchor="middle" dominant-baseline="central">{label}</text>
+            </g>
+          ))}
+          {side?.map((label, i) => (
+            <g class="detail-diagram__node detail-diagram__node--side" style={`--delay:${i * 0.18}s`}>
+              <rect x={xAt(i, side.length) - 52} y={sideY - 27} width="104" height="54" rx="2" />
+              <text x={xAt(i, side.length)} y={sideY} text-anchor="middle" dominant-baseline="central">{label}</text>
+            </g>
+          ))}
+          {details.branches?.map((label, i) => (
+            <g class="detail-diagram__role" style={`--delay:${i * 0.18}s`}>
+              <path d={`M ${xAt(1, flow.length)} 218 V 238 H ${150 + i * 205} V 261`} />
+              <rect x={150 + i * 205 - 78} y="261" width="156" height="50" rx="2" />
+              <text x={150 + i * 205} y="286" text-anchor="middle" dominant-baseline="central">{label}</text>
+            </g>
+          ))}
+        </svg>
+        <ol class="detail-flow" aria-label="Étapes de l’architecture">
+          {flow.map((label) => <li>{label}</li>)}
+        </ol>
+        {side && <ol class="detail-flow detail-flow--side" aria-label="Étapes de l’administration">{side.map((label) => <li>{label}</li>)}</ol>}
+        {details.branches && <p class="detail-branches">Rôles : {details.branches.join(' · ')}</p>}
+      </div>
+    </section>
+
+    <section class="detail-story wrap" aria-label="Détails du projet">
+      <div><h2>Le besoin</h2><p>{details.context}</p></div>
+      <div><h2>Mon approche</h2><p>{details.approach}</p></div>
+      <div><h2>Mon rôle</h2><p>{details.role}</p></div>
+    </section>
+
+    <footer class="detail-footer wrap">
+      <a href={home}>← Tous les projets</a>
+      <a href={`${base}projets/${next.id}`}>Projet suivant : {next.title} →</a>
+      <a href={`mailto:${person.email}?subject=${encodeURIComponent(`Projet ${project.title}`)}`}>Parler de ce projet ↗</a>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  import { initScenes } from '../../scripts/scenes.js';
+  initScenes();
+</script>

@@ -1,0 +1,66 @@
+---
+import Scene from './Scene.astro';
+import Cube from './Cube.astro';
+import Link from './Link.astro';
+import { faceX } from './iso.js';
+
+const label = 'Schéma animé : un visiteur fait une demande, Cloudflare Zero Trust la vérifie, un tunnel la publie jusqu’au conteneur Docker du NAS, qui répond au visiteur. Voie séparée : l’administrateur rejoint le NAS par WireGuard.';
+const bays = [0, 1, 2].map((i) => faceX(2.2, -1.5, 1.5, 0.3 + i * 0.65, 0.7 + i * 0.65));
+const cts = [[-1.9, -1.5], [0.1, -1.5], [-1.9, 0.3], [0.1, 0.3]];
+---
+<Scene id="infra" label={label}>
+  <!-- retour : le conteneur répond au visiteur -->
+  <g class="lk lk--back"><line x1="268" y1="128" x2="40" y2="128" /><text class="sc-verb" text-anchor="middle" x="150" y="146">répond</text></g>
+  <circle class="mv mv-4 an pk" r="3.4" cx="268" cy="128" style="--dx:-228px;--dy:0px" />
+
+  <!-- voie publique -->
+  <text class="sc-pill sc-pill--pub" x="6" y="16">Public</text>
+  <g transform="translate(30 88)">
+    <Cube x={-2.2} y={0.5} z={0} w={0.8} d={0.8} h={1.3} c="var(--v-teal)" />
+    <Cube x={-2.1} y={0.6} z={1.3} w={0.6} d={0.6} h={0.6} c="var(--v-sand)" />
+    <Cube x={-0.8} y={-0.8} z={0} w={1.6} d={1.6} h={0.4} c="var(--v-grey)" />
+    <Cube x={-0.7} y={-0.1} z={0.4} w={1.4} d={0.25} h={1} c="var(--v-white)" />
+  </g>
+  <text class="sc-label" text-anchor="middle" x="30" y="136">Visiteur</text>
+  <Link x1={64} y1={84} x2={118} y2={84} verb="demande" cls="lk--pub" />
+  <circle class="mv mv-1 an pk" r="3.4" cx="64" cy="84" style="--dx:54px;--dy:0px" />
+
+  <g transform="translate(168 82) scale(1.25)">
+    <Cube x={-2} y={-1} z={0} w={4} d={2} h={0.9} c="var(--v-white)" />
+    <Cube x={-1.6} y={-0.7} z={0.9} w={3} d={1.4} h={0.9} c="var(--v-white)" />
+    <Cube x={-0.9} y={-0.4} z={1.8} w={1.6} d={1} h={0.7} c="var(--v-white)" />
+  </g>
+  <g class="sc-key" transform="translate(168 84)">
+    <path class="shield" d="M0,-16 L13,-10 V3 C13,12 5,17 0,20 C-5,17 -13,12 -13,3 V-10 Z" />
+    <rect class="lock" x="-5" y="-1" width="10" height="8" rx="1" /><path class="lock-arc" d="M-3,-1 V-4 A3,3 0 0 1 3,-4 V-1" />
+    <path class="hot hot-2 an" d="M0,-16 L13,-10 V3 C13,12 5,17 0,20 C-5,17 -13,12 -13,3 V-10 Z" />
+  </g>
+  <text class="sc-label sc-label--key" text-anchor="middle" x="168" y="30">Cloudflare Zero Trust</text>
+
+  <Link x1={222} y1={84} x2={262} y2={108} verb="publie" cls="lk--tunnel" dy={-12} dx={-8} />
+  <circle class="mv mv-3 an pk" r="3.4" cx="222" cy="84" style="--dx:40px;--dy:24px" />
+
+  <g transform="translate(298 160)">
+    <Cube x={-2.2} y={-1.8} z={0} w={4.4} d={3.6} h={2.2} c="var(--v-grey)" />
+    {bays.map((b) => <polygon class="bay" points={b} />)}
+    {cts.map(([x, y], i) => <Cube x={x} y={y} z={2.2} w={1.6} d={1.4} h={1} c="var(--v-teal)" cls={i === 0 ? 'sc-ct' : ''} />)}
+  </g>
+  <text class="sc-label" text-anchor="middle" x="296" y="214">NAS · Docker</text>
+
+  <!-- voie d'administration -->
+  <text class="sc-pill sc-pill--adm" x="6" y="170">Admin</text>
+  <g transform="translate(30 204)">
+    <Cube x={-2.2} y={0.5} z={0} w={0.8} d={0.8} h={1.3} c="var(--v-teal)" />
+    <Cube x={-2.1} y={0.6} z={1.3} w={0.6} d={0.6} h={0.6} c="var(--v-sand)" />
+    <Cube x={-0.8} y={-0.8} z={0} w={1.6} d={1.6} h={0.4} c="var(--v-grey)" />
+    <Cube x={-0.7} y={-0.1} z={0.4} w={1.4} d={0.25} h={1} c="var(--v-white)" />
+  </g>
+  <Link x1={64} y1={202} x2={128} y2={202} verb="authentifie" dy={-12} cls="lk--adm" />
+  <g class="key" transform="translate(168 200)">
+    <circle class="key-ring" r="9" cx="-12" cy="0" /><rect class="key-bar" x="-3" y="-2" width="26" height="4" /><rect class="key-bar" x="14" y="2" width="4" height="7" /><rect class="key-bar" x="20" y="2" width="4" height="5" />
+  </g>
+  <text class="sc-label" text-anchor="middle" x="168" y="236">WireGuard</text>
+  <Link x1={206} y1={198} x2={262} y2={178} verb="accède" dy={-12} cls="lk--adm" />
+  <circle class="pk pk--adm an adm" r="3.2" cx="64" cy="202" style="--dx:64px;--dy:0px" />
+  <circle class="pk pk--adm an adm" r="3.2" cx="206" cy="198" style="--dx:56px;--dy:-20px;--late:1" />
+</Scene>

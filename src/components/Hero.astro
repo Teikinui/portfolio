@@ -1,0 +1,36 @@
+---
+import { svgOutline } from '../data/tahiti.js';
+import '../styles/hero.css';
+
+interface Props { cvUrl: string; mailto: string; mailIcon: string; story: string }
+const { cvUrl, mailto, mailIcon, story } = Astro.props;
+const flat = svgOutline();
+---
+<section class="hero" data-tahiti data-story={story} aria-labelledby="hero-t">
+  <div class="hero__island" data-tahiti-island aria-hidden="true">
+    <svg class="hero__flat" data-tahiti-fallback viewBox={flat.viewBox} data-pin-x={flat.pin.x} data-pin-y={flat.pin.y} preserveAspectRatio="xMidYMid meet" focusable="false">
+      <path d={flat.d} />
+    </svg>
+    <canvas class="hero__canvas" data-tahiti-canvas></canvas>
+    <span class="hero__pin" data-flight-origin><i></i><b>Tahiti</b></span>
+  </div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <h1 class="display" id="hero-t">Teikinui Decian,<br /><span class="soft">apprenti architecte cloud.</span></h1>
+      <p class="lede">J’ai participé à la migration des applications du Gouvernement de la Polynésie française vers Cloudflare Zero Trust, pour plus de <strong>3 000 utilisateurs</strong>. Aujourd’hui en MSc Cloud à EPITECH Paris, je cherche une alternance de 2 à 3 ans dès janvier 2027.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href={mailto}>Écrire un e-mail <Fragment set:html={mailIcon} /></a>
+        <a class="btn" href={cvUrl} download>Télécharger le CV
+          <svg class="dn" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M3 12.5h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="hero__meta mono" aria-label="Heure locale et disponibilité">
+      <span>Papeete <b data-clock="Pacific/Tahiti">--:--</b></span>
+      <span>Paris <b data-clock="Europe/Paris">--:--</b></span>
+      <span>Dispo <b>janv. 2027</b></span>
+    </p>
+    <p class="hero__hint mono" aria-hidden="true">Faites défiler <svg viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></p>
+  </div>
+</section>

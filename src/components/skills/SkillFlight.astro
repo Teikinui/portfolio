@@ -1,0 +1,46 @@
+---
+import Cloud from './Cloud.astro';
+import Conteneurs from './Conteneurs.astro';
+import Automatisation from './Automatisation.astro';
+import Reseaux from './Reseaux.astro';
+import Systemes from './Systemes.astro';
+import { toolFacts } from '../../data/tool-facts.js';
+const { group, index, slug } = Astro.props;
+const id = ['cloud', 'conteneurs', 'automatisation', 'reseaux', 'systemes'][index];
+const scenes = [Cloud, Conteneurs, Automatisation, Reseaux, Systemes];
+const Scene = scenes[index];
+const leads = [
+  'Une identité vérifiée. Une porte qui ne s’ouvre qu’aux bonnes personnes.',
+  'Des machines, des conteneurs et leurs échanges sous contrôle.',
+  'Du commit aux serveurs, chaque action entraîne la suivante.',
+  'Un paquet traverse la ville-réseau ; une alerte rejoint l’analyste.',
+  'Des applications aux postes, des données aux disques.',
+];
+const actions = [
+  [['identity', 'Présenter l’identité'], ['access', 'Utilisateur autorisé'], ['play', 'Pause']],
+  [['container', 'Arrêter le conteneur'], ['restart', 'Redémarrer l’hôte']],
+  [['playbook', 'Lancer le playbook']],
+  [['packet', 'Envoyer un paquet'], ['tunnel', 'Tunnel WireGuard actif'], ['alert', 'Déclencher une alerte']],
+  [['deploy', 'Déployer une application']],
+][index];
+---
+<div class="skill-flight col" data-skill={id} id={`skill-${id}`}>
+  <div class="skill-flight__copy">
+    <div class="skill-flight__sr"><h4>{group.group}</h4><ul>{group.items.map((it) => <li>{it} : {toolFacts[it]}</li>)}</ul></div>
+    <p class="skill-flight__count">Survol · famille {index + 1} sur 5</p>
+    <h3 class="skill-flight__title">{group.group}</h3>
+    <p class="skill-flight__lead">{leads[index]}</p>
+    <ul class="skill__items">{group.items.map((it) => <li><button type="button" class="skill__tool" data-tool={slug(it)} data-name={it} aria-pressed="false" title={toolFacts[it]}>{it}</button></li>)}</ul>
+    <div class="skill-flight__fact" aria-live="polite"><span>Où je l’ai utilisé</span><p data-fact>Survolez ou sélectionnez un outil pour découvrir son rôle et les projets liés.</p></div>
+    <div class="skill-flight__actions">{actions.map(([key, text]) => <button type="button" data-action={key} aria-pressed="false">{text}</button>)}</div>
+    {index === 0 && <div class="skill-flight__steps" aria-label="Étapes du contrôle d’accès">{['Identité', 'Vérification', 'Tunnel', 'Application'].map((step, n) => <button type="button" data-action="step" data-phase={n + 1} aria-label={`Étape ${n + 1} : ${step}`}>{step}</button>)}</div>}
+    <p class="skill-flight__feedback" data-feedback aria-live="polite">{index === 0 ? 'Présentez une identité pour franchir la porte.' : leads[index]}</p>
+  </div>
+  <div class={`skill-flight__stage skill-flight__stage--${id}`}>
+    {index === 0 && <div class="skill-flight__corridor" aria-hidden="true"><div class="skill-flight__rack skill-flight__rack--left"><i/><i/><i/><i/></div><div class="skill-flight__door"><span>ENTRA ID</span><b>ZERO TRUST</b><em data-door-state>CONTRÔLE D’ACCÈS</em></div><div class="skill-flight__rack skill-flight__rack--right"><i/><i/><i/><i/></div></div>}
+    <Scene />
+    <svg class="skill-flight__plane" viewBox="0 0 180 130" aria-hidden="true" focusable="false"><path class="flight-plane__shadow" d="M90 123 31 92 90 106 149 92Z"/><path class="flight-plane__wing" d="M90 22 107 76 173 110 167 119 95 101 85 101 13 119 7 110 73 76Z"/><path class="flight-plane__hull" d="M90 9 99 30 100 104 90 117 80 104 81 30Z"/><path class="flight-plane__glass" d="M83 35 90 26 97 35 96 53 84 53Z"/><path class="flight-plane__tail" d="M90 82 122 108 118 113 90 104 62 113 58 108Z"/></svg>
+    <span class="skill-flight__tooltip" data-tooltip role="status"></span>
+  </div>
+  <nav class="skill-flight__nav" aria-label="Familles du survol"><span>Survol {index + 1} sur 5</span>{['Cloud', 'Conteneurs', 'Automatisation', 'Réseaux', 'Stockage'].map((name, n) => <a href={`#skill-${['cloud', 'conteneurs', 'automatisation', 'reseaux', 'systemes'][n]}`} aria-current={n === index ? 'step' : undefined}>{name}</a>)}<a href="#contact">Passer le survol ↗</a></nav>
+</div>

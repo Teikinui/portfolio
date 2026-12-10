@@ -1,0 +1,57 @@
+---
+import { iso } from '../scene/iso.js';
+import Cube from '../scene/Cube.astro';
+const { id, label, nodes: nodes0, links: links0 = [], lights: L0 = [], sp = 1, sz = 1 } = Astro.props;
+const sc = (n) => ({ ...n, x: n.x * sp, y: n.y * sp, z: n.z * sz, w: n.w * sz, d: n.d * sz, h: n.h * sz });
+const nodes = nodes0.map(sc);
+const lights = L0.map((t) => ({ ...t, at: [t.at[0] * sp, t.at[1] * sp, t.at[2] * sz] }));
+const links = links0.map((l) => ({ ...l, a: Array.isArray(l.a) ? [l.a[0] * sp, l.a[1] * sp, l.a[2] * sz] : l.a, b: Array.isArray(l.b) ? [l.b[0] * sp, l.b[1] * sp, l.b[2] * sz] : l.b }));
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+for (const n of nodes) for (const [a, b, c] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]]) {
+  const [px, py] = iso(n.x + a * n.w, n.y + b * n.d, n.z + c * n.h);
+  x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+}
+x0 -= 50; x1 += 50; y0 -= 34; y1 += 34;
+let w = x1 - x0, h = y1 - y0;
+const vb = [x0, y0, w, h].map((v) => +v.toFixed(1)).join(' ');
+const byId = Object.fromEntries(nodes.filter((n) => n.id).map((n) => [n.id, n]));
+const tok = (n) => [].concat(n.tool ?? []).map(slug).join(' ');
+const top = (n) => [n.x + n.w / 2, n.y + n.d / 2, n.z + n.h];
+const pt = (r) => (Array.isArray(r) ? r : top(byId[r]));
+const sorted = [...nodes].sort((a, b) => a.x + a.y + a.w + a.d + a.z * 6 - (b.x + b.y + b.w + b.d + b.z * 6));
+const ls = links.map((l) => {
+  const a = pt(l.a), b = pt(l.b);
+  const [ax, ay] = iso(...a), [bx, by] = iso(...b);
+  return { ...l, ax, ay, bx, by, dx: bx - ax, dy: by - ay, tk: [l.a, l.b].filter((r) => !Array.isArray(r)).map((r) => tok(byId[r])).join(' ') };
+});
+const lab = nodes.filter((n) => n.label).map((n) => {
+  const [cx] = iso(n.x + n.w / 2, n.y + n.d / 2, 0);
+  const y = n.pos === 'a' ? iso(n.x, n.y, n.z + n.h)[1] - 9 : iso(n.x + n.w, n.y + n.d, n.z)[1] + 16;
+  return { t: n.label, x: cx + (n.lx ?? 0), y: y + (n.ly ?? 0), tk: tok(n), key: n.key, id: n.id }; 
+});
+---
+<div class="scene skill__scene" data-skill-scene={id}>
+    <svg viewBox={vb} role="img" aria-label={label} focusable="false">
+      <defs><marker id={`sk-arrow-${id}`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="var(--accent)" /></marker></defs>
+      <g>
+        {ls.map((l) => <line class={`sk-ln ${l.cls ?? ''}`} x1={l.ax} y1={l.ay} x2={l.bx} y2={l.by} marker-end={`url(#sk-arrow-${id})`} />)}
+        {sorted.map((n) => (
+          <g class={`nd${n.key ? ' sc-key' : ''}${n.blink != null ? ' an sk-flick' : ''}`} data-node={tok(n)} data-id={n.id} style={n.blink != null ? `--d:${n.blink}s` : ''}>
+            <Cube x={n.x} y={n.y} z={n.z} w={n.w} d={n.d} h={n.h} c={n.c} />
+          </g>
+        ))}
+        {ls.map((l) => (l.pk ?? []).map((d) => (
+          <g data-node={l.tk}>{l.sq
+            ? <rect class={`an sk-pk sk-sq ${l.pc ?? ''}`} x={l.ax - 3.5} y={l.ay - 3.5} width="7" height="7" rx="1.5" style={`--dx:${l.dx}px;--dy:${l.dy}px;--d:${d}s`} />
+            : <circle class={`an sk-pk ${l.pc ?? ''}`} cx={l.ax} cy={l.ay} r="3.6" style={`--dx:${l.dx}px;--dy:${l.dy}px;--d:${d}s`} />}</g>
+        )))}
+        {lights.map((t) => {
+          const [x, y] = iso(...t.at);
+          return <circle class={`an sk-${t.k ?? 'lit'} sk-${t.c ?? 'g'}`} cx={x} cy={y} r={t.k === 'halo' ? 9 : 3.2} style={`--d:${t.d ?? 0}s`} />;
+        })}
+        {lab.map((l) => <text class={`sc-label${l.key ? ' sc-label--key' : ''}`} data-node={l.tk} data-id={l.id} x={l.x} y={l.y} text-anchor="middle">{l.t}</text>)}
+        {id === 'cloud' && <g class="sk-identity" transform={`translate(${iso(nodes[2].x + nodes[2].w / 2, nodes[2].y + nodes[2].d / 2, nodes[2].z + nodes[2].h)[0]} ${iso(nodes[2].x + nodes[2].w / 2, nodes[2].y + nodes[2].d / 2, nodes[2].z + nodes[2].h)[1] - 15})`}><path d="M0 -11 11 -6 9 7 0 14 -9 7 -11 -6Z" fill="var(--accent)"/><rect x="-5" y="-2" width="10" height="8" rx="1" fill="var(--v-white)"/><path d="M-3 -2v-3a3 3 0 0 1 6 0v3" fill="none" stroke="var(--v-white)" stroke-width="2"/></g>}
+      </g>
+    </svg>
+</div>

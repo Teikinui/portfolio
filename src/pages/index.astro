@@ -1,99 +1,45 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Formation from '../components/Formation.astro';
+import Interlude from '../components/Interlude.astro';
+import Frise from '../components/Frise.astro';
+import ParcoursScene from '../components/ParcoursScene.astro';
+import Infra from '../components/scene/Infra.astro';
+import Ansible from '../components/scene/Ansible.astro';
+import Obsidian from '../components/scene/Obsidian.astro';
+import Jobboard from '../components/scene/Jobboard.astro';
+import '../styles/scene.css';
+import SkillFlight from '../components/skills/SkillFlight.astro';
+import '../styles/skills.css';
+import '../styles/contact.css';
 import portrait from '../assets/portrait.jpeg';
-import { person, experience, projects, stack, education, certifications } from '../data/content.js';
+import { person, journey, projects, stack, story } from '../data/content.js';
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cvUrl = `${base}${person.cv}`;
 const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Alternance architecte cloud')}`;
-
-const scenes = [
-  {
-    name: 'Le profil',
-    tag: 'h1',
-    lines: ['Teikinui Decian,', 'apprenti architecte cloud.'],
-    soft: [1],
-    wide: true,
-    lede: 'Étudiant en Master of Science Cloud à EPITECH Paris. Je cherche une <strong>alternance de 2 à 3 ans dès janvier 2027</strong>, en Île-de-France.',
-    tools: ['4 semaines en entreprise', '2 semaines à l’école'],
-  },
-  {
-    name: 'Accès',
-    tag: 'h2',
-    lines: ['Plus de 3 000', 'utilisateurs passés', 'en Zero Trust.'],
-    lede: 'Au Gouvernement de la Polynésie française, de novembre 2024 à août 2026, j’ai participé à la migration des applications locales vers Cloudflare Zero Trust et géré les accès.',
-    tools: ['Cloudflare Zero Trust', 'Entra ID', 'Intune', 'HarfangLab', 'GLPI'],
-  },
-  {
-    name: 'Automatisation',
-    tag: 'h2',
-    lines: ['Des serveurs', 'configurés', 'par le code.'],
-    lede: 'Scripts PowerShell pour déployer les applications via Intune, playbook Ansible pour configurer Debian, et Rundeck pour automatiser l’administration chez Électricité de Tahiti.',
-    tools: ['Ansible', 'PowerShell', 'Bash', 'Python', 'Rundeck'],
-  },
-  {
-    name: 'Infrastructure',
-    tag: 'h2',
-    lines: ['Une infrastructure', 'que je fais', 'tourner chez moi.'],
-    lede: 'Des services Docker sur un NAS, publiés par Cloudflare Tunnel et protégés par Zero Trust, administrés à distance par WireGuard.',
-    tools: ['Docker', 'Proxmox', 'Cloudflare Tunnel', 'WireGuard', 'TrueNAS'],
-  },
-];
-
-// Schémas : boîtes dimensionnées selon le libellé.
-// 'h' : tracé horizontal (bureau). 'v' : tracé vertical, texte plus grand (mobile).
-function layout(p, mode = 'h') {
-  const v = mode === 'v';
-  const nodes = Object.fromEntries(Object.entries(p.nodes).map(([k, n]) => {
-    const [x, y] = v ? n.m : [n.x, n.y];
-    const w = v ? Math.max(58, n.label.length * 7.6 + 26) : Math.max(64, n.label.length * 7.1 + 30);
-    return [k, { ...n, x, y, w, h: v ? 32 : 28 }];
-  }));
-  const edges = p.edges.map(([a, b]) => {
-    const A = nodes[a], B = nodes[b];
-    if (v && Math.abs(B.y - A.y) > Math.abs(B.x - A.x) * 0.6) {
-      const down = B.y > A.y;
-      const y1 = A.y + (down ? A.h / 2 : -A.h / 2);
-      const y2 = B.y + (down ? -B.h / 2 : B.h / 2);
-      const my = (y1 + y2) / 2;
-      return Math.abs(A.x - B.x) < 1
-        ? `M${A.x},${y1} L${B.x},${y2}`
-        : `M${A.x},${y1} C${A.x},${my} ${B.x},${my} ${B.x},${y2}`;
-    }
-    const x1 = A.x + (B.x >= A.x ? A.w / 2 : -A.w / 2);
-    const x2 = B.x + (B.x >= A.x ? -B.w / 2 : B.w / 2);
-    const mx = (x1 + x2) / 2;
-    return Math.abs(A.y - B.y) < 1
-      ? `M${x1},${A.y} L${x2},${B.y}`
-      : `M${x1},${A.y} C${mx},${A.y} ${mx},${B.y} ${x2},${B.y}`;
-  });
-  // cadre ajusté au contenu
-  const xs = Object.values(nodes).flatMap((n) => [n.x - n.w / 2, n.x + n.w / 2]);
-  const ys = Object.values(nodes).flatMap((n) => [n.y - n.h / 2, n.y + n.h / 2]);
-  const pad = v ? 14 : 0;
-  const box = v
-    ? `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + pad * 2} ${Math.max(...ys) - Math.min(...ys) + pad * 2}`
-    : '-24 -14 528 328';
-  return { nodes, edges, box };
-}
 
 const mailIcon = '<svg class="ne" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
 const title = 'Teikinui Decian — Apprenti architecte cloud, alternance dès janvier 2027';
 const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en Master of Science Cloud à EPITECH Paris. Zero Trust, automatisation, infrastructure. Alternance en Île-de-France dès janvier 2027.';
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} skipTo="#parcours">
   <header class="header" data-header>
     <div class="wrap header__inner">
       <a class="brand" href="#top" aria-label="Teikinui Decian, retour en haut">
         <b>Teikinui Decian</b><span>Apprenti architecte cloud</span>
       </a>
       <nav class="nav" aria-label="Navigation principale">
+        <a class="nav__mobile-projects" href="#projets">Projets</a>
         <div class="nav__links">
-          <a href="#competences">Compétences</a>
           <a href="#parcours">Parcours</a>
+          <a href="#formation">Formation</a>
           <a href="#projets">Projets</a>
+          <a href="#competences">Compétences</a>
           <a href={cvUrl} download>CV</a>
         </div>
         <a class="btn btn--solid btn--sm nav__mail" href={mailto} aria-label="Écrire un e-mail à Teikinui Decian">
@@ -108,190 +54,127 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
   </header>
 
   <main id="top">
-    <section class="film" data-film aria-label="Présentation">
-      <div class="film__stage">
-        <canvas class="film__canvas" data-film-canvas aria-hidden="true"></canvas>
-        <div class="film__shade" aria-hidden="true"></div>
-        <div class="film__progress" aria-hidden="true">
-          {scenes.map(() => <i data-seg></i>)}
-        </div>
+    <div class="rail" data-rail>
+    <div class="rail__stick" data-stick>
+    <div class="rail__track" data-track>
+    <svg class="flight" data-flight aria-hidden="true" focusable="false"></svg>
 
-        <div class="scenes">
-          {scenes.map((s, i) => {
-            const Tag = s.tag;
-            return (
-              <div class={`scene${i === 0 ? ' is-active' : ''}${s.wide ? ' scene--wide' : ''}`} data-scene data-name={s.name} aria-hidden={i === 0 ? 'false' : 'true'}>
-                <div class="wrap">
-                  <div class="scene__inner">
-                    <Tag class={`scene__title ${i === 0 ? 'display' : 'h2'}`}>
-                      {s.lines.map((l, k) => (
-                        <span class={`ln${s.soft?.includes(k) ? ' soft' : ''}`}><span>{l}</span></span>
-                      ))}
-                    </Tag>
-                    <div class="scene__meta">
-                      <p class="lede" set:html={s.lede} />
-                      <p class="tools">{s.tools.map((t) => <span>{t}</span>)}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+    <Hero cvUrl={cvUrl} mailto={mailto} mailIcon={mailIcon} story={story.hero} />
 
-        <div class="film__foot">
-          <div class="wrap">
-            <button class="btn btn--glass next" type="button" data-next>
-              <span class="idx" data-next-idx>02</span>
-              <span data-next-label>Suivant — Accès</span>
-            </button>
-            <div class="telemetry mono" aria-label="Informations en direct">
-              <span data-scene-idx class="opt2">01 / 04</span>
-              <span class="opt live">Paris <b data-clock="Europe/Paris">--:--</b></span>
-              <span class="opt">Papeete <b data-clock="Pacific/Tahiti">--:--</b></span>
-              <span class="opt3">Chargé en <b data-load>—</b></span>
-              <span class="opt4">Dispo <b>janv. 2027</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Interlude text={story.parcours} seed={1} />
 
-    <section class="section" id="competences" aria-labelledby="competences-t">
-      <div class="wrap">
-        <div class="grid section__head">
-          <h2 class="h2" id="competences-t">Compétences</h2>
-          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets.</p>
-        </div>
-        {stack.map((s) => (
-          <div class="grid skill">
-            <h3 class="skill__group">{s.group}</h3>
-            <ul class="skill__items">{s.items.map((it) => <li>{it}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="section" id="parcours" aria-labelledby="parcours-t">
-      <div class="wrap">
-        <div class="grid section__head">
+    <section class="chapter" id="parcours" aria-labelledby="parcours-t">
+        <div class="chapter__head col">
           <h2 class="h2" id="parcours-t">Parcours</h2>
-          <p class="body">Trois postes en Polynésie française, des réseaux d’un fournisseur d’électricité à la sécurité des accès d’une administration.</p>
+          <p class="body">Des réseaux appris à Tahiti à la sécurité des accès d’une administration, puis le cloud à Paris. Chaque étape prolonge la précédente.</p>
         </div>
-        {experience.map((job) => (
-          <article class="grid job">
-            <p class="job__when mono">{job.dates}</p>
-            <div class="job__head">
-              <h3 class="h3">{job.role}</h3>
-              <p class="job__org">{job.org}</p>
+        <Frise />
+        {journey.map((step, index) => (
+          <article class={`step col${step.now ? ' step--now' : ''}`} data-story={step.story}>
+            <p class="step__when mono"><span class="step__date">{step.dates}</span>{step.now && <span class="step__live" aria-hidden="true"></span>}</p>
+            <div class="step__head">
+              <h3 class="h3">{step.title}</h3>
+              <p class="step__org">{step.org}</p>
             </div>
-            <div class="job__body">
-              <p class="job__lead">{job.lead}</p>
-              {job.points && (
-                <ul class="job__points">{job.points.map((pt) => <li>{pt}</li>)}</ul>
+            <ParcoursScene step={step} index={index} />
+            <div class="step__body">
+              <p class="step__lead">{step.lead}</p>
+              {step.stat && <p class="step__stat"><b data-count={parseInt(step.stat.value.replace(/\D/g, ''), 10)}>{step.stat.value}</b><span>{step.stat.label}</span></p>}
+              {step.points && (
+                <ul class="step__points">{step.points.map((pt) => <li>{pt}</li>)}</ul>
               )}
+              {step.tools && <p class="tools">{step.tools.map((t) => <span>{t}</span>)}</p>}
             </div>
           </article>
         ))}
-      </div>
     </section>
 
-    <section class="section" id="projets" aria-labelledby="projets-t">
-      <div class="wrap">
-        <div class="grid section__head">
+    <Interlude text={story.formation} seed={5} />
+
+    <Formation />
+
+    <Interlude text={story.projets} seed={2} />
+
+    <section class="chapter" id="projets" aria-labelledby="projets-t">
+        <div class="chapter__head col">
           <h2 class="h2" id="projets-t">Projets</h2>
-          <p class="body">Ce que je construis en dehors du travail et à l’école. Chaque schéma montre le vrai chemin des données.</p>
+          <p class="body">Ce que je construis en dehors du travail et à l’école. Chaque scène montre le vrai chemin des données.</p>
         </div>
         {projects.map((p) => {
-          const views = [['h', layout(p, 'h')], ['v', layout(p, 'v')]];
-          const label = `Schéma : ${p.edges.map(([a, b]) => `${p.nodes[a].label} vers ${p.nodes[b].label}`).join(', ')}`;
           return (
-            <article class="grid project" data-project={p.id}>
+            <a class="project col" data-story={p.story} data-project={p.id} href={`${base}projets/${p.id}/`} aria-label={`Voir le détail du projet : ${p.title}`}>
               <div class="project__text">
                 <h3 class="h3">{p.title}</h3>
                 <p class="body">{p.text}</p>
                 {p.note && <p class="project__note">{p.note}</p>}
                 <p class="tools">{p.tags.map((t) => <span>{t}</span>)}</p>
+                <span class="project__open">Voir le projet <Fragment set:html={mailIcon} /></span>
               </div>
-              <figure class="project__fig" data-diagram>
-                {views.map(([mode, { nodes, edges, box }]) => (
-                  <svg class={`dg dg--${mode}`} viewBox={box} role="img" aria-label={label}>
-                    {edges.map((d) => <path class="dg-edge" d={d} />)}
-                    <g data-packets></g>
-                    {Object.values(nodes).map((n) => (
-                      <g class={`dg-node${n.key ? ' dg-node--key' : ''}`}>
-                        <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx="2" />
-                        <text x={n.x} y={n.y + 0.5}>{n.label}</text>
-                      </g>
-                    ))}
-                  </svg>
-                ))}
-              </figure>
-            </article>
+              {p.id === 'infra' ? <Infra /> : p.id === 'ansible' ? <Ansible /> : p.id === 'obsidian' ? <Obsidian /> : <Jobboard />}
+            </a>
           );
         })}
-      </div>
     </section>
 
-    <section class="section" id="formation" aria-labelledby="formation-t">
-      <div class="wrap">
-        <div class="grid section__head">
-          <h2 class="h2" id="formation-t">Formation</h2>
-          <p class="body">Un BTS orienté réseaux à Tahiti, puis un master cloud à Paris, suivi en alternance.</p>
+    <Interlude text={story.competences} seed={3} />
+
+    <section class="chapter" id="competences" aria-labelledby="competences-t">
+        <div class="chapter__head col">
+          <h2 class="h2" id="competences-t">Compétences</h2>
+          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets, regroupés par famille.</p>
         </div>
-        <div class="grid">
-          {education.map((e) => (
-            <div class="edu">
-              <h3 class="h3">{e.title}</h3>
-              <p class="edu__place">{e.place}<span class="edu__when mono">{e.dates}</span></p>
-              <p class="edu__note">{e.note}</p>
-            </div>
-          ))}
-          <div class="grid certs">
-            <h3 class="certs__label">Certifications</h3>
-            <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
-          </div>
-        </div>
-      </div>
+        {stack.map((s, i) => <SkillFlight group={s} index={i} slug={slug} />)}
     </section>
+
+    <Interlude text={story.contact} seed={4} />
 
     <section class="contact" id="contact" aria-labelledby="contact-t">
-      <div class="wrap">
-        <div class="grid contact__grid">
+      <div class="contact__inner">
+        <div class="contact__grid">
           <div class="contact__main">
-            <h2 class="display" id="contact-t">Disponible en alternance<br /><span class="soft">dès janvier 2027.</span></h2>
-            <a class="contact__mail link" href={mailto}>{person.email} <span class="arr" aria-hidden="true"><Fragment set:html={mailIcon} /></span></a>
-            <div class="contact__actions">
-              <a class="btn btn--solid" href={cvUrl} download>
-                Télécharger le CV
-                <svg class="dn" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M3 12.5h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-              </a>
-              <a class="btn" href={person.linkedin} target="_blank" rel="noopener">
-                LinkedIn
-                <svg class="ne" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-              </a>
-              <a class="btn" href={person.githubRepo} target="_blank" rel="noopener">
-                Dépôt GitHub
-                <svg class="ne" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-              </a>
+            <h2 class="display" id="contact-t">Parlons de<br /><span class="soft">la suite.</span></h2>
+            <p class="contact__intro">J’ai commencé par les réseaux à Tahiti, puis la sécurité des accès. Aujourd’hui, je prépare mon MSc Cloud à Paris et je cherche une équipe avec qui continuer à apprendre et à construire.</p>
+            <p class="contact__personal">Je vis à Évry-Courcouronnes. En dehors de l’informatique, je joue du piano.</p>
+            <p class="contact__availability">Alternance dès janvier 2027 · 4 semaines en entreprise, 2 semaines à l’école</p>
+            <div class="contact__mail-row">
+              <a class="contact__mail link" href={mailto} data-flight-end>{person.email} <span class="arr" aria-hidden="true"><Fragment set:html={mailIcon} /></span></a>
+              <button class="contact__copy" type="button" data-copy-email data-email={person.email} hidden>Copier l’adresse</button>
             </div>
+            <p class="contact__feedback" data-copy-feedback aria-live="polite"></p>
+            <a class="btn contact__cv" href={cvUrl} download>
+              Télécharger le CV
+              <svg class="dn" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M3 12.5h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
           </div>
           <div class="contact__photo">
             <figure>
               <Image src={portrait} alt="Portrait de Teikinui Decian" widths={[320, 485]} sizes="(max-width: 860px) 300px, 22vw" loading="lazy" />
             </figure>
-            <p>Basé à Évry-Courcouronnes. Français, anglais B2. Permis A et B. Pianiste à mes heures.</p>
           </div>
         </div>
         <footer class="footer">
           <span>© 2026 Teikinui Decian</span>
-          <nav aria-label="Liens"><a href="#top">Haut de page</a></nav>
+          <nav aria-label="Liens"><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={person.githubRepo} target="_blank" rel="noopener">GitHub</a><a href="#top">Haut de page</a></nav>
         </footer>
       </div>
     </section>
+    </div>
+    </div>
+    </div>
   </main>
 
   <script>
     import '../scripts/main.js';
+    const copyEmail = document.querySelector('[data-copy-email]');
+    if (copyEmail && navigator.clipboard) copyEmail.hidden = false;
+    copyEmail?.addEventListener('click', async () => {
+      const feedback = document.querySelector('[data-copy-feedback]');
+      try {
+        await navigator.clipboard.writeText(copyEmail.dataset.email);
+        if (feedback) feedback.textContent = 'Adresse copiée.';
+      } catch {
+        if (feedback) feedback.textContent = 'Copie indisponible. Utilisez le lien e-mail.';
+      }
+    });
   </script>
 </Base>

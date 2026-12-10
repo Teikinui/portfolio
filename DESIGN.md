@@ -1,184 +1,66 @@
 ---
 name: Teikinui Decian — Portfolio
-description: Un film monochrome de particules, puis une page éditoriale nette, pour un apprenti architecte cloud.
+description: Une île de Tahiti en voxels 3D, et un avion piloté par le défilement qui raconte le parcours jusqu'au contact.
 colors:
-  night-ground: "#0b0c0e"
-  bone-ink: "#ecebe6"
-  ash-ink: "#a3a29c"
-  dust-ink: "#87867f"
-  paper-ground: "#efeee9"
-  carbon-ink: "#0f1012"
-  graphite-ink: "#4a4945"
-  pencil-ink: "#6b6a65"
+  lagon-ground: "#0a2a30"
+  lagon-raise: "#0f3a42"
+  sable-ink: "#f6f2de"
+  brume-ink: "#bdd1cb"
+  lagune-ink: "#88a6a0"
+  hibiscus: "#ff8a6b"
+  sable-ground: "#f7f3e2"
+  sable-raise: "#ece6cc"
+  lagon-ink: "#10302f"
+  hibiscus-light: "#c2371c"
 typography:
-  display:
-    fontFamily: "Host Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.875rem, 1.1rem + 6.6vw, 6rem)"
-    fontWeight: 300
-    lineHeight: 0.95
-    letterSpacing: "-0.038em"
-  headline:
-    fontFamily: "Host Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem)"
-    fontWeight: 300
-    lineHeight: 1
-    letterSpacing: "-0.034em"
-  title:
-    fontFamily: "Host Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem)"
-    fontWeight: 340
-    lineHeight: 1.08
-    letterSpacing: "-0.026em"
-  lede:
-    fontFamily: "Host Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem)"
-    fontWeight: 340
-    lineHeight: 1.42
-    letterSpacing: "-0.012em"
-  body:
-    fontFamily: "Host Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)"
-    fontWeight: 380
-    lineHeight: 1.55
-  label:
-    fontFamily: "Geist Mono Variable, ui-monospace, Menlo, monospace"
-    fontSize: "0.6875rem"
-    fontWeight: 420
-    letterSpacing: "0.06em"
-rounded:
-  edge: "2px"
-  pastille: "999px"
-spacing:
-  gutter: "clamp(16px, 1.8vw, 28px)"
-  margin: "clamp(20px, 3.6vw, 56px)"
-  section: "clamp(104px, 17vh, 200px)"
-components:
-  button-solid:
-    backgroundColor: "{colors.bone-ink}"
-    textColor: "{colors.night-ground}"
-    rounded: "{rounded.edge}"
-    padding: "0 22px"
-    height: "48px"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.bone-ink}"
-    rounded: "{rounded.edge}"
-    padding: "0 22px"
-    height: "48px"
-  button-next:
-    backgroundColor: "{colors.night-ground}"
-    textColor: "{colors.bone-ink}"
-    rounded: "{rounded.pastille}"
-    padding: "0 22px"
-    height: "48px"
-  nav-mail:
-    backgroundColor: "{colors.bone-ink}"
-    textColor: "{colors.night-ground}"
-    rounded: "{rounded.edge}"
-    padding: "0 16px"
-    height: "44px"
+  sans: "IBM Plex Sans Variable, Helvetica Neue, Arial, sans-serif"
+  mono: "IBM Plex Mono, ui-monospace, Menlo, monospace"
+  display: "clamp(2.875rem, 1.1rem + 6.6vw, 6rem)"
+  headline: "clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem)"
 ---
 
 # Design System: Teikinui Decian — Portfolio
 
 ## Overview
 
-**Creative North Star: "Le champ éclairé"**
+**Creative North Star : « L'île et l'avion »**
 
-Une seule matière, la lumière d'un nuage de points, raconte le travail : un champ ondulant se resserre en porte d'accès, puis en grille de serveurs, puis en pile d'infrastructure. Tout le reste de la page se tient en retrait de ce film : encre sur fond, filets d'un pixel, typographie légère, aucune couleur d'accent. L'emphase vient de la lumière et de la graisse, jamais d'une teinte.
+Le portfolio commence à Tahiti : une île en voxels, en 3D isométrique, occupe la moitié droite du premier écran, avec des arcs corail entre ses nœuds. Un petit avion en part et sert de fil conducteur : il suit une trajectoire tracée par le défilement, laisse une traînée pointillée derrière lui et affiche une courte phrase d'histoire à chaque escale (`data-story`).
 
-La densité est éditoriale : de grandes marges, une grille de 12 colonnes, des sections séparées par des filets plutôt que par des boîtes. Le mouvement est lent et continu (ondes, flux de particules, paquets le long des schémas) ; rien ne rebondit, rien ne clignote sans mesurer quelque chose de réel.
+La page défile **de droite à gauche** sur une piste horizontale : accueil, interludes de nuages en voxels (« Mon histoire, dans l'ordre. »), parcours, projets, compétences, contact. L'accueil n'a ni bord ni fond propre : l'île, ses nuages et la traînée débordent sur l'interlude.
 
-**Key Characteristics:**
-- Monochrome strict, deux thèmes symétriques (nuit / papier) avec bascule.
-- Un seul objet WebGL, piloté par le défilement, avec des paliers entre les scènes.
-- Host Grotesk en graisse 300 pour l'affichage, mono réservée aux données mesurées.
-- Formes à angles nets (2px) ; la seule pastille est « Suivant ».
-- Des schémas dessinés en traits fins sur le fond même de la page, sans carte.
+- **Parcours** : une colonne datée par étape, chacune avec un schéma SVG (réseaux, Rundeck, GLPI, etc.).
+- **Projets** : une scène isométrique animée par projet (`src/components/scene/`, `src/scripts/scenes.js`), plus une page par projet.
+
+## Rail horizontal
+
+- `src/scripts/rail.js` : sur grand écran (≥ 861 px de large, ≥ 620 px de haut), la piste est épinglée et le défilement vertical la fait glisser (`html.rail-pinned`). Sinon (mobile, écran bas), c'est un défilement horizontal natif.
+- L'avion est un SVG unique dans la piste ; la pastille d'histoire se tient dans la bande libre entre l'en-tête et les colonnes, pour ne jamais recouvrir le texte.
+- Les ancres (`#projets`, nav) et le focus clavier sont convertis en position de piste par `rail.goTo`.
+- Les révélations (`life.js`) mesurent après chaque déplacement de piste (événement `rail:move`).
 
 ## Colors
 
-Encre et fond, rien d'autre : la hiérarchie passe par trois niveaux d'encre.
+Palette « lagon et hibiscus » : fond sarcelle profond (sable crème en thème clair), trois niveaux d'encre, **un seul accent corail**, qui est aussi la couleur du fil.
 
-### Neutral
-- **Night Ground** (night-ground) : fond du thème sombre, page entière et canvas.
-- **Bone Ink** (bone-ink) : texte principal sombre, particules, bouton plein.
-- **Ash Ink** (ash-ink) : texte secondaire (ledes, corps, lignes douces des titres).
-- **Dust Ink** (dust-ink) : métadonnées, outils, télémétrie ; réglé pour tenir AA sur Night Ground.
-- **Paper Ground** (paper-ground) : fond du thème clair.
-- **Carbon Ink** (carbon-ink) : texte et particules du thème clair.
-- **Graphite Ink** (graphite-ink) et **Pencil Ink** (pencil-ink) : encres secondaire et tertiaire du thème clair.
-- Les filets sont l'encre à 11–12 % d'opacité (`--line`), 24–28 % pour les contours (`--line-2`).
+- **Lagon** (`#0a2a30`) fond sombre ; **Sable** (`#f6f2de`) texte principal ; **Brume** et **Lagune** pour le texte secondaire et les métadonnées.
+- **Hibiscus** (`#ff8a6b`, `#c2371c` en thème clair) : avion, traînée, nœuds, bouton principal. Rien d'autre.
+- Filets : l'encre à 12 % d'opacité, 27–30 % pour les contours.
 
-### Named Rules
-**The No-Accent Rule.** Aucune couleur d'accent, nulle part. Si quelque chose doit ressortir, il gagne de la lumière (encre plus claire) ou de la graisse, pas une teinte.
-
-**The Two-Grounds Rule.** Chaque valeur existe dans les deux thèmes ; un ajout qui ne fonctionne que dans l'un des deux n'est pas terminé.
+**Règles.** Aucun violet. Chaque valeur existe dans les deux thèmes. L'accent ne sert qu'au réseau et aux actions.
 
 ## Typography
 
-**Display Font:** Host Grotesk Variable (avec Helvetica Neue, Arial)
-**Body Font:** Host Grotesk Variable
-**Label/Mono Font:** Geist Mono Variable (avec ui-monospace)
+IBM Plex Sans (variable) pour le texte, IBM Plex Mono pour les données mesurées (dates, heures Papeete/Paris). Titres légers et serrés, corps autour de 1 rem. Aucune légende sous un visuel.
 
-**Character:** Une grotesque légère et serrée qui se lit comme une voix calme ; la mono n'apparaît que là où un chiffre est mesuré.
+## Motion & 3D
 
-### Hierarchy
-- **Display** (300, jusqu'à 6rem, 0.95) : titre du profil et appel de contact. Deux lignes, la seconde en Ash Ink.
-- **Headline** (300, jusqu'à 4.25rem, 1) : titres des scènes et des sections.
-- **Title** (340, jusqu'à 2.375rem, 1.08) : postes, projets, diplômes.
-- **Lede** (340, jusqu'à 1.4375rem, 1.42) : paragraphe d'une scène, 44ch max.
-- **Body** (380, ~1rem, 1.55) : texte courant, 52–60ch.
-- **Label** (Geist Mono 420, 0.6875rem, 0.06em, capitales, chiffres tabulaires) : heures, dates, index de scène, temps de chargement.
+- Scène Three.js (`src/scripts/tahiti-diorama.js`) générée depuis `src/data/tahiti.js` : la même côte sert à la 3D, au repli SVG et aux tests.
+- Repli SVG sans WebGL ; le contenu est entièrement lisible sans script.
+- `prefers-reduced-motion` : l'avion et sa traînée sont posés d'un bloc, sans animation au défilement.
 
-### Named Rules
-**The Measured-Mono Rule.** La mono est réservée aux valeurs mesurées ou datées. Elle ne sert jamais de costume « technique » ni d'étiquette au-dessus d'un titre.
+## Don'ts
 
-**The Light-Weight Rule.** L'affichage reste à 300 ; l'emphase dans un paragraphe passe à 420 et à l'encre principale, jamais au gras.
-
-## Layout
-
-Conteneur de 1600px max, marges fluides (spacing.margin), grille de 12 colonnes (gouttière spacing.gutter). Les sections s'ouvrent par un en-tête titre / phrase (colonnes 1–6 et 8–12) fermé par un filet, puis des rangées séparées par des filets. Le film occupe 400svh avec une scène collante de 100svh ; le texte de scène est ancré en bas à gauche, la barre de progression en 4 segments sous l'en-tête, la télémétrie sur un filet pleine largeur en bas.
-
-Sous 860px, tout passe en une colonne, les dates de poste suivent l'employeur et les schémas basculent sur un tracé vertical dédié. Sous 960px, la navigation se réduit au bouton e-mail et au thème ; sous 560px le rôle disparaît de la marque.
-
-## Elevation & Depth
-
-Aucune ombre. La profondeur vit dans le film : taille et luminosité des points selon la distance, mélange additif en sombre, normal en clair. Hors du film, la page est plate ; seul l'en-tête prend un voile flouté une fois le film passé.
-
-**The Flat-Page Rule.** Rien ne se soulève au-dessus du fond : ni carte, ni panneau surélevé, ni ombre portée.
-
-## Shapes
-
-Angles nets à 2px sur les boutons, le bouton de thème, les nœuds des schémas et le portrait. Seule la pastille « Suivant » est entièrement arrondie, comme une commande de lecture. Les séparations sont des filets d'un pixel.
-
-## Components
-
-### Buttons
-- **Shape:** angles nets (2px), hauteur 48px (44px dans l'en-tête).
-- **Solid:** Bone Ink sur Night Ground (inversé en clair).
-- **Outline:** fond transparent, contour `--line-2`.
-- **Hover / Focus:** l'encre remplit le bouton depuis le centre (0.55s, ease-out expo) ; focus en contour 1.5px décalé de 4px.
-
-### Navigation
-- Marque à gauche (nom + rôle en Dust Ink), ancres Parcours / Projets / Compétences / CV, bouton plein « Écrire un e-mail » à droite, bascule de thème carrée. L'ancre courante passe en encre principale.
-
-### Film (signature)
-- Un nuage de 16 000 points (7 000 sur petit écran) qui passe d'un champ ondulant à une porte traversée par un flux, à une grille de 4 × 3 serveurs, puis à trois plateaux reliés par des colonnes de flux. Paliers entre scènes, rotation lente, réaction légère au pointeur.
-
-### Schémas de projets
-- Traits fins sur le fond de la page entre deux filets ; nœuds rectangulaires à 2px, le nœud clé contouré en encre pleine ; des paquets lumineux parcourent les liaisons tant que le schéma est visible.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** tirer chaque titre de scène d'un fait réel du CV (chiffre, outil, employeur).
-- **Do** garder la mono pour les heures, dates, index et temps de chargement.
-- **Do** séparer par des filets d'un pixel plutôt que par des fonds ou des boîtes.
-- **Do** tester chaque ajout dans les deux thèmes et sous 400px.
-
-### Don't:
-- **Don't** ajouter une couleur d'accent, un dégradé de texte ou une lueur.
-- **Don't** utiliser des cartes, des pilules ou des panneaux surélevés (seule exception : la pastille « Suivant »).
-- **Don't** poser une étiquette ou une date au-dessus d'un titre.
-- **Don't** utiliser des glyphes Unicode comme icônes ; les flèches sont des SVG au trait de 1.3.
+- Pas de seconde couleur d'accent, pas de dégradé décoratif.
+- Pas de cartes ni de cadres autour des sections : filets d'un pixel.
+- Pas de budget de voxels au-delà du mobile (testé dans `tests/diorama.test.mjs`).

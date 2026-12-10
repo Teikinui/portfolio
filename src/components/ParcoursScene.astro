@@ -1,0 +1,93 @@
+---
+import Cube from './scene/Cube.astro';
+import Link from './scene/Link.astro';
+
+interface Props { step: { title: string; org: string; lead: string; schema: string[][]; points?: string[]; tools?: string[]; stat?: { value: string } }; index: number }
+const { step, index } = Astro.props;
+const security = index === 3;
+const label = `Scène isométrique : ${step.title}. ${step.lead} ${step.points?.join(' ') ?? ''}`;
+const scenes = [
+  { nodes: ['Réseaux', 'Systèmes', 'Infrastructure'], verbs: ['apprend', 'relie'], colors: ['--v-teal', '--v-sand', '--v-grey'] },
+  { nodes: ['Rundeck', 'Scripts', 'Red Hat'], verbs: ['automatise', 'déploie'], colors: ['--v-teal', '--v-sand', '--v-grey'] },
+  { nodes: ['Utilisateurs', 'GLPI', 'VMware · NAS · Cisco'], verbs: ['signale', 'prépare'], colors: ['--v-sand', '--v-teal', '--v-grey'] },
+  null,
+  { nodes: ['Cours', 'Projets Cloud', 'Alternance 2027'], verbs: ['construit', 'applique'], colors: ['--v-sand', '--v-teal', '--v-grey'] },
+];
+const scene = scenes[index];
+const learned = [
+  'Appris : réseaux, systèmes, infrastructure',
+  'Appris : automatiser avec Rundeck',
+  'Appris : du ticket GLPI au serveur',
+  'Appris : Zero Trust, Intune, PowerShell',
+  'En cours : le cloud, en alternance',
+][index];
+---
+<figure class="step__fig scene journey-scene" data-scene={`parcours-${index}`}>
+  <svg viewBox="0 0 550 252" role="img" aria-label={label} focusable="false">
+    <g class="journey-road" aria-hidden="true">
+      <polygon points="-40,238 590,238 590,248 -40,248" />
+      <line x1="-40" y1="243" x2="590" y2="243" />
+    </g>
+    <g class="journey-hero" transform="translate(498 238) scale(1.25)">
+      <g class="journey-hero__walk">
+        {index === 0 && <Cube x={0.9} y={-0.4} z={0} w={0.7} d={0.9} h={0.2} c="var(--v-teal)" />}
+        {index === 1 && <Cube x={1} y={-0.5} z={0} w={0.8} d={1} h={1} c="var(--v-grey)" />}
+        {index === 2 && <><path class="journey-headset" d="M-9 -34 q9 -12 18 0" /><rect class="journey-ticket" x="-52" y="-38" width="14" height="9" /><rect class="journey-ticket journey-ticket--2" x="-52" y="-38" width="14" height="9" /></>}
+        <Cube x={-0.5} y={-0.5} z={0} w={1} d={1} h={1.3} c="var(--accent)" />
+        <Cube x={-0.4} y={-0.4} z={1.3} w={0.8} d={0.8} h={0.8} c="#f2cfa6" />
+        {index === 3 && <rect class="journey-badge" x="2" y="-18" width="9" height="11" />}
+        {index === 4 && <g class="journey-cloud"><ellipse cx="0" cy="-48" rx="14" ry="7" /><ellipse cx="-8" cy="-45" rx="8" ry="5" /><ellipse cx="8" cy="-45" rx="9" ry="5" /></g>}
+      </g>
+    </g>
+    <text class="journey-label journey-learned" x="0" y="226">{learned}</text>
+    {security ? (
+      <>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <g class="journey-agent" transform={`translate(${28 + (i % 3) * 20} ${62 + Math.floor(i / 3) * 22})`}>
+            <circle r="4" cy="-7" /><path d="M-5 5 L-5 -2 L5 -2 L5 5" />
+          </g>
+        ))}
+        <text class="journey-label" text-anchor="middle" x="48" y="128">3 000+ agents</text>
+        <text class="journey-label journey-alert" text-anchor="middle" x="48" y="148">× intrus bloqué</text>
+        <Link x1={86} y1={72} x2={158} y2={72} verb="vérifie" dy={-12} />
+        <circle class="journey-packet" cx="86" cy="72" r="3" style="--dx:72px;--dy:0px" />
+        <g transform="translate(205 85)"><Cube x={-2} y={-1} z={0} w={4} d={2} h={2.3} c="var(--v-teal)" /></g>
+        <text class="journey-label journey-label--key" text-anchor="middle" x="205" y="128">Cloudflare</text>
+        <text class="journey-label journey-label--key" text-anchor="middle" x="205" y="146">Zero Trust</text>
+        <text class="journey-label" text-anchor="middle" x="205" y="164">Entra ID</text>
+        <Link x1={250} y1={72} x2={318} y2={72} verb="autorise" dy={-12} />
+        <circle class="journey-packet" cx="250" cy="72" r="3" style="--dx:68px;--dy:0px" />
+        <g transform="translate(365 85)"><Cube x={-2} y={-1} z={0} w={4} d={2} h={2.3} c="var(--v-grey)" /></g>
+        <text class="journey-label" text-anchor="middle" x="365" y="128">Applications</text>
+        <text class="journey-label" text-anchor="middle" x="365" y="146">locales</text>
+        <Link x1={410} y1={72} x2={468} y2={72} verb="installe" dy={-12} />
+        <circle class="journey-packet" cx="410" cy="72" r="3" style="--dx:58px;--dy:0px" />
+        <g transform="translate(505 88)"><Cube x={-1.6} y={-1} z={0} w={3.2} d={2} h={2.2} c="var(--v-sand)" /></g>
+        <text class="journey-label" text-anchor="middle" x="503" y="128">Postes</text>
+        <text class="journey-label" text-anchor="middle" x="503" y="146">Intune</text>
+        <text class="journey-label" text-anchor="middle" x="503" y="164">PowerShell</text>
+        <path class="journey-signal" d="M140 194 L372 194" />
+        <text class="journey-label journey-alert" x="0" y="200">HarfangLab → SOC</text>
+        <text class="journey-label" x="384" y="200">GLPI : ticket</text>
+      </>
+    ) : (
+      <>
+        {scene.nodes.map((name, i) => (
+          <g class={`journey-object journey-object--${i}`}>
+            <g transform={`translate(${87 + i * 182} 106)`}>
+              <Cube x={-2.8} y={-1.6} z={0} w={5.6} d={3.2} h={i === 1 ? 3.4 : 2.4} c={`var(${scene.colors[i]})`} />
+              <circle class="journey-led" cx="15" cy="-15" r="4" />
+            </g>
+            <text class="journey-label" text-anchor="middle" x={87 + i * 182} y="158">{name}</text>
+          </g>
+        ))}
+        <Link x1={128} y1={87} x2={228} y2={87} verb={scene.verbs[0]} dy={-11} />
+        <Link x1={311} y1={87} x2={410} y2={87} verb={scene.verbs[1]} dy={-11} />
+        {[0, 1].map((i) => <circle class="journey-packet" cx={128 + i * 183} cy="87" r="3.5" style="--dx:98px;--dy:0px" />)}
+        {index === 0 && <text class="journey-note" x="275" y="197" text-anchor="middle">BTS SIO · option SISR</text>}
+        {index === 2 && <text class="journey-note" x="275" y="197" text-anchor="middle">Ticket → parc informatique → infrastructure</text>}
+        {index === 4 && <text class="journey-note" x="275" y="197" text-anchor="middle">École · 2 semaines / Entreprise · 4 semaines</text>}
+      </>
+    )}
+  </svg>
+</figure>

@@ -1,0 +1,25 @@
+---
+import Graph from './Graph.astro';
+const S = 'var(--v-grey)', W = 'var(--v-white)';
+const nodes = [
+  { id: 'g', x: 0, y: 4, z: 0, w: 1.8, d: 1.8, h: 1.2, c: 'var(--v-wood)', tool: 'Git', label: 'Git', pos: 'a', lx: -8 },
+  { id: 'n', x: 4, y: 0.5, z: 0, w: 1.8, d: 1.8, h: 1, c: 'var(--v-teal)', tool: 'n8n', label: 'n8n', pos: 'a' },
+  { id: 'r', x: 4, y: 7.5, z: 0, w: 1.8, d: 1.8, h: 1, c: 'var(--v-teal)', tool: 'Rundeck', label: 'Rundeck' },
+  { id: 'p', x: 8, y: -1, z: 0, w: 1.6, d: 1.6, h: 0.8, c: W, tool: 'PowerShell', label: 'PowerShell', pos: 'a' },
+  { id: 'b', x: 8, y: 4, z: 0, w: 1.6, d: 1.6, h: 0.8, c: W, tool: 'Bash', label: 'Bash' },
+  { id: 'y', x: 8, y: 9, z: 0, w: 1.6, d: 1.6, h: 0.8, c: W, tool: 'Python', label: 'Python', lx: -4 },
+  { id: 'a', x: 12, y: 4, z: 0, w: 2, d: 2, h: 1.6, c: 'var(--accent)', key: 1, tool: 'Ansible', label: 'Ansible' },
+  { id: 's1', x: 16, y: 0.5, z: 0, w: 1.4, d: 1.4, h: 1.8, c: S, label: 'Serveurs', pos: 'a' },
+  { id: 's2', x: 16, y: 4, z: 0, w: 1.4, d: 1.4, h: 1.8, c: S },
+  { id: 's3', x: 16, y: 7.5, z: 0, w: 1.4, d: 1.4, h: 1.8, c: S },
+];
+const links = [
+  { a: 'g', b: 'n', pk: [0] }, { a: 'g', b: 'r', pk: [0] },
+  { a: 'n', b: 'p', pk: [1] }, { a: 'n', b: 'b', pk: [1] }, { a: 'r', b: 'b', pk: [1] }, { a: 'r', b: 'y', pk: [1] },
+  { a: 'p', b: 'a', pk: [2] }, { a: 'b', b: 'a', pk: [2] }, { a: 'y', b: 'a', pk: [2] },
+  { a: 'a', b: 's1', pk: [3], pc: 'sk-a' }, { a: 'a', b: 's2', pk: [3], pc: 'sk-a' }, { a: 'a', b: 's3', pk: [3], pc: 'sk-a' },
+];
+const lights = [['s1', 16.7, 1.2], ['s2', 16.7, 4.7], ['s3', 16.7, 8.2]].map(([, x, y], i) => ({ at: [x, y, 1.9], c: 'g', d: 4.8 + i * 0.5 }));
+---
+<Graph id="automatisation" nodes={nodes} links={links} lights={lights} sp={2} sz={1.6}
+  label="Un commit Git déclenche n8n ou Rundeck, qui lancent des scripts PowerShell, Bash et Python et un playbook Ansible : plusieurs serveurs reçoivent la même configuration en même temps." />

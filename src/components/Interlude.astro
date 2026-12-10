@@ -1,0 +1,32 @@
+---
+import '../styles/interlude.css';
+
+interface Props { text: string; seed?: number }
+const { text, seed = 0 } = Astro.props;
+
+// Nuages en blocs carrés, comme l'île : trois couches, loin → près.
+const layers = [
+  { name: 'far', count: 11, u: 6 },
+  { name: 'mid', count: 7, u: 11 },
+  { name: 'near', count: 4, u: 18 },
+].map((l, k) => ({
+  ...l,
+  clouds: Array.from({ length: l.count }, (_, i) => {
+    const n = 5 + ((i * 3 + seed + k) % 4);
+    const x = Math.round((i + 0.2 + ((i * 7 + seed * 3 + k) % 5) * 0.12) * (1900 / l.count));
+    const y = 40 + ((i * 331 + seed * 137 + k * 211) % 760);
+    const rows = [[2, n - 2], [1, n - 1], [0, n]].map(([a, b], r) => ({ x: x + a * l.u, y: y + r * l.u, w: (b - a) * l.u, h: l.u }));
+    return rows;
+  }),
+}));
+---
+<div class="interlude" data-story={text} aria-hidden="true">
+  {layers.map((l) => (
+    <div class={`interlude__layer interlude__layer--${l.name}`}>
+      <svg viewBox="0 0 1900 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        {l.clouds.map((rows) => <g class="cl">{rows.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} />)}</g>)}
+      </svg>
+    </div>
+  ))}
+  <p class="interlude__line">{text}</p>
+</div>

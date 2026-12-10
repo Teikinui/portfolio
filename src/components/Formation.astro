@@ -1,0 +1,160 @@
+---
+import '../styles/formation.css';
+import { cube, iso } from './scene/iso.js';
+import { formation, certifications } from '../data/content.js';
+
+const S = 1.3, OX = 330, OY = 262;
+const P = ([x, y]) => [+(OX + S * x).toFixed(1), +(OY + S * y).toFixed(1)];
+const n1 = (v) => +v.toFixed(1);
+
+// Trois paliers : BTS, Master (avec la Prépa en son début), puis alternance au sommet.
+const steps = formation.steps.map((st, i) => {
+  const y = 3 * (2 - i), h = 3 * (i + 1);
+  const label = P([-12 * y - 22, 6 * y - 12 * h]);
+  const c = iso(2, y + 1.5, h);
+  return { ...st, i, c, label, cube: cube(0, y, 0, 4, 3, h), at: 1 + 7 * i }; 
+});
+const order = [...steps].reverse(); // du fond vers l'avant
+const c0 = steps[0].c;
+// Prépa > Piscine > Bootcamp sur le début du Master, à l'écart de la silhouette.
+const master = steps[1];
+const piscine = cube(0.35, 4, 6, 1.8, 1.5, 0.45);
+const bootcamp = cube(0.65, 4.35, 6.45, 0.95, 0.8, 0.7);
+
+// Pieds posés sur chaque marche ; les écarts projetés suivent exactement ses centres.
+const body = cube(2.8, 7.5, 3, 0.8, 0.8, 1.5);
+const head = cube(2.9, 7.6, 4.5, 0.6, 0.6, 0.6);
+
+// Barre de rythme 4/2, deux fois.
+const segs = Array.from({ length: 12 }, (_, k) => ({ k, x: 436 + (k % 6) * 29, y: 150 + Math.floor(k / 6) * 24, school: k % 6 >= 4 }));
+
+// Étagère de badges.
+const shelfX = 0, shelfY = 0;
+const plank = cube(shelfX, shelfY, 0, 9.6, 1.6, 0.7);
+const badges = certifications.map((_, k) => ({ k, cube: cube(0.3 + 1.3 * k, 0.35, 0.7, 0.9, 0.9, 0.9), star: (([x, y]) => [[x, y - 7], [x + 2.5, y - 2.5], [x + 7, y], [x + 2.5, y + 2.5], [x, y + 7], [x - 2.5, y + 2.5], [x - 7, y], [x - 2.5, y - 2.5]].map((q) => q.map(n1).join(',')).join(' '))(iso(0.75 + 1.3 * k, 0.8, 2.3)), col: ['--v-teal', '--v-sand', '--v-green'][k % 3] }));
+
+// Images clés de l'animation (boucle de 10 s, pause sur l'état final), générées pour garder un seul calendrier.
+const e = (a) => `${a}%`;
+let kf = '';
+const FADE = '96%{opacity:1}100%{opacity:0}';
+for (const s of steps) {
+  const a = s.at;
+  kf += `@keyframes fs${s.i}{0%,${e(a)}{opacity:0;transform:translateY(46px)}${e(a + 4)}{opacity:1;transform:translateY(-6px)}${e(a + 6)}{opacity:1;transform:translateY(0)}${e(96)}{opacity:1;transform:none}100%{opacity:0;transform:none}}`;
+  kf += `@keyframes fl${s.i}{0%,${e(a + 3)}{opacity:0;transform:translateY(8px)}${e(a + 7)}{opacity:1;transform:none}${FADE}}`;
+  kf += `@keyframes fh${s.i}{0%,${e(a + 5)}{opacity:0;transform:scale(.4)}${e(a + 6)}{opacity:.95;transform:scale(.7)}${e(a + 11)}{opacity:0;transform:scale(1.7)}100%{opacity:0}}`;
+}
+const pos = (i) => `translate(${n1(steps[i].c[0] - c0[0])}px,${n1(steps[i].c[1] - c0[1])}px)`;
+kf += `@keyframes fperson{0%,3%{opacity:0;transform:${pos(0)}}5%{opacity:1}8%,10%{transform:${pos(0)}}14%,17%{transform:${pos(1)}}21%,96%{opacity:1;transform:${pos(2)}}100%{opacity:0;transform:${pos(2)}}}`;
+for (let k = 0; k < 12; k++) {
+  const a = 30 + 2 * k;
+  kf += `@keyframes fg${k}{0%,${e(a)}{transform:scaleX(0)}${e(a + 2)}{transform:scaleX(1)}${e(96)}{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}`;
+}
+kf += `@keyframes frh{0%,29%{opacity:0;transform:translateY(6px)}33%{opacity:1;transform:none}${FADE}}`;
+for (let k = 0; k < certifications.length; k++) {
+  const a = 58 + 2.2 * k;
+  kf += `@keyframes fb${k}{0%,${e(a)}{opacity:0;transform:translateY(-14px) scale(.4)}${e(a + 1.5)}{opacity:1;transform:translateY(1px) scale(1.15)}${e(a + 2.5)}{opacity:1;transform:none}${FADE}}`;
+  kf += `@keyframes fz${k}{0%,${e(a + 1)}{opacity:0;transform:scale(.2)}${e(a + 2)}{opacity:1;transform:scale(1.4)}${e(a + 4.5)}{opacity:0;transform:scale(.6)}100%{opacity:0}}`;
+}
+kf += `@keyframes fsh{0%,56%{opacity:0}60%{opacity:1}${FADE}}`;
+const aria = 'Escalier du cursus : BTS SIO, puis Master of Science Cloud avec au début sa Prépa Master, sa Piscine et son Bootcamp Sysadmin, puis alternance dès janvier 2027, rythme quatre semaines en entreprise et deux à l’école';
+---
+<section id="formation" aria-labelledby="formation-t" class="chapter">
+  <div class="chapter__head col">
+    <h2 class="h2" id="formation-t">Formation</h2>
+    <p class="body">{formation.intro}</p>
+  </div>
+  <div class="formation col">
+    <figure class="scene formation__scene" data-scene="formation">
+      <svg viewBox="0 0 640 490" role="img" aria-label={aria} focusable="false">
+        <g transform={`translate(${OX} ${OY}) scale(${S})`}>
+          {order.map((s) => (
+            <g class={`fs fs--${s.i}${s.key ? ' fs--key' : ''}`}>
+              <polygon class="fc-l" points={s.cube.left} /><polygon class="fc-r" points={s.cube.right} /><polygon class="fc-t" points={s.cube.top} />
+              {s.i === master.i && (
+                <g class="fprep">
+                  <polygon class="fpisc-l" points={piscine.left} /><polygon class="fpisc-r" points={piscine.right} /><polygon class="fpisc-t" points={piscine.top} />
+                  <polygon class="fboot-l" points={bootcamp.left} /><polygon class="fboot-r" points={bootcamp.right} /><polygon class="fboot-t" points={bootcamp.top} />
+                </g>
+              )}
+            </g>
+          ))}
+          {steps.map((s) => <ellipse class={`fhalo fhalo--${s.i}`} cx={n1(s.c[0])} cy={n1(s.c[1])} rx="26" ry="13" />)}
+          <g class="fperson" style={`transform:${pos(2)}`}>
+            <polygon class="fp-l" points={body.left} /><polygon class="fp-r" points={body.right} /><polygon class="fp-t" points={body.top} />
+            <polygon class="fp-h" points={head.left} /><polygon class="fp-h2" points={head.right} /><polygon class="fp-h3" points={head.top} />
+          </g>
+        </g>
+        {steps.map((s) => (
+          <g class={`flab flab--${s.i}${s.key ? ' flab--key' : ''}`}>
+            <text class="flab-t" x={s.label[0]} y={s.label[1] - 14} text-anchor="end">{s.short}</text>
+            <text class="flab-d" x={s.label[0]} y={s.label[1]} text-anchor="end">{s.dates}</text>
+            {s.prepa && (
+              <>
+                <text class="flab-d flab-prep" x="66" y={s.label[1] + 16}>{s.prepa}</text>
+                <text class="flab-d flab-bootcamp" x="66" y={s.label[1] + 36}>{s.piscine} › {s.bootcamp}</text>
+              </>
+            )}
+          </g>
+        ))}
+        <g class="frh">
+          <text class="flab-t flab--key" x="436" y="128" style="font-size:var(--fs)">janvier 2027</text>
+          {segs.map((g) => (
+            <g>
+              <rect class="fseg-base" x={g.x} y={g.y} width="25" height="16" />
+              <rect class={`fseg fseg--${g.k} ${g.school ? 'fseg--school' : 'fseg--work'}`} x={g.x} y={g.y} width="25" height="16" />
+            </g>
+          ))}
+          <text class="fleg fleg--work" x="436" y="206">4 sem. en entreprise</text>
+          <text class="fleg fleg--school" x="436" y="224">2 sem. à l’école</text>
+        </g>
+        <g class="fshelf" transform="translate(150 410) scale(1.35)">
+          <g class="fshelf-b">
+            <polygon class="fc-l shelf" points={plank.left} /><polygon class="fc-r shelf" points={plank.right} /><polygon class="fc-t shelf" points={plank.top} />
+          </g>
+          {badges.map((b) => (
+            <g class={`fbd fbd--${b.k}`} style={`--c:var(${b.col})`}>
+              <polygon class="fb-l" points={b.cube.left} /><polygon class="fb-r" points={b.cube.right} /><polygon class="fb-t" points={b.cube.top} />
+              <polygon class="fz" points={b.star} />
+            </g>
+          ))}
+        </g>
+        <text class="fshelf-t" x="138" y="436" text-anchor="end">Certifications</text>
+      </svg>
+    </figure>
+    <div class="formation__side">
+      <ol class="formation__list">
+        {formation.steps.map((s, i) => (
+          <li class={s.key ? 'is-key' : ''}>
+            <span class="formation__n mono" aria-hidden="true">{s.dates.match(/\d{4}/)?.[0]}</span>
+            <div>
+              <h3 class="formation__t">{s.title}</h3>
+              {[s.org, s.dates].filter(Boolean).length > 0 && <p class="formation__m">{[s.org, s.dates].filter(Boolean).join(' · ')}</p>}
+              {s.prepa ? (
+                <div class="formation__nested">
+                  <p class="formation__prepa">{s.prepa}</p>
+                  <div class="formation__piscine-group">
+                    <p class="formation__piscine">{s.piscine}</p>
+                    <div class="formation__bootcamp">
+                      <p class="formation__bootcamp-title">{s.bootcamp}</p>
+                      <p class="tools">{s.tags.map((t) => <span>{t}</span>)}</p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p class="formation__l">{s.lead}</p>
+                  {s.tags.length > 0 && <p class="tools">{s.tags.map((t) => <span>{t}</span>)}</p>}
+                </>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="formation__certs">
+        <h3 class="formation__ct">Certifications</h3>
+        <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+  <style is:inline set:html={kf}></style>
+</section>

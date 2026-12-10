@@ -1,0 +1,86 @@
+/* Le rail : une piste horizontale de colonnes. L'avion (flight.css) vole le long de la piste.
+   Par défaut la piste est un défilement horizontal natif (mobile, écran bas, sans script).
+   Avec `.rail-pinned` (posé par rail.js), elle est épinglée et glisse de droite à gauche avec le défilement vertical. */
+:root { --lane: calc(var(--header-h) + 96px); }
+
+.rail { position: relative; }
+.rail__stick { height: 100svh; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail__stick::-webkit-scrollbar { display: none; }
+.rail__track { position: relative; display: flex; width: max-content; height: 100%; }
+.rail-pinned .rail__stick { position: sticky; top: 0; overflow: hidden; }
+.rail-pinned .rail__track { will-change: transform; }
+
+.hero { flex: none; width: 100vw; }
+
+.chapter { flex: none; display: flex; height: 100%; padding-top: var(--lane); }
+
+/* Une colonne : un filet vertical qui descend du fil, un nœud à son sommet. */
+.col { flex: none; position: relative; height: 100%; padding: clamp(24px, 4vh, 56px) clamp(20px, 2.4vw, 40px) 0 clamp(20px, 2vw, 32px); border-left: 1px solid var(--line); }
+html:not(.rail-pinned) .col { overflow-y: auto; scrollbar-width: none; padding-bottom: 24px; }
+
+.chapter__head { width: clamp(320px, 30vw, 480px); }
+.chapter__head .h2 { font-size: clamp(2.1rem, 1.2rem + 2.2vw, 3.4rem); }
+.chapter__head .body { margin-top: clamp(16px, 3vh, 28px); max-width: 34ch; }
+
+/* Parcours */
+#parcours { padding-top: calc(var(--header-h) + clamp(32px, 5vh, 60px)); }
+.step { width: clamp(550px, 44vw, 670px); }
+.step__when { color: var(--ink-3); }
+.step__head { margin-top: clamp(6px, 1.4vh, 14px); }
+.step__fig { margin-top: clamp(8px, 1.8vh, 18px); width: 100%; max-width: 550px; }
+.step__fig svg { display: block; width: 100%; height: auto; }
+.step__head .h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.08; }
+.step__org { color: var(--ink-2); margin-top: 8px; font-size: var(--t-sm); }
+.step__body { margin-top: clamp(6px, 1.4vh, 14px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 18px; align-items: start; }
+.step__lead { grid-column: 1 / -1; }
+.step__points { grid-column: 2; grid-row: 2 / span 2; }
+.step__body > .tools { grid-column: 1 / -1; }
+.step__lead { color: var(--ink); font-size: var(--t-base); line-height: 1.5; text-wrap: pretty; }
+.step__points { margin-top: 8px; display: grid; gap: 3px; color: var(--ink-2); font-size: var(--t-sm); line-height: 1.32; }
+.step__points li { display: grid; grid-template-columns: 20px 1fr; }
+.step__points li::before { content: '—'; color: var(--accent); }
+.step__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: clamp(8px, 1.5vh, 16px); }
+.step__stat b { color: var(--accent); font-size: clamp(2.6rem, 1.5rem + 3.2vw, 4.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.step__stat span { color: var(--ink-2); font-size: var(--t-xs); max-width: 24ch; line-height: 1.35; }
+.step .tools { margin-top: clamp(6px, 1vh, 12px); font-size: var(--t-sm); }
+.step--now .step__when::after { content: ' · en cours'; color: var(--accent); }
+
+/* Projets : le texte et le schéma côte à côte */
+.project { width: clamp(640px, 66vw, 1040px); display: flex; align-items: flex-start; gap: clamp(20px, 3vw, 48px); }
+.project:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -6px; }
+.project__text { flex: 0 0 min(38%, 340px); }
+.project__text .h3 { max-width: 14ch; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.08; }
+.project__text .body { margin-top: 16px; max-width: 40ch; font-size: var(--t-base); }
+.project__text .tools { margin-top: 18px; font-size: var(--t-sm); }
+.project__note { margin-top: 14px; color: var(--accent); font-weight: 500; font-size: var(--t-sm); }
+.project__open { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--ink); font-size: var(--t-sm); border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+.project__open svg { width: 14px; height: 14px; transition: transform var(--m-base) var(--ease); }
+.project:hover .project__open svg, .project:focus-visible .project__open svg { transform: translate(2px, -2px); }
+.project__fig { flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; position: relative; align-self: center; }
+.project__fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.project__fig .dg--v { display: none; }
+
+/* Compétences : une colonne par famille */
+.skill { width: clamp(260px, 21vw, 320px); }
+.skill__group { font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+.skill__items { margin-top: 24px; display: grid; gap: 8px; color: var(--ink-2); font-size: var(--t-md); letter-spacing: -0.01em; }
+.skill--certs { width: clamp(280px, 24vw, 360px); }
+.skill--certs .skill__items { font-size: var(--t-base); }
+
+@media (hover: hover) and (pointer: fine) {
+  .col { transition: border-color var(--m-base) var(--ease); }
+  .col:hover { border-left-color: var(--accent); }
+}
+
+@media (max-width: 860px) {
+  .chapter__head, .skill, .skill--certs { width: min(84vw, 360px); }
+  .step { width: min(88vw, 550px); }
+  .step__body { display: block; }
+  .step__points { margin-top: 10px; }
+  .project { width: min(88vw, 420px); flex-direction: column; gap: 20px; }
+  .project__text { flex: none; width: 100%; }
+  .project__fig { flex: none; width: 100%; aspect-ratio: auto; padding-block: 8px; align-self: stretch; }
+  .project__fig .dg--h { display: none; }
+  .project__fig .dg--v { display: block; position: static; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+  .hero { min-height: 0; }
+}

@@ -1,0 +1,101 @@
+/* Formation : un escalier de blocs isométriques, qui se construit marche par marche. Animation en CSS seulement (transform, opacity). */
+.formation { width: clamp(760px, 76vw, 1180px); display: flex; align-items: flex-start; gap: clamp(20px, 2.4vw, 40px); }
+.formation__scene { flex: 1 1 0; min-width: 0; margin: 0; align-self: center; --fs: 14px; --T: 10s;
+  --v-sand: #e9dca4; --v-teal: #35c4c0; --v-green: #44a53e; --v-wood: #b07a3c; }
+.formation__scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.formation__side { flex: 0 0 min(36%, 340px); display: grid; gap: 10px; }
+
+.formation__list { display: grid; gap: 6px; }
+.formation__list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+.formation__n { color: var(--ink-3); font-size: var(--t-sm); padding-top: 3px; }
+.formation__list .is-key .formation__n, .formation__list .is-key .formation__t { color: var(--accent); }
+.formation__t { font-size: var(--t-md); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.formation__m { color: var(--ink-2); font-size: var(--t-sm); margin-top: 2px; }
+.formation__l { color: var(--ink-3); font-size: var(--t-sm); margin-top: 2px; line-height: 1.4; }
+.formation__list .tools { margin-top: 4px; }
+.formation__nested { margin-top: 7px; padding-left: 12px; border-left: 1px solid var(--line-2); }
+.formation__prepa { color: var(--ink); font-size: var(--t-sm); font-weight: 500; }
+.formation__piscine-group { margin: 5px 0 0 10px; padding-left: 10px; border-left: 1px solid var(--line-2); }
+.formation__piscine { color: var(--ink-2); font-size: var(--t-sm); font-weight: 500; }
+.formation__bootcamp { margin: 4px 0 0 10px; }
+.formation__bootcamp-title { color: var(--ink-2); font-size: var(--t-sm); }
+.formation__bootcamp .tools { color: var(--ink-2); }
+.formation__ct { font-size: var(--t-sm); font-weight: 500; color: var(--ink); }
+.formation__certs ul { margin-top: 3px; display: grid; gap: 2px; color: var(--ink-2); font-size: var(--t-sm); }
+.formation__certs li::before { content: '—'; color: var(--accent); margin-right: 8px; }
+
+/* Dessin */
+.fc-t, .fb-t { fill: var(--c); }
+.fc-l, .fb-l { fill: color-mix(in srgb, var(--c), #000 18%); }
+.fc-r, .fb-r { fill: color-mix(in srgb, var(--c), #000 32%); }
+.fs polygon, .fshelf polygon { stroke: var(--line-2); stroke-width: 0.4; stroke-linejoin: round; }
+.fs--0 { --c: var(--v-sand); } .fs--1 { --c: var(--accent); } .fs--2 { --c: var(--v-green); }
+.fs--key polygon { stroke: var(--accent); stroke-width: 0.8; }
+.fpisc-t { fill: #b7eee8; } .fpisc-l { fill: #7abbb4; } .fpisc-r { fill: #529b95; }
+.fboot-t { fill: var(--v-sand); } .fboot-l { fill: #b4a773; } .fboot-r { fill: #968d65; }
+.shelf { --c: var(--v-wood); }
+.fz { fill: #fff; stroke: none !important; opacity: 0; }
+.fp-l { fill: #1d6f78; } .fp-r { fill: #14505a; } .fp-t { fill: #2a8c96; }
+.fp-h { fill: #f2cfa6; } .fp-h2 { fill: #d3ab80; } .fp-h3 { fill: #ffe3c2; }
+.fperson polygon { stroke: var(--line-2); stroke-width: 0.3; }
+.fhalo { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+.fpill-base { r: calc(var(--fs) * 0.85); fill: var(--bg-raise); stroke: var(--ink-2); stroke-width: 1.5; }
+.fpill-on { r: calc(var(--fs) * 0.85); fill: color-mix(in srgb, var(--accent) 45%, var(--bg-raise)); transform-box: fill-box; transform-origin: center; }
+.fpill text { fill: var(--ink); stroke: var(--bg-raise); stroke-width: 1; paint-order: stroke; font: 700 var(--fs) var(--sans); text-anchor: middle; dominant-baseline: central; }
+.flab text, .frh text, .fshelf-t { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.flab-t { fill: var(--ink); font-weight: 650; font-size: var(--fs); }
+.flab-d { fill: var(--ink-2); font-size: var(--fs); }
+.flab-prep { fill: var(--ink); font-weight: 500; stroke-width: 5px; }
+.flab-bootcamp { fill: var(--ink-2); stroke-width: 5px; }
+.flab--key .flab-t, .frh .flab--key { fill: var(--accent); }
+.frh .flab-t { font-size: var(--fs); }
+.fseg-base { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.fseg { transform-box: fill-box; transform-origin: left center; }
+.fseg--work { fill: var(--accent); } .fseg--school { fill: var(--v-teal); }
+.fleg { font-size: calc(var(--fs) * 0.92); }
+.fleg--work { fill: var(--accent); } .fleg--school { fill: var(--ink-2); }
+.fshelf-t { fill: var(--ink-2); font-size: var(--fs); font-weight: 500; }
+.fshelf .fbd { transform-box: fill-box; transform-origin: center bottom; }
+.fz { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .formation__scene.is-live :is(.fs, .flab, .fpill-on, .fhalo, .fperson, .fseg, .frh, .fbd, .fz, .fshelf-b) { animation: var(--T) linear infinite both; animation-duration: var(--T); animation-timing-function: ease-out; }
+  .formation__scene.is-live .fhalo { animation-timing-function: linear; }
+  .formation__scene.is-live .fperson { animation-name: fperson; animation-timing-function: ease-in-out; }
+  .formation__scene.is-live .frh { animation-name: frh; }
+  .formation__scene.is-live .fshelf-b { animation-name: fsh; }
+  .formation__scene.is-live :is(.fseg) { animation-timing-function: linear; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .formation__scene.is-live .fs--0 { animation-name: fs0; } .formation__scene.is-live .fs--1 { animation-name: fs1; }
+  .formation__scene.is-live .fs--2 { animation-name: fs2; }
+  .formation__scene.is-live .flab--0 { animation-name: fl0; } .formation__scene.is-live .flab--1 { animation-name: fl1; }
+  .formation__scene.is-live .flab--2 { animation-name: fl2; }
+  .formation__scene.is-live .fpill--0 .fpill-on { animation-name: fo0; } .formation__scene.is-live .fpill--1 .fpill-on { animation-name: fo1; }
+  .formation__scene.is-live .fpill--2 .fpill-on { animation-name: fo2; }
+  .formation__scene.is-live .fhalo--0 { animation-name: fh0; } .formation__scene.is-live .fhalo--1 { animation-name: fh1; }
+  .formation__scene.is-live .fhalo--2 { animation-name: fh2; }
+  .formation__scene.is-live .fbd--0 { animation-name: fb0; } .formation__scene.is-live .fbd--0 .fz { animation-name: fz0; }
+  .formation__scene.is-live .fbd--1 { animation-name: fb1; } .formation__scene.is-live .fbd--1 .fz { animation-name: fz1; }
+  .formation__scene.is-live .fbd--2 { animation-name: fb2; } .formation__scene.is-live .fbd--2 .fz { animation-name: fz2; }
+  .formation__scene.is-live .fbd--3 { animation-name: fb3; } .formation__scene.is-live .fbd--3 .fz { animation-name: fz3; }
+  .formation__scene.is-live .fbd--4 { animation-name: fb4; } .formation__scene.is-live .fbd--4 .fz { animation-name: fz4; }
+  .formation__scene.is-live .fbd--5 { animation-name: fb5; } .formation__scene.is-live .fbd--5 .fz { animation-name: fz5; }
+  .formation__scene.is-live .fbd--6 { animation-name: fb6; } .formation__scene.is-live .fbd--6 .fz { animation-name: fz6; }
+  .formation__scene.is-live .fseg--0 { animation-name: fg0; } .formation__scene.is-live .fseg--1 { animation-name: fg1; }
+  .formation__scene.is-live .fseg--2 { animation-name: fg2; } .formation__scene.is-live .fseg--3 { animation-name: fg3; }
+  .formation__scene.is-live .fseg--4 { animation-name: fg4; } .formation__scene.is-live .fseg--5 { animation-name: fg5; }
+  .formation__scene.is-live .fseg--6 { animation-name: fg6; } .formation__scene.is-live .fseg--7 { animation-name: fg7; }
+  .formation__scene.is-live .fseg--8 { animation-name: fg8; } .formation__scene.is-live .fseg--9 { animation-name: fg9; }
+  .formation__scene.is-live .fseg--10 { animation-name: fg10; } .formation__scene.is-live .fseg--11 { animation-name: fg11; }
+}
+
+@media (max-width: 860px) {
+  .formation { width: min(90vw, 440px); flex-direction: column; gap: 18px; }
+  .formation__scene { flex: none; width: 100%; }
+  .formation__side { flex: none; width: 100%; }
+  .flab--0 text { transform: translate(-40px, 90px); }
+  .flab-bootcamp { transform: translateY(6px); }
+  .flab-d:not(.flab-prep):not(.flab-bootcamp), .fleg { display: none; }
+}

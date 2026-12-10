@@ -1,0 +1,33 @@
+---
+import SkCloud from './Cloud.astro';
+import SkConteneurs from './Conteneurs.astro';
+import SkAuto from './Automatisation.astro';
+import SkReseaux from './Reseaux.astro';
+import SkSystemes from './Systemes.astro';
+// Ciel de nuages voxel : 3 couches en parallaxe, tirées d'une suite fixe (pas d'aléatoire).
+const layers = [
+  { n: 7, s: 1.5, o: 0.55, dur: 110 },
+  { n: 6, s: 1, o: 0.8, dur: 70 },
+  { n: 5, s: 0.7, o: 1, dur: 45 },
+].map((L, li) => ({
+  ...L,
+  clouds: Array.from({ length: L.n }, (_, i) => {
+    const k = (i * 7 + li * 3 + 1) % 11;
+    const w = (150 + k * 18) * L.s, x = ((i * 1600) / L.n + li * 90 + k * 20) % 1600, y = 60 + ((i * 5 + li * 3) % 7) * 115 + li * 20;
+    const u = 26 * L.s;
+    return [[0, 0, w], [0.18 * w, -u, w * 0.6], [0.3 * w, -2 * u, w * 0.28]].map(([dx, dy, ww]) => ({ x: +(x + dx).toFixed(0), y: +(y + dy).toFixed(0), w: +ww.toFixed(0), h: +u.toFixed(0) }));
+  }).flat(),
+}));
+---
+<div class="worlds" data-worlds>
+  <div class="worlds__in">
+    <div class="worlds__sky" aria-hidden="true">
+      {layers.map((L) => (
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false" style={`--o:${L.o};--dur:${L.dur}s`}>
+          <g class="sk-cl">{L.clouds.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} />)}</g>
+        </svg>
+      ))}
+    </div>
+    <SkCloud /><SkConteneurs /><SkAuto /><SkReseaux /><SkSystemes />
+  </div>
+</div>
