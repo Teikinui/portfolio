@@ -2,12 +2,14 @@ import Lenis from 'lenis';
 import { initLife } from './life.js';
 import { initThread } from './thread.js';
 import { initProjectHover } from './project-hover.js';
+import { initScenes } from './scenes.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 initLife({ reduced });
 initThread({ reduced });
 initProjectHover({ reduced });
+initScenes();
 
 /* ───────── Thème ───────── */
 const toggle = document.querySelector('[data-theme-toggle]');

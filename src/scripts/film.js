@@ -333,7 +333,7 @@ export function createFilm(canvas, { reducedMotion = false } = {}) {
     window.addEventListener('pointermove', (e) => {
       state.pointer[0] = (e.clientX / window.innerWidth) * 2 - 1;
       state.pointer[1] = (e.clientY / window.innerHeight) * 2 - 1;
-      state.pushTarget = fine.matches && e.pointerType === 'mouse' ? 1 : 0;
+      state.pushTarget = 0; // le curseur n'écarte plus les points (pas de trou autour de la souris)
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { state.pushTarget = 0; });
   }

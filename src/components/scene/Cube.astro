@@ -1,0 +1,11 @@
+---
+import { cube } from './iso.js';
+interface Props { x: number; y: number; z: number; w: number; d: number; h: number; c?: string; cls?: string; style?: string }
+const { x, y, z, w, d, h, c = 'var(--v-grey)', cls = '', style = '' } = Astro.props;
+const f = cube(x, y, z, w, d, h);
+---
+<g class={`cb ${cls}`.trim()} style={`--c:${c};${style}`}>
+  <polygon class="cb-t" points={f.top} />
+  <polygon class="cb-l" points={f.left} />
+  <polygon class="cb-r" points={f.right} />
+</g>

@@ -1,0 +1,121 @@
+/* Scènes isométriques des projets : blocs façon voxel, comme l'île. Un flux en 4 temps, en CSS seulement. */
+.pscene { --v-sand: #e9dca4; --v-teal: #35c4c0; --v-green: #44a53e; --v-white: #f7f6ee; --v-grey: #a7b6c0; --v-wood: #b07a3c; --v-red: #e4474f; --T: 10s; --spd: 1; --fs: 13px; }
+.pscene svg { overflow: visible; }
+.cb-t { fill: var(--c); }
+.cb-l { fill: color-mix(in srgb, var(--c), #000 18%); }
+.cb-r { fill: color-mix(in srgb, var(--c), #000 32%); }
+.cb polygon { stroke: var(--line-2); stroke-width: 0.4; stroke-linejoin: round; }
+.sc-key polygon { stroke: var(--accent); stroke-width: 0.8; }
+.sc-label, .sc-verb, .sc-pill, .bubble text { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.sc-label { fill: var(--ink); font-size: var(--fs); font-weight: 500; }
+.sc-label--key { fill: var(--accent); font-weight: 650; }
+.sc-verb { fill: var(--ink-2); font-size: var(--fs); font-style: italic; text-anchor: middle; }
+.sc-pill { font-size: var(--fs); font-weight: 650; letter-spacing: 0.02em; }
+.sc-pill--pub { fill: var(--accent); }
+.sc-pill--adm { fill: var(--v-teal); }
+.lk line { stroke: var(--ink-2); stroke-width: 1.6; }
+.lk polygon { fill: var(--ink-2); }
+.lk--pub line { stroke: var(--accent); } .lk--pub polygon { fill: var(--accent); }
+.lk--tunnel line { stroke: var(--v-teal); stroke-width: 5; stroke-dasharray: 7 4; opacity: 0.85; } .lk--tunnel polygon { fill: var(--v-teal); }
+.lk--adm line { stroke: var(--v-teal); } .lk--adm polygon { fill: var(--v-teal); }
+.lk--back line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.7; }
+.pk { fill: var(--accent); }
+.pk--adm { fill: var(--v-teal); }
+.mv, .hot { opacity: 0; }
+.hot { fill: var(--accent); }
+.shield { fill: var(--accent); stroke: var(--bg); stroke-width: 1.2; }
+.lock { fill: var(--v-white); } .lock-arc { fill: none; stroke: var(--v-white); stroke-width: 2; }
+.bay { fill: #2c3a40; }
+.key-ring { fill: none; stroke: var(--v-teal); stroke-width: 4; } .key-bar { fill: var(--v-teal); }
+.chk-box { fill: none; stroke: var(--ink-3); stroke-width: 0.8; } .chk-tick { fill: var(--accent); } .chk-line { fill: var(--ink-3); opacity: 0.5; }
+.led { fill: var(--v-green); }
+.mem-link { stroke: var(--v-teal); stroke-width: 1.4; opacity: 0.8; } .mem-dot { fill: var(--v-teal); }
+.bubble path { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.2; }
+.bubble text { fill: var(--ink); font-size: var(--fs); font-weight: 500; dominant-baseline: central; stroke: none; }
+.bubble line { stroke: var(--v-teal); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.win-bar { fill: var(--ink-3); }
+.card { fill: var(--v-grey); } .card:nth-child(odd) { fill: var(--v-teal); opacity: 0.75; }
+.orbit { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0.7; }
+.db rect, .db ellipse { fill: var(--v-teal); stroke: var(--line-2); stroke-width: 0.5; } .db-top { fill: color-mix(in srgb, var(--v-teal), #fff 25%) !important; }
+.an { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-scenes .pscene .an { animation-duration: calc(var(--T) / var(--spd)); animation-iteration-count: infinite; animation-timing-function: linear; animation-play-state: paused; }
+  .js-scenes .pscene.is-live .an { animation-play-state: running; }
+  .pscene.is-live .ph-1 { animation-name: ph-1; }
+  .pscene.is-live .mv-1 { animation-name: mv-1; }
+  .pscene.is-live .hot-1 { animation-name: hot-1; }
+  .pscene.is-live .hl-1 { animation-name: hl-1; }
+  .pscene.is-live .drop-1 { animation-name: drop-1; }
+  .pscene.is-live .led-1 { animation-name: led-1; }
+  .pscene.is-live .ph-2 { animation-name: ph-2; }
+  .pscene.is-live .mv-2 { animation-name: mv-2; }
+  .pscene.is-live .hot-2 { animation-name: hot-2; }
+  .pscene.is-live .hl-2 { animation-name: hl-2; }
+  .pscene.is-live .drop-2 { animation-name: drop-2; }
+  .pscene.is-live .led-2 { animation-name: led-2; }
+  .pscene.is-live .ph-3 { animation-name: ph-3; }
+  .pscene.is-live .mv-3 { animation-name: mv-3; }
+  .pscene.is-live .hot-3 { animation-name: hot-3; }
+  .pscene.is-live .hl-3 { animation-name: hl-3; }
+  .pscene.is-live .drop-3 { animation-name: drop-3; }
+  .pscene.is-live .led-3 { animation-name: led-3; }
+  .pscene.is-live .ph-4 { animation-name: ph-4; }
+  .pscene.is-live .mv-4 { animation-name: mv-4; }
+  .pscene.is-live .hot-4 { animation-name: hot-4; }
+  .pscene.is-live .hl-4 { animation-name: hl-4; }
+  .pscene.is-live .drop-4 { animation-name: drop-4; }
+  .pscene.is-live .led-4 { animation-name: led-4; }
+  .pscene.is-live .adm { animation-name: adm; animation-duration: calc(var(--T) / 4 / var(--spd)); }
+  .pscene.is-live .sc-ct { animation-name: ct; }
+  .pscene.is-live .cards { animation-name: ph-4, scroll; animation-duration: calc(var(--T) / var(--spd)), calc(var(--T) / 2 / var(--spd)); }
+  .pscene.is-live .spin { animation-name: spin; animation-duration: calc(var(--T) * 2 / var(--spd)); }
+  .pscene.is-live .orbit-spin { animation-name: spin; animation-duration: calc(var(--T) * 1.5 / var(--spd)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .pscene, .project:focus-visible .pscene { --spd: 1.4; }
+  .project:hover .pscene .sc-key polygon, .project:focus-visible .pscene .sc-key polygon { stroke-width: 1.6; }
+}
+@media (max-width: 860px) { .project__fig.pscene { padding: 0; } .project__fig.pscene svg { position: absolute; inset: 0; } }
+
+@keyframes ph-1 { 0%, 0% { opacity: 0; } 3%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mv-1 { 0%, 1% { opacity: 0; transform: translate(0, 0); } 2% { opacity: 1; } 17% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 18%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hot-1 { 0%, 0% { opacity: 0; } 3%, 17% { opacity: 0.9; } 21%, 100% { opacity: 0; } }
+@keyframes hl-1 { 0%, 0% { opacity: 0.35; } 3%, 17% { opacity: 1; } 21%, 100% { opacity: 0.35; } }
+@keyframes drop-1 { 0%, 0% { opacity: 0; transform: translateY(-46px); } 4%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes led-1 { 0%, 3% { opacity: 0.15; } 5%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes ph-2 { 0%, 20% { opacity: 0; } 23%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mv-2 { 0%, 21% { opacity: 0; transform: translate(0, 0); } 22% { opacity: 1; } 37% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 38%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hot-2 { 0%, 20% { opacity: 0; } 23%, 37% { opacity: 0.9; } 41%, 100% { opacity: 0; } }
+@keyframes hl-2 { 0%, 20% { opacity: 0.35; } 23%, 37% { opacity: 1; } 41%, 100% { opacity: 0.35; } }
+@keyframes drop-2 { 0%, 20% { opacity: 0; transform: translateY(-46px); } 24%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes led-2 { 0%, 23% { opacity: 0.15; } 25%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes ph-3 { 0%, 40% { opacity: 0; } 43%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mv-3 { 0%, 41% { opacity: 0; transform: translate(0, 0); } 42% { opacity: 1; } 57% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 58%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hot-3 { 0%, 40% { opacity: 0; } 43%, 57% { opacity: 0.9; } 61%, 100% { opacity: 0; } }
+@keyframes hl-3 { 0%, 40% { opacity: 0.35; } 43%, 57% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
+@keyframes drop-3 { 0%, 40% { opacity: 0; transform: translateY(-46px); } 44%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes led-3 { 0%, 43% { opacity: 0.15; } 45%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes ph-4 { 0%, 60% { opacity: 0; } 63%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mv-4 { 0%, 61% { opacity: 0; transform: translate(0, 0); } 62% { opacity: 1; } 77% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 78%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hot-4 { 0%, 60% { opacity: 0; } 63%, 77% { opacity: 0.9; } 81%, 100% { opacity: 0; } }
+@keyframes hl-4 { 0%, 60% { opacity: 0.35; } 63%, 77% { opacity: 1; } 81%, 100% { opacity: 0.35; } }
+@keyframes drop-4 { 0%, 60% { opacity: 0; transform: translateY(-46px); } 64%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes led-4 { 0%, 63% { opacity: 0.15; } 65%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes adm { 0% { transform: translate(0, 0); opacity: 0; } 10%, 90% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes ct { 0%, 38% { opacity: 0.6; } 44%, 94% { opacity: 1; } 100% { opacity: 0.6; } }
+@keyframes scroll { from { transform: translateY(0); } to { transform: translateY(-14.4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Adaptation à la page : couleur d'accent des scènes et mise en page dans la grille des projets */
+[data-theme='dark'] { --accent: #ff8a6b; }
+[data-theme='light'] { --accent: #c2371c; }
+[data-theme='light'] .pscene { --v-teal: #1f9b97; }
+.project__fig.pscene { aspect-ratio: auto; }
+.project__fig.pscene svg { position: static; inset: auto; width: 100%; height: auto; display: block; }
+.project__open { display: inline-block; margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .pscene .mv, .pscene .hot { animation: none !important; } }
+.project__fig.pscene { border-block: 0; }
+.project__open { display: inline-flex; align-items: center; gap: 8px; }
+.project__open svg { width: 12px; height: 12px; }
+.project__fig.pscene { padding-block: 0; margin-top: 8px; }

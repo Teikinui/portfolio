@@ -1,0 +1,11 @@
+---
+import { tri } from './iso.js';
+interface Props { x1: number; y1: number; x2: number; y2: number; verb?: string; cls?: string; dy?: number; dx?: number }
+const { x1, y1, x2, y2, verb, cls = '', dy = -9, dx = 0 } = Astro.props;
+const a = Math.atan2(y2 - y1, x2 - x1);
+---
+<g class={`lk ${cls}`.trim()}>
+  <line x1={x1} y1={y1} x2={x2 - Math.cos(a) * 4} y2={y2 - Math.sin(a) * 4} />
+  <polygon points={tri(x2, y2, a, 7)} />
+  {verb && <text class="sc-verb" text-anchor="middle" x={(x1 + x2) / 2 + dx} y={(y1 + y2) / 2 + dy}>{verb}</text>}
+</g>

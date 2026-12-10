@@ -1,5 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import Infra from '../components/scene/Infra.astro';
+import Ansible from '../components/scene/Ansible.astro';
+import Obsidian from '../components/scene/Obsidian.astro';
+import Jobboard from '../components/scene/Jobboard.astro';
+import '../styles/scene.css';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpeg';
 import { person, experience, projects, stack, education, certifications } from '../data/content.js';
@@ -212,21 +217,9 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
                 <p class="body">{p.text}</p>
                 {p.note && <p class="project__note">{p.note}</p>}
                 <p class="tools">{p.tags.map((t) => <span>{t}</span>)}</p>
+                <a class="link project__open" href={`${base}projets/${p.id}/`} aria-label={`Voir le détail du projet : ${p.title}`}>Voir le projet <Fragment set:html={mailIcon} /></a>
               </div>
-              <figure class="project__fig" data-diagram>
-                {views.map(([mode, { nodes, edges, box }]) => (
-                  <svg class={`dg dg--${mode}`} viewBox={box} role="img" aria-label={label}>
-                    {edges.map((d) => <path class="dg-edge" d={d} />)}
-                    <g data-packets></g>
-                    {Object.values(nodes).map((n) => (
-                      <g class={`dg-node${n.key ? ' dg-node--key' : ''}`}>
-                        <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx="2" />
-                        <text x={n.x} y={n.y + 0.5}>{n.label}</text>
-                      </g>
-                    ))}
-                  </svg>
-                ))}
-              </figure>
+              {p.id === 'infra' ? <Infra /> : p.id === 'ansible' ? <Ansible /> : p.id === 'obsidian' ? <Obsidian /> : <Jobboard />}
             </article>
           );
         })}

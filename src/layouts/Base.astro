@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; skipTo?: string }
+const { title, description, skipTo = '#parcours' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip" href="#competences">Aller au contenu</a>
+    <a class="skip" href={skipTo}>Aller au contenu</a>
     <slot />
   </body>
 </html>
