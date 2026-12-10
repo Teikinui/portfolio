@@ -6,19 +6,17 @@
 .cb-r { fill: color-mix(in srgb, var(--c), #000 32%); }
 .cb polygon { stroke: var(--line-2); stroke-width: 0.4; stroke-linejoin: round; }
 .sc-key polygon { stroke: var(--accent); stroke-width: 0.8; }
-.sc-label, .sc-verb, .sc-pill, .bubble text { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.sc-label, .sc-verb, .sc-pill { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
 .sc-label { fill: var(--ink); font-size: var(--fs); font-weight: 500; }
 .sc-label--key { fill: var(--accent); font-weight: 650; }
 .sc-verb { fill: var(--ink-2); font-size: var(--fs); font-style: italic; text-anchor: middle; }
 .sc-pill { font-size: var(--fs); font-weight: 650; letter-spacing: 0.02em; }
-.sc-pill--pub { fill: var(--accent); }
+.sc-pill--pub { fill: var(--ink-2); }
 .sc-pill--adm { fill: var(--v-teal); }
 .lk line { stroke: var(--ink-2); stroke-width: 1.6; }
 .lk polygon { fill: var(--ink-2); }
-.lk--pub line { stroke: var(--accent); } .lk--pub polygon { fill: var(--accent); }
-.lk--tunnel line { stroke: var(--v-teal); stroke-width: 5; stroke-dasharray: 7 4; opacity: 0.85; } .lk--tunnel polygon { fill: var(--v-teal); }
 .lk--adm line { stroke: var(--v-teal); } .lk--adm polygon { fill: var(--v-teal); }
-.lk--back line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.7; }
+.lk--back line { stroke: var(--ink-3); stroke-dasharray: 4 4; } .lk--back polygon { fill: var(--ink-3); }
 .pk { fill: var(--accent); }
 .pk--adm { fill: var(--v-teal); }
 .mv, .hot { opacity: 0; }
@@ -30,9 +28,6 @@
 .chk-box { fill: none; stroke: var(--ink-3); stroke-width: 0.8; } .chk-tick { fill: var(--accent); } .chk-line { fill: var(--ink-3); opacity: 0.5; }
 .led { fill: var(--v-green); }
 .mem-link { stroke: var(--v-teal); stroke-width: 1.4; opacity: 0.8; } .mem-dot { fill: var(--v-teal); }
-.bubble path { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.2; }
-.bubble text { fill: var(--ink); font-size: var(--fs); font-weight: 500; dominant-baseline: central; stroke: none; }
-.bubble line { stroke: var(--v-teal); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .win-bar { fill: var(--ink-3); }
 .card { fill: var(--v-grey); } .card:nth-child(odd) { fill: var(--v-teal); opacity: 0.75; }
 .orbit { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0.7; }
@@ -81,25 +76,25 @@
 @keyframes ph-1 { 0%, 0% { opacity: 0; } 3%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes mv-1 { 0%, 1% { opacity: 0; transform: translate(0, 0); } 2% { opacity: 1; } 17% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 18%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes hot-1 { 0%, 0% { opacity: 0; } 3%, 17% { opacity: 0.9; } 21%, 100% { opacity: 0; } }
-@keyframes hl-1 { 0%, 0% { opacity: 0.35; } 3%, 17% { opacity: 1; } 21%, 100% { opacity: 0.35; } }
+@keyframes hl-1 { 0%, 0% { opacity: 0.6; } 3%, 17% { opacity: 1; } 21%, 100% { opacity: 0.6; } }
 @keyframes drop-1 { 0%, 0% { opacity: 0; transform: translateY(-46px); } 4%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
 @keyframes led-1 { 0%, 3% { opacity: 0.15; } 5%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
 @keyframes ph-2 { 0%, 20% { opacity: 0; } 23%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes mv-2 { 0%, 21% { opacity: 0; transform: translate(0, 0); } 22% { opacity: 1; } 37% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 38%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes hot-2 { 0%, 20% { opacity: 0; } 23%, 37% { opacity: 0.9; } 41%, 100% { opacity: 0; } }
-@keyframes hl-2 { 0%, 20% { opacity: 0.35; } 23%, 37% { opacity: 1; } 41%, 100% { opacity: 0.35; } }
+@keyframes hl-2 { 0%, 20% { opacity: 0.6; } 23%, 37% { opacity: 1; } 41%, 100% { opacity: 0.6; } }
 @keyframes drop-2 { 0%, 20% { opacity: 0; transform: translateY(-46px); } 24%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
 @keyframes led-2 { 0%, 23% { opacity: 0.15; } 25%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
 @keyframes ph-3 { 0%, 40% { opacity: 0; } 43%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes mv-3 { 0%, 41% { opacity: 0; transform: translate(0, 0); } 42% { opacity: 1; } 57% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 58%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes hot-3 { 0%, 40% { opacity: 0; } 43%, 57% { opacity: 0.9; } 61%, 100% { opacity: 0; } }
-@keyframes hl-3 { 0%, 40% { opacity: 0.35; } 43%, 57% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
+@keyframes hl-3 { 0%, 40% { opacity: 0.6; } 43%, 57% { opacity: 1; } 61%, 100% { opacity: 0.6; } }
 @keyframes drop-3 { 0%, 40% { opacity: 0; transform: translateY(-46px); } 44%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
 @keyframes led-3 { 0%, 43% { opacity: 0.15; } 45%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
 @keyframes ph-4 { 0%, 60% { opacity: 0; } 63%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes mv-4 { 0%, 61% { opacity: 0; transform: translate(0, 0); } 62% { opacity: 1; } 77% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 78%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes hot-4 { 0%, 60% { opacity: 0; } 63%, 77% { opacity: 0.9; } 81%, 100% { opacity: 0; } }
-@keyframes hl-4 { 0%, 60% { opacity: 0.35; } 63%, 77% { opacity: 1; } 81%, 100% { opacity: 0.35; } }
+@keyframes hl-4 { 0%, 60% { opacity: 0.6; } 63%, 77% { opacity: 1; } 81%, 100% { opacity: 0.6; } }
 @keyframes drop-4 { 0%, 60% { opacity: 0; transform: translateY(-46px); } 64%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
 @keyframes led-4 { 0%, 63% { opacity: 0.15; } 65%, 76% { opacity: 1; } 80% { opacity: 0.2; } 84% { opacity: 1; } 88% { opacity: 0.2; } 92%, 96% { opacity: 1; } 100% { opacity: 0.15; } }
 @keyframes adm { 0% { transform: translate(0, 0); opacity: 0; } 10%, 90% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }

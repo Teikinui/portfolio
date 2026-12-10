@@ -10,8 +10,8 @@ const cts = [[-1.9, -1.5], [0.1, -1.5], [-1.9, 0.3], [0.1, 0.3]];
 ---
 <Scene id="infra" label={label}>
   <!-- retour : le conteneur répond au visiteur -->
-  <g class="lk lk--back"><line x1="268" y1="128" x2="40" y2="128" /><text class="sc-verb" text-anchor="middle" x="150" y="146">répond</text></g>
-  <circle class="mv mv-4 an pk" r="3.4" cx="268" cy="128" style="--dx:-228px;--dy:0px" />
+  <Link x1={254} y1={128} x2={72} y2={106} verb="répond" cls="lk--back" dy={22} />
+  <circle class="mv mv-4 an pk" r="3.4" cx="254" cy="128" style="--dx:-182px;--dy:-22px" />
 
   <!-- voie publique -->
   <text class="sc-pill sc-pill--pub" x="6" y="16">Public</text>
@@ -21,8 +21,8 @@ const cts = [[-1.9, -1.5], [0.1, -1.5], [-1.9, 0.3], [0.1, 0.3]];
     <Cube x={-0.8} y={-0.8} z={0} w={1.6} d={1.6} h={0.4} c="var(--v-grey)" />
     <Cube x={-0.7} y={-0.1} z={0.4} w={1.4} d={0.25} h={1} c="var(--v-white)" />
   </g>
-  <text class="sc-label" text-anchor="middle" x="30" y="136">Visiteur</text>
-  <Link x1={64} y1={84} x2={118} y2={84} verb="demande" cls="lk--pub" />
+  <text class="sc-label" text-anchor="middle" x="30" y="116">Visiteur</text>
+  <Link x1={64} y1={84} x2={118} y2={84} verb="demande" />
   <circle class="mv mv-1 an pk" r="3.4" cx="64" cy="84" style="--dx:54px;--dy:0px" />
 
   <g transform="translate(168 82) scale(1.25)">
@@ -37,7 +37,7 @@ const cts = [[-1.9, -1.5], [0.1, -1.5], [-1.9, 0.3], [0.1, 0.3]];
   </g>
   <text class="sc-label sc-label--key" text-anchor="middle" x="168" y="30">Cloudflare Zero Trust</text>
 
-  <Link x1={222} y1={84} x2={262} y2={108} verb="publie" cls="lk--tunnel" dy={-12} dx={-8} />
+  <Link x1={222} y1={84} x2={262} y2={108} verb="publie" dy={-14} dx={8} />
   <circle class="mv mv-3 an pk" r="3.4" cx="222" cy="84" style="--dx:40px;--dy:24px" />
 
   <g transform="translate(298 160)">
@@ -55,12 +55,12 @@ const cts = [[-1.9, -1.5], [0.1, -1.5], [-1.9, 0.3], [0.1, 0.3]];
     <Cube x={-0.8} y={-0.8} z={0} w={1.6} d={1.6} h={0.4} c="var(--v-grey)" />
     <Cube x={-0.7} y={-0.1} z={0.4} w={1.4} d={0.25} h={1} c="var(--v-white)" />
   </g>
-  <Link x1={64} y1={202} x2={128} y2={202} verb="authentifie" dy={-12} cls="lk--adm" />
+  <Link x1={64} y1={202} x2={140} y2={202} verb="authentifie" dy={-12} cls="lk--adm" />
   <g class="key" transform="translate(168 200)">
     <circle class="key-ring" r="9" cx="-12" cy="0" /><rect class="key-bar" x="-3" y="-2" width="26" height="4" /><rect class="key-bar" x="14" y="2" width="4" height="7" /><rect class="key-bar" x="20" y="2" width="4" height="5" />
   </g>
   <text class="sc-label" text-anchor="middle" x="168" y="236">WireGuard</text>
-  <Link x1={206} y1={198} x2={262} y2={178} verb="accède" dy={-12} cls="lk--adm" />
-  <circle class="pk pk--adm an adm" r="3.2" cx="64" cy="202" style="--dx:64px;--dy:0px" />
-  <circle class="pk pk--adm an adm" r="3.2" cx="206" cy="198" style="--dx:56px;--dy:-20px;--late:1" />
+  <Link x1={196} y1={198} x2={254} y2={166} verb="accède" dy={-12} cls="lk--adm" />
+  <circle class="pk pk--adm an adm" r="3.2" cx="64" cy="202" style="--dx:76px;--dy:0px" />
+  <circle class="pk pk--adm an adm" r="3.2" cx="196" cy="198" style="--dx:58px;--dy:-32px;--late:1" />
 </Scene>

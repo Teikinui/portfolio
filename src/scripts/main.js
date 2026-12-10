@@ -63,7 +63,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 
 /* ───────── Film ───────── */
 const filmEl = document.querySelector('[data-film]');
-const scenes = [...document.querySelectorAll('[data-scene]')];
+const scenes = [...(filmEl?.querySelectorAll('.scene[data-scene]') ?? [])]; // uniquement les scènes du film, pas les schémas de projets
 const segs = [...document.querySelectorAll('[data-seg]')];
 const nextBtn = document.querySelector('[data-next]');
 const nextLabel = nextBtn?.querySelector('[data-next-label]');

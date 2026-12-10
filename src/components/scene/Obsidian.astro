@@ -3,17 +3,17 @@ import Scene from './Scene.astro';
 import Cube from './Cube.astro';
 import Link from './Link.astro';
 
-const label = 'Schéma animé : les notes sont mémorisées dans le coffre Obsidian, qui forme un réseau de souvenirs ; l’assistant IA échange et se rappelle ces souvenirs, et l’échange suivant reste relié au coffre au lieu de repartir de zéro.';
-const dots = [[-52, -22], [-30, -58], [20, -66], [60, -30], [62, 18], [-48, 28]].map(([a, b]) => [140 + a, 152 + b]);
-const links = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 3], [5, 4]];
+const label = 'Schéma animé : les notes sont mémorisées dans le coffre Obsidian, qui forme un réseau de souvenirs ; l’assistant IA se rappelle ces souvenirs d’un échange à l’autre au lieu de repartir de zéro.';
+const dots = [[-62, -26], [-60, 6], [-50, 42], [58, 36], [66, -4]].map(([a, b]) => [140 + a, 152 + b]);
+const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]];
 ---
 <Scene id="obsidian" label={label}>
   <g transform="translate(48 66)">
     {[0, 1, 2].map((i) => <Cube x={-0.7 + i * 0.25} y={-0.5 + i * 0.3} z={i * 0.16} w={1.5} d={1.1} h={0.14} c="var(--v-white)" />)}
   </g>
   <text class="sc-label" text-anchor="middle" x="48" y="104">Notes</text>
-  <Link x1={78} y1={80} x2={112} y2={106} verb="mémorise" dy={-14} dx={18} />
-  {[0, 1].map((i) => <circle class="mv mv-1 an pk" r="3.2" cx="78" cy="80" style={`--dx:46px;--dy:34px;animation-delay:${i * 0.4}s`} />)}
+  <Link x1={76} y1={78} x2={94} y2={95} verb="mémorise" dy={-26} dx={6} />
+  {[0, 1].map((i) => <circle class="mv mv-1 an pk" r="3.2" cx="76" cy="78" style={`--dx:18px;--dy:17px;animation-delay:${i * 0.4}s`} />)}
 
   <g class="mem">
     {links.map(([a, b], i) => <line class="mem-link an ph-1" x1={dots[a][0]} y1={dots[a][1]} x2={dots[b][0]} y2={dots[b][1]} />)}
@@ -27,8 +27,8 @@ const links = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 3], [5, 4]];
   </g>
   <text class="sc-label sc-label--key" text-anchor="middle" x="140" y="210">Coffre Obsidian</text>
 
-  <Link x1={190} y1={118} x2={246} y2={90} verb="rappelle" dy={-14} dx={-4} cls="an hl hl-3" />
-  <circle class="mv mv-3 an pk" r="3.2" cx="190" cy="118" style="--dx:56px;--dy:-28px" />
+  <Link x1={182} y1={116} x2={260} y2={74} verb="rappelle" dy={-14} dx={-8} cls="an hl hl-3" />
+  <circle class="mv mv-3 an pk" r="3.2" cx="182" cy="116" style="--dx:78px;--dy:-42px" />
 
   <g transform="translate(285 66)">
     <Cube x={-1.1} y={-0.9} z={0} w={2.2} d={1.8} h={1.9} c="var(--v-white)" />
@@ -38,13 +38,4 @@ const links = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 3], [5, 4]];
     <Cube x={0.9} y={-0.55} z={2.3} w={0.15} d={0.35} h={0.35} c="var(--v-teal)" />
   </g>
   <text class="sc-label" text-anchor="middle" x="285" y="104">Assistant IA</text>
-  <g class="an ph-2 bubble">
-    <path d="M254,112 h72 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-60 l-8,8 v-8 h-4 a4,4 0 0 1 -4,-4 v-18 a4,4 0 0 1 4,-4 z" />
-    <text x="290" y="126" text-anchor="middle">Échange</text>
-  </g>
-  <g class="an ph-4 bubble bubble--next">
-    <line x1="206" y1="200" x2={dots[4][0] + 3} y2={dots[4][1] + 4} />
-    <path d="M212,196 h108 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-108 a4,4 0 0 1 -4,-4 v-18 a4,4 0 0 1 4,-4 z" />
-    <text x="266" y="210" text-anchor="middle">Échange suivant</text>
-  </g>
 </Scene>
