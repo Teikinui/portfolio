@@ -7,6 +7,7 @@ import { faceX } from './iso.js';
 const roles = [['Paquets', 'var(--v-teal)'], ['Comptes', 'var(--v-wood)'], ['MariaDB', 'var(--v-green)'], ['Services', 'var(--v-white)']];
 const label = 'Schéma animé : le playbook Ansible installe quatre rôles, Paquets, Comptes, MariaDB et Services, l’un après l’autre dans le serveur Debian ; chaque rôle posé coche une tâche et allume une LED verte.';
 const yOf = (i) => 181.6 - i * 18;
+const roleY = (i) => 171 - i * 18;
 ---
 <Scene id="ansible" label={label}>
   <g transform="translate(62 164) scale(1.25)">
@@ -36,7 +37,8 @@ const yOf = (i) => 181.6 - i * 18;
   <text class="sc-label" text-anchor="middle" x="190" y="232">Debian</text>
   {roles.map(([name], i) => (
     <g class={`an ph-${i + 1}`}>
-      <text class="sc-label" x="258" y={yOf(i)}>{name}</text>
+      <path class="sc-leader" d={`M234 ${roleY(i)} H250`} />
+      <text class="sc-label" x="258" y={roleY(i) + 4}>{name}</text>
     </g>
   ))}
 </Scene>

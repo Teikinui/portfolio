@@ -1,0 +1,121 @@
+/* Section Compétences : onglets, puces d'outils et schémas isométriques interactifs (palette et blocs de scene.css). */
+#competences .section__head { padding-bottom: 20px; row-gap: 12px; }
+.skills { margin-top: 12px; }
+[data-theme='light'] .sk-scene { --v-red: #c4282f; }
+
+/* Sans JavaScript : tous les schémas et leurs outils, sans commandes inertes. */
+.sk-tabs, .sk-actions, .sk-chip, .sk-tip { display: none; }
+.sk-panel + .sk-panel { margin-top: clamp(40px, 7vh, 72px); }
+.sk-h { font-size: var(--t-md); font-weight: 400; margin-bottom: 14px; }
+.sk-tools { padding-block-start: 14px; border-top: 1px solid var(--line); }
+.sk-tools-label { margin-bottom: 8px; color: var(--ink-2); font-weight: 500; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.sk-tool-name { font-size: var(--t-sm); color: var(--ink-2); }
+.sk-chip, .sk-act, .sk-tab {
+  font: inherit; font-size: var(--t-sm); color: var(--ink); cursor: pointer;
+  min-height: 44px; padding: 0 14px; background: transparent;
+}
+.sk-chip, .sk-act { border-radius: 2px; border: 1px solid var(--line-2); }
+.sk-chip { color: var(--ink-2); }
+.sk-chip:hover, .sk-chip:focus-visible, .sk-chip[aria-pressed='true'] { color: var(--ink); border-color: var(--ink); }
+.sk-chip[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.sk-chip:focus-visible, .sk-act:focus-visible, .nd[role='button']:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sk-act { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+.sk-act[aria-pressed='false'] { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.sk-act:hover { border-color: var(--ink); }
+
+.sk-scene { position: relative; margin: 0; width: 100%; aspect-ratio: var(--ar-d); border-block: 1px solid var(--line); }
+.sk-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* Avec JavaScript : une rangée d’onglets, un seul schéma à la fois. */
+.js-skills .sk-tabs {
+  display: flex; gap: clamp(12px, 2.4vw, 36px); margin-bottom: 20px;
+  overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+}
+.sk-tab { flex: 0 0 auto; padding: 0 3px; border: 0; border-bottom: 2px solid transparent; color: var(--ink-2); scroll-snap-align: start; white-space: nowrap; }
+.sk-tab:hover, .sk-tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }
+.sk-tab[aria-selected='true'] { font-weight: 600; }
+.sk-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.js-skills .sk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.js-skills .sk-chip { display: block; }
+.js-skills .sk-tool-name { display: none; }
+.js-skills .sk-tip:not([hidden]) { display: block; }
+.js-skills .sk-panel { display: none; margin-top: 0; }
+.js-skills .sk-panel.is-active { display: grid; }
+.sk-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sk-h { grid-column: 1 / -1; }
+.js-skills .sk-h { display: none; }
+.sk-tools { margin-top: 16px; }
+
+@media (min-width: 1024px) {
+  .sk-panel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .sk-scene { grid-column: 1 / span 8; }
+  .sk-actions { grid-column: 1 / span 8; grid-row: 2; }
+  .sk-tools { grid-column: 9 / -1; grid-row: span 2; margin-top: 0; }
+  .js-skills .sk-tools { grid-row: 1 / span 2; }
+}
+
+/* Objets : mise en avant au survol d'une puce, atténuation du reste */
+.nd, .lkg { transition: opacity var(--m-base) var(--ease), filter var(--m-base) var(--ease); }
+.sk-scene[data-hl] .nd:not(.is-hl) { opacity: 0.25; }
+.sk-scene[data-hl] .lkg { opacity: 0.3; }
+.nd.is-hl { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.nd.is-hl .cb polygon { stroke: var(--accent); stroke-width: 1.1; }
+.nd.on .cb polygon { stroke: var(--ink); stroke-width: 0.9; }
+.nd--key .sc-label { fill: var(--accent); font-weight: 650; }
+.nd[role='button'] { cursor: pointer; }
+.nd.is-off .cb { --c: #6b7a82 !important; }
+.ct-led { fill: var(--v-green); } .nd.is-off .ct-led { fill: var(--v-red); }
+.lkg.is-off { opacity: 0.25; } .lkg.is-off .sk-pk { display: none; }
+.sc-key polygon { stroke: none; }
+
+/* États des actions */
+.sk-pk { fill: var(--accent); opacity: 0; }
+.sk-pk.pk--adm { fill: var(--v-teal); }
+.sk-runner { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; opacity: 0; transition: transform 0.65s var(--ease-io), opacity 0.2s; }
+.sk-scene[data-phase='run'] .sk-runner { opacity: 1; }
+.sk-scene[data-phase='run'] .sk-pk { display: none; }
+.sk-scene[data-phase] .sv-led { fill: var(--ink-3); }
+.sk-scene[data-phase] .nd.on .sv-led { fill: var(--v-green); }
+.sk-scene[data-phase] .nd-laptops .sk-pkg { opacity: 0; }
+.sk-scene[data-phase] .nd-laptops.on .sk-pkg { opacity: 1; }
+.sk-deny { display: none; }
+.sk-scene[data-fmode='block'] .sk-deny { display: block; }
+.sk-scene[data-fmode='block'] .lkg[data-gate], .sk-scene[data-fmode='block'] .nd[data-node='tun'], .sk-scene[data-fmode='block'] .nd[data-node='app'] { opacity: 0.4; }
+.sk-scene[data-fmode='block'] .lkg[data-gate] .sk-pk { display: none; }
+.sk-scene[data-fmode='block'] .lkg[data-gate] .sc-verb { display: none; }
+.deny-bar { fill: var(--v-red); stroke: var(--bg); stroke-width: 1; }
+.sk-deny-t { fill: var(--v-red); font: 650 var(--fs) var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+
+/* Bulle « où je l'ai utilisé », ancrée à l'objet */
+.sk-tip {
+  position: absolute; z-index: 3; width: max-content; max-width: min(290px, calc(100% - 16px)); padding: 10px 13px; border-radius: 6px;
+  background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.4; pointer-events: none; transform: translate(-50%, calc(-100% - 12px));
+}
+.sk-tip b { font-weight: 650; display: block; margin-bottom: 2px; }
+.sk-tip::after { content: ''; position: absolute; left: var(--ax, 50%); top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
+.sk-tip.is-below { transform: translate(-50%, 12px); }
+.sk-tip.is-below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-skills .sk-tip:not([hidden]) { animation: sk-tip-in 0.18s var(--ease); }
+  .js-skills .sk-scene.is-live .sk-pk { animation: sk-mv 6s linear infinite; animation-delay: calc(var(--i) * 0.9s); }
+  .js-skills .sk-scene.is-live .orbit { animation: sk-orbit 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .js-skills .sk-scene.is-live .nd-key .key-ring { animation: sk-orbit 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes sk-tip-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sk-mv { 0% { opacity: 0; transform: translate(0, 0); } 1% { opacity: 1; } 13% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 14%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes sk-orbit { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+@media (max-width: 640px) {
+  #competences .section__head { padding-bottom: 14px; }
+  .js-skills .sk-tabs { margin-bottom: 12px; }
+  .js-skills .sk-scene { aspect-ratio: var(--ar-m); max-width: 420px; justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-scene .nd, .sk-scene .lkg, .sk-runner { transition: none; }
+}
+
+.sk-scene .orbit { stroke: var(--v-teal); }

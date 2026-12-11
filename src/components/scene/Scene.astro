@@ -3,6 +3,6 @@ interface Props { id: string; label: string; viewBox?: string }
 const { id, label, viewBox = '0 0 340 250' } = Astro.props;
 const [, , w, h] = viewBox.split(' ').map(Number);
 ---
-<figure class="project__fig pscene" data-scene={id} style={`aspect-ratio:${w} / ${h}`}>
+<figure class="project__fig pscene" data-scene={id} style={`aspect-ratio:${w} / ${h};--sc-width:${w}px`}>
   <svg viewBox={viewBox} role="img" aria-label={label} focusable="false"><slot /></svg>
 </figure>

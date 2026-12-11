@@ -1,0 +1,52 @@
+---
+import { stack } from '../../data/content.js';
+import { families, toolFacts, linkGeom, VB_D } from '../../data/skills-scenes.js';
+import SkNode from './SkNode.astro';
+import Link from '../scene/Link.astro';
+import '../../styles/skills.css';
+
+const vb = (a) => a.join(' ');
+const fams = families.map((f) => ({ ...f, items: stack.find((s) => s.group === f.group)?.items ?? [] }));
+---
+<div class="skills" data-skills>
+  <div class="sk-tabs" role="tablist" aria-label="Familles de compétences">
+    {fams.map((f, i) => (
+      <button type="button" class="sk-tab" role="tab" id={`sk-tab-${f.id}`} aria-controls={`sk-panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={f.id}>{f.group}</button>
+    ))}
+  </div>
+  {fams.map((f, i) => (
+    <section class={`sk-panel${i === 0 ? ' is-active' : ''}`} role="tabpanel" id={`sk-panel-${f.id}`} aria-labelledby={`sk-tab-${f.id}`} data-panel={f.id} data-mode={f.mode}>
+      <h3 class="sk-h">{f.group}</h3>
+      <figure class="sk-scene" data-scene={`sk-${f.id}`} data-vb-d={vb(VB_D)} data-vb-m={`0 0 360 ${f.vbm}`} style={`--ar-d:${VB_D[2]} / ${VB_D[3]};--ar-m:360 / ${f.vbm}`} data-msgs={JSON.stringify(f.msgs)} data-routes={JSON.stringify(f.routes ?? {})} {...(f.id === 'cloud' ? { 'data-fmode': 'allow' } : {})}>
+        <svg viewBox={vb(VB_D)} role="img" aria-label={f.label} focusable="false">
+          {f.links.map((l, k) => {
+            const g = linkGeom(f, l);
+            const gm = l.m ? linkGeom(f, l, 'm') : g;
+            const pack = (q) => `${q.x1},${q.y1},${q.x2},${q.y2},${q.vx},${q.vy}`;
+            const dxy = `--dx:${g.x2 - g.x1}px;--dy:${g.y2 - g.y1}px;--i:${k}`;
+            return <g class="lkg" data-for={l.pk} data-gate={l.gate} data-d={pack(g)} data-m={pack(gm)}>
+              <Link {...g} verb={l.verb} cls={l.cls ?? ''} dx={l.dx ?? 0} dy={l.dy ?? -9} />
+              <circle class={`sk-pk${l.cls === 'lk--adm' ? ' pk--adm' : ''}`} r="3.6" cx={g.x1} cy={g.y1} style={dxy} />
+            </g>;
+          })}
+          {f.nodes.map((nd) => <SkNode node={nd} />)}
+          {f.deny && <g class="sk-deny" data-d={`${f.deny.x},${f.deny.y}`} data-m={f.deny.m.join(',')}>
+            <polygon class="deny-bar" points={`${f.deny.x - 34},${f.deny.y + 8} ${f.deny.x + 34},${f.deny.y + 8} ${f.deny.x + 34},${f.deny.y - 6} ${f.deny.x - 34},${f.deny.y - 6}`} />
+            <text class="sk-deny-t" text-anchor="end" x={f.deny.x - 42} y={f.deny.y + 5}>{f.deny.t}</text>
+          </g>}
+          <circle class="sk-runner" r="6" cx="0" cy="0" />
+        </svg>
+        <div class="sk-tip" role="status" aria-live="polite" hidden></div>
+      </figure>
+      <div class="sk-actions" role="group" aria-label="Simulation du schéma">
+        {f.actions.map((a) => <button type="button" class="sk-act" data-action={a.id} {...(a.pressed !== undefined ? { 'aria-pressed': a.pressed ? 'true' : 'false' } : {})}>{a.label}</button>)}
+      </div>
+      <div class="sk-tools">
+        <p class="sk-tools-label">Outils</p>
+        <ul class="sk-chips" aria-label="Outils du schéma">
+          {f.items.map((it) => <li><span class="sk-tool-name">{it}</span><button type="button" class="sk-chip" data-tool={it} data-fact={toolFacts[it]} aria-pressed="false">{it}</button></li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+</div>

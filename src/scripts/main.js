@@ -3,6 +3,7 @@ import { initLife } from './life.js';
 import { initThread } from './thread.js';
 import { initProjectHover } from './project-hover.js';
 import { initScenes } from './scenes.js';
+import { initSkills } from './skills.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
@@ -10,6 +11,7 @@ initLife({ reduced });
 initThread({ reduced });
 initProjectHover({ reduced });
 initScenes();
+initSkills();
 
 /* ───────── Thème ───────── */
 const toggle = document.querySelector('[data-theme-toggle]');
@@ -110,7 +112,7 @@ function setActive(i) {
   if (sceneIdx) sceneIdx.textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
   if (nextBtn) {
     const last = i === N - 1;
-    nextLabel.textContent = last ? 'Voir les compétences' : `Suivant — ${scenes[i + 1].dataset.name}`;
+    nextLabel.textContent = last ? 'Voir le parcours' : `Suivant — ${scenes[i + 1].dataset.name}`;
     if (last) nextIdx.innerHTML = ARROW_DOWN;
     else nextIdx.textContent = String(i + 2).padStart(2, '0');
     nextBtn.classList.toggle('btn--solid', last);
@@ -137,7 +139,7 @@ function update() {
 nextBtn?.addEventListener('click', () => {
   const { top, span } = filmMetrics();
   if (active >= N - 1) {
-    const el = document.querySelector('#competences');
+    const el = document.querySelector('#parcours');
     scrollToY(el.getBoundingClientRect().top + window.scrollY);
   } else {
     scrollToY(top + (span * (active + 1)) / (N - 1));
@@ -169,8 +171,37 @@ window.addEventListener('load', () => {
   if (loadEl && nav) loadEl.textContent = `${Math.round(nav.loadEventStart || nav.domContentLoadedEventEnd)} ms`;
 });
 
-/* ───────── Nav : section courante ───────── */
-const navLinks = [...document.querySelectorAll('.nav__links a')];
+/* ───────── Nav : menu mobile et section courante ───────── */
+const navToggle = document.querySelector('.nav__toggle');
+const navPanel = document.querySelector('#section-links');
+if (navToggle && navPanel) {
+  const nav = navToggle.closest('nav');
+  const mobile = window.matchMedia('(width < 960px)');
+  const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
+  const close = (restoreFocus = false) => {
+    if (!isOpen()) return;
+    if (restoreFocus) navToggle.focus();
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
+  navToggle.addEventListener('click', () => navToggle.setAttribute('aria-expanded', String(!isOpen())));
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      close(true);
+    }
+  });
+  nav.addEventListener('focusout', (event) => {
+    if (!nav.contains(event.relatedTarget)) close();
+  });
+  navPanel.addEventListener('click', (event) => {
+    if (event.target.closest('a')) close(true);
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target)) close(navPanel.contains(document.activeElement));
+  });
+  mobile.addEventListener('change', () => close());
+}
+const navLinks = [...(navPanel?.querySelectorAll('a[href^="#"]') ?? [])];
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;

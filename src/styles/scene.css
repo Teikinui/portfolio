@@ -1,18 +1,22 @@
 /* Scènes isométriques des projets : blocs façon voxel, comme l'île. Un flux en 4 temps, en CSS seulement. */
-.pscene { --v-sand: #e9dca4; --v-teal: #35c4c0; --v-green: #44a53e; --v-white: #f7f6ee; --v-grey: #a7b6c0; --v-wood: #b07a3c; --v-red: #e4474f; --T: 10s; --spd: 1; --fs: 13px; }
+.pscene, .sk-scene { --v-sand: #e9dca4; --v-teal: #35c4c0; --v-green: #44a53e; --v-white: #f7f6ee; --v-grey: #a7b6c0; --v-wood: #b07a3c; --v-red: #e4474f; --T: 10s; --spd: 1; --fs: 13px; }
 .pscene svg { overflow: visible; }
 .cb-t { fill: var(--c); }
 .cb-l { fill: color-mix(in srgb, var(--c), #000 18%); }
 .cb-r { fill: color-mix(in srgb, var(--c), #000 32%); }
 .cb polygon { stroke: var(--line-2); stroke-width: 0.4; stroke-linejoin: round; }
 .sc-key polygon { stroke: var(--accent); stroke-width: 0.8; }
-.sc-label, .sc-verb, .sc-pill { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.sc-label, .sc-verb { font-family: var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
 .sc-label { fill: var(--ink); font-size: var(--fs); font-weight: 500; }
 .sc-label--key { fill: var(--accent); font-weight: 650; }
-.sc-verb { fill: var(--ink-2); font-size: var(--fs); font-style: italic; text-anchor: middle; }
-.sc-pill { font-size: var(--fs); font-weight: 650; letter-spacing: 0.02em; }
-.sc-pill--pub { fill: var(--ink-2); }
-.sc-pill--adm { fill: var(--v-teal); }
+.sc-label--adm { fill: var(--v-teal); }
+.sc-verb { fill: var(--ink-2); font-size: var(--fs); font-weight: 420; text-anchor: middle; }
+.sc-leader { fill: none; stroke: var(--line-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* Compense la mise à l’échelle du viewBox sans changer la taille des objets. */
+@supports (font-size: calc(14px / (100cqw / 340px))) {
+  .pscene { container-type: inline-size; }
+  .pscene :is(.sc-label, .sc-verb) { font-size: calc(14px / (100cqw / var(--sc-width))); }
+}
 .lk line { stroke: var(--ink-2); stroke-width: 1.6; }
 .lk polygon { fill: var(--ink-2); }
 .lk--adm line { stroke: var(--v-teal); } .lk--adm polygon { fill: var(--v-teal); }
@@ -105,7 +109,7 @@
 /* Adaptation à la page : couleur d'accent des scènes et mise en page dans la grille des projets */
 [data-theme='dark'] { --accent: #ff8a6b; }
 [data-theme='light'] { --accent: #c2371c; }
-[data-theme='light'] .pscene { --v-teal: #1f9b97; }
+[data-theme='light'] .pscene, [data-theme='light'] .sk-scene { --v-teal: #1f9b97; }
 .project__fig.pscene { aspect-ratio: auto; }
 .project__fig.pscene svg { position: static; inset: auto; width: 100%; height: auto; display: block; }
 .project__open { display: inline-block; margin-top: 18px; }

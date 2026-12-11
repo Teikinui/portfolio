@@ -112,11 +112,11 @@ export const education = [
 ];
 
 export const certifications = [
-  'SecNumacadémie (ANSSI)',
-  'SENS CYBER',
-  'PIX',
-  'AWS Educate · Cloud Computing 101',
-  'AWS Educate · Getting Started with Networking',
-  'Google Cloud Computing Foundations (en cours)',
-  'AWS Cloud Foundations (en cours)',
+  { label: 'Cloud Computing 101', program: 'AWS Educate', org: 'AWS', logo: 'aws.svg' },
+  { label: 'Getting Started with Networking', program: 'AWS Educate', org: 'AWS', logo: 'aws.svg' },
+  { label: 'AWS Cloud Foundations', org: 'AWS', logo: 'aws.svg', pending: true },
+  { label: 'SecNumacadémie', org: 'ANSSI', logo: 'secnumacademie.svg' },
+  { label: 'SENS CYBER', org: 'Cybermalveillance.gouv.fr', logo: 'sens-cyber.png' },
+  { label: 'PIX', org: 'GIP Pix', logo: 'pix.svg' },
+  { label: 'Google Cloud Computing Foundations', org: 'Google Cloud', logo: 'google-cloud.png', pending: true },
 ];

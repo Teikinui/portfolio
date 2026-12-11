@@ -84,7 +84,7 @@ function maskTitles() {
 /* ── Cascade : blocs et listes arrivent l'un après l'autre ── */
 function cascade() {
   const groups = [
-    '.skill', '.job', '.project__text', '.edu', '.certs',
+    '.skill', '.job', '.project__text', '.edu',
     '.section__head .body', '.contact__mail', '.contact__actions .btn', '.contact__photo',
   ];
   groups.forEach((sel) => {
@@ -96,9 +96,9 @@ function cascade() {
   });
 }
 
-/* ── Traits : les filets des en-têtes de section et du parcours se tracent de gauche à droite ── */
+/* ── Traits : les filets se tracent de gauche à droite ── */
 function rules() {
-  const els = [...document.querySelectorAll('main .section__head, main .job')];
+  const els = [...document.querySelectorAll('main .section__head, main .job, main .certs')];
   els.forEach((el) => el.classList.add('rl'));
 }
 

@@ -4,14 +4,22 @@ import Infra from '../components/scene/Infra.astro';
 import Ansible from '../components/scene/Ansible.astro';
 import Obsidian from '../components/scene/Obsidian.astro';
 import Jobboard from '../components/scene/Jobboard.astro';
+import Skills from '../components/skills/Skills.astro';
 import '../styles/scene.css';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpeg';
-import { person, experience, projects, stack, education, certifications } from '../data/content.js';
+import { person, experience, projects, education, certifications } from '../data/content.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cvUrl = `${base}${person.cv}`;
 const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Alternance architecte cloud')}`;
+const certGroups = new Map<string, typeof certifications>();
+for (const cert of certifications) {
+  const group = certGroups.get(cert.org) ?? [];
+  group.push(cert);
+  certGroups.set(cert.org, group);
+}
+const pendingCerts = certifications.filter(({ pending }) => pending).length;
 
 const scenes = [
   {
@@ -95,10 +103,14 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
         <b>Teikinui Decian</b><span>Apprenti architecte cloud</span>
       </a>
       <nav class="nav" aria-label="Navigation principale">
-        <div class="nav__links">
-          <a href="#competences">Compétences</a>
+        <button class="nav__toggle" type="button" aria-label="Sections" aria-expanded="false" aria-controls="section-links">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <div class="nav__links" id="section-links">
           <a href="#parcours">Parcours</a>
+          <a href="#formation">Formation</a>
           <a href="#projets">Projets</a>
+          <a href="#competences">Compétences</a>
           <a href={cvUrl} download>CV</a>
         </div>
         <a class="btn btn--solid btn--sm nav__mail" href={mailto} aria-label="Écrire un e-mail à Teikinui Decian">
@@ -162,21 +174,6 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
       </div>
     </section>
 
-    <section class="section" id="competences" aria-labelledby="competences-t">
-      <div class="wrap">
-        <div class="grid section__head">
-          <h2 class="h2" id="competences-t">Compétences</h2>
-          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets.</p>
-        </div>
-        {stack.map((s) => (
-          <div class="grid skill">
-            <h3 class="skill__group">{s.group}</h3>
-            <ul class="skill__items">{s.items.map((it) => <li>{it}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <section class="section" id="parcours" aria-labelledby="parcours-t">
       <div class="wrap">
         <div class="grid section__head">
@@ -198,6 +195,60 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
             </div>
           </article>
         ))}
+      </div>
+    </section>
+
+    <section class="section" id="formation" aria-labelledby="formation-t">
+      <div class="wrap">
+        <div class="grid section__head">
+          <h2 class="h2" id="formation-t">Formation</h2>
+          <p class="body">Un BTS orienté réseaux à Tahiti, puis un master cloud à Paris, suivi en alternance.</p>
+        </div>
+        <div class="grid">
+          {education.map((e) => (
+            <div class="edu">
+              <h3 class="h3">{e.title}</h3>
+              <p class="edu__place">{e.place}<span class="edu__when mono">{e.dates}</span></p>
+              <p class="edu__note">{e.note}</p>
+            </div>
+          ))}
+          <div class="grid certs">
+            <div class="certs__intro">
+              <h3 class="h3">Certifications</h3>
+              <p class="body">De la sensibilisation à la cybersécurité aux bases du cloud et des réseaux.</p>
+              <p class="certs__count"><strong>{certifications.length}</strong> certifications <span aria-hidden="true">·</span> <strong>{pendingCerts}</strong> en cours</p>
+            </div>
+            <ul class="certs__board" role="list">
+              {[...certGroups].map(([org, items]) => {
+                const [first] = items;
+                const grouped = items.length > 1;
+                return (
+                  <li class:list={['certs__card', { 'certs__card--group': grouped }]}>
+                    <div class="certs__head">
+                      <img class="certs__logo" src={`${base}certs/${first.logo}`} alt="" width="44" height="44" loading="lazy" />
+                      <div>
+                        <h4>{grouped ? org : first.label}</h4>
+                        {!grouped && <p class="certs__org">{org}</p>}
+                        {!grouped && first.pending && <span class="certs__status">En cours</span>}
+                      </div>
+                    </div>
+                    {grouped && (
+                      <ul class="certs__items" role="list">
+                        {items.map(({ label, program, pending }) => (
+                          <li>
+                            {program && <p class="certs__org">{program}</p>}
+                            <h5>{label}</h5>
+                            {pending && <span class="certs__status">En cours</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -226,25 +277,13 @@ const description = 'Portfolio de Teikinui Decian, apprenti architecte cloud en 
       </div>
     </section>
 
-    <section class="section" id="formation" aria-labelledby="formation-t">
+    <section class="section" id="competences" aria-labelledby="competences-t">
       <div class="wrap">
         <div class="grid section__head">
-          <h2 class="h2" id="formation-t">Formation</h2>
-          <p class="body">Un BTS orienté réseaux à Tahiti, puis un master cloud à Paris, suivi en alternance.</p>
+          <h2 class="h2" id="competences-t">Compétences</h2>
+          <p class="body">Les outils que j’ai utilisés en poste ou sur mes projets.</p>
         </div>
-        <div class="grid">
-          {education.map((e) => (
-            <div class="edu">
-              <h3 class="h3">{e.title}</h3>
-              <p class="edu__place">{e.place}<span class="edu__when mono">{e.dates}</span></p>
-              <p class="edu__note">{e.note}</p>
-            </div>
-          ))}
-          <div class="grid certs">
-            <h3 class="certs__label">Certifications</h3>
-            <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
-          </div>
-        </div>
+        <Skills />
       </div>
     </section>
 
