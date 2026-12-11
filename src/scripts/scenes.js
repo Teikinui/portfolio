@@ -1,5 +1,7 @@
 // Scènes des projets : l'animation ne tourne que lorsque la scène est dans la fenêtre (la piste glisse, donc on observe).
 // La taille du texte est recalculée pour rester à 15 px à l’écran (13 px minimum sur mobile), quelle que soit l'échelle du dessin.
+import { watchSchemas } from './schema3d-loader.js';
+
 export function initScenes() {
   const scenes = [...document.querySelectorAll('.pscene')];
   if (!scenes.length) return;
@@ -17,4 +19,5 @@ export function initScenes() {
     }
   });
   scenes.forEach((s) => { io.observe(s); ro.observe(s); });
+  watchSchemas(scenes);
 }

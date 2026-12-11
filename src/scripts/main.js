@@ -70,7 +70,6 @@ const segs = [...document.querySelectorAll('[data-seg]')];
 const nextBtn = document.querySelector('[data-next]');
 const nextLabel = nextBtn?.querySelector('[data-next-label]');
 const nextIdx = nextBtn?.querySelector('[data-next-idx]');
-const sceneIdx = document.querySelector('[data-scene-idx]');
 const header = document.querySelector('[data-header]');
 const N = scenes.length;
 let active = -1;
@@ -109,12 +108,13 @@ function setActive(i) {
     s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
     s.inert = k !== i;
   });
-  if (sceneIdx) sceneIdx.textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
   if (nextBtn) {
     const last = i === N - 1;
-    nextLabel.textContent = last ? 'Voir le parcours' : `Suivant — ${scenes[i + 1].dataset.name}`;
-    if (last) nextIdx.innerHTML = ARROW_DOWN;
-    else nextIdx.textContent = String(i + 2).padStart(2, '0');
+    if (nextLabel) nextLabel.textContent = last ? 'Voir le parcours' : `Suivant — ${scenes[i + 1].dataset.name}`;
+    if (nextIdx) {
+      if (last) nextIdx.innerHTML = ARROW_DOWN;
+      else nextIdx.textContent = String(i + 2).padStart(2, '0');
+    }
     nextBtn.classList.toggle('btn--solid', last);
     nextBtn.classList.toggle('btn--glass', !last);
   }
@@ -153,23 +153,6 @@ update();
 
 // entrée du premier écran (une seule fois)
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
-
-/* ───────── Horloges réelles ───────── */
-const clocks = document.querySelectorAll('[data-clock]');
-function tick() {
-  const now = new Date();
-  clocks.forEach((el) => {
-    el.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: el.dataset.clock }).format(now);
-  });
-}
-tick();
-setInterval(tick, 1000);
-
-const loadEl = document.querySelector('[data-load]');
-window.addEventListener('load', () => {
-  const nav = performance.getEntriesByType('navigation')[0];
-  if (loadEl && nav) loadEl.textContent = `${Math.round(nav.loadEventStart || nav.domContentLoadedEventEnd)} ms`;
-});
 
 /* ───────── Nav : menu mobile et section courante ───────── */
 const navToggle = document.querySelector('.nav__toggle');

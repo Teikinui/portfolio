@@ -1,5 +1,7 @@
 // Section Compétences : onglets, mise en avant des objets au survol des puces, bulles ancrées et boutons d'action.
 // Sans JavaScript, les schémas restent statiques ; avec `prefers-reduced-motion`, les actions donnent directement l'état final.
+import { watchSchemas } from './schema3d-loader.js';
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function initSkills() {
@@ -81,6 +83,7 @@ export function initSkills() {
   figs.forEach(setup);
   figs.forEach(layout);
   mq.addEventListener('change', () => figs.forEach(layout));
+  watchSchemas(figs);
 
   function setup(fig) {
     const panel = fig.closest('.sk-panel');
@@ -115,9 +118,10 @@ export function initSkills() {
       Object.values(nodes).forEach((g) => g.classList.toggle('is-hl', hit.includes(g)));
       if (hit.length) fig.dataset.hl = tool; else delete fig.dataset.hl;
       chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.tool === state.pinned));
-      if (hit.length) place(hit[0], tool, chips.find((c) => c.dataset.tool === tool).dataset.fact);
-      else if (state.msg && nodes[state.msg.id]) place(nodes[state.msg.id], '', state.msg.text);
+      const message = hit.length ? { id: hit[0].dataset.node, title: tool, text: chips.find((c) => c.dataset.tool === tool).dataset.fact } : state.msg;
+      if (message && nodes[message.id]) place(nodes[message.id], message.title, message.text);
       else tip.hidden = true;
+      fig.dispatchEvent(new CustomEvent('schema:state', { detail: { ids: hit.map((g) => g.dataset.node), tip: message } }));
     };
     fig.addEventListener('sk:show', () => { if (panel.classList.contains('is-active')) render(); });
 
@@ -130,6 +134,10 @@ export function initSkills() {
       c.addEventListener('click', () => { state.pinned = state.pinned === t ? null : t; render(); });
     });
     panel.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.pinned) { state.pinned = null; render(); } });
+    fig.addEventListener('schema:activate', ({ detail: { id, tool } }) => {
+      if (tool) chips.find((c) => c.dataset.tool === tool)?.click();
+      else nodes[id]?.dispatchEvent(new Event('click'));
+    });
 
     /* Boutons d'action */
     const acts = [...panel.querySelectorAll('.sk-act')];
@@ -163,8 +171,9 @@ export function initSkills() {
       const my = ++state.token;
       const route = routes[key] || [];
       Object.values(nodes).forEach((g) => g.classList.remove('on'));
-      state.msg = null; render();
+      state.msg = null;
       fig.dataset.phase = 'run';
+      render();
       const done = () => {
         fig.dataset.phase = 'done';
         const m = msgs[key];
@@ -177,9 +186,14 @@ export function initSkills() {
       void runner.getBoundingClientRect();
       runner.style.transition = '';
       for (let i = 0; i < route.length; i++) {
-        if (i > 0) { runner.style.transform = at(route[i]); await wait(680); } else await wait(120);
+        if (i > 0) {
+          runner.style.transform = at(route[i]);
+          fig.dispatchEvent(new CustomEvent('schema:leg', { detail: [route[i - 1], route[i]] }));
+          await wait(680);
+        } else await wait(120);
         if (my !== state.token) return;
         nodes[route[i]].classList.add('on');
+        render();
         await wait(120);
         if (my !== state.token) return;
       }

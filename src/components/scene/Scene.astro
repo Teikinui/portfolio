@@ -5,4 +5,5 @@ const [, , w, h] = viewBox.split(' ').map(Number);
 ---
 <figure class="project__fig pscene" data-scene={id} style={`aspect-ratio:${w} / ${h};--sc-width:${w}px`}>
   <svg viewBox={viewBox} role="img" aria-label={label} focusable="false"><slot /></svg>
+  <div class="schema3d" data-schema3d hidden></div>
 </figure>

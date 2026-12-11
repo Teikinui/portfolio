@@ -6,6 +6,7 @@ export const person = {
   email: 'teikinui.decian@gmail.com',
   linkedin: 'https://www.linkedin.com/in/teikinui-decian',
   githubRepo: 'https://github.com/Teikinui/portfolio',
+  github: 'https://github.com/Teikinui',
   cv: 'cv/CV_Teikinui_DECIAN_Architecte_Cloud.pdf',
 };
 
@@ -107,7 +108,7 @@ export const stack = [
 ];
 
 export const education = [
-  { title: 'Master of Science Cloud', place: 'EPITECH Paris', dates: '2026 — 2029', note: 'En alternance à partir de janvier 2027.' },
+  { title: 'Master of Science Cloud', place: 'EPITECH Paris', dates: '2026 — 2029', current: true, note: 'En alternance à partir de janvier 2027.' },
   { title: 'BTS SIO, option SISR', place: 'La Mennais, Tahiti', dates: '2022 — 2024', note: 'Solutions d’infrastructure, systèmes et réseaux.' },
 ];
 

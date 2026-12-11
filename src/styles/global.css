@@ -289,6 +289,13 @@ button { font: inherit; color: inherit; }
   mask-composite: intersect;
   opacity: 0; transition: opacity 0.5s var(--ease);
 }
+.scene--wide .scene__inner::before {
+  --fade: clamp(88px, 12vw, 172px);
+  inset-block-end: -80px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / 0.45) calc(100% - var(--fade) * 0.5), transparent),
+              linear-gradient(180deg, transparent, rgb(0 0 0 / 0.45) calc(var(--fade) * 0.5), #000 var(--fade), #000 calc(100% - 80px), rgb(0 0 0 / 0.45) calc(100% - 40px), transparent);
+}
 .scene.is-active .scene__inner::before { opacity: 1; }
 .scene__title .ln > span { text-wrap: balance; }
 .scene.is-active { pointer-events: auto; }
@@ -319,19 +326,9 @@ button { font: inherit; color: inherit; }
   content: ''; position: absolute; top: 0; left: var(--margin); right: var(--margin);
   border-top: 1px solid var(--line);
 }
-.film__foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .next { min-width: 210px; border-radius: 999px; }
 .next .idx { color: var(--ink-3); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; }
 .btn--solid .idx { color: inherit; opacity: 0.6; }
-.telemetry { white-space: nowrap; display: flex; flex-wrap: nowrap; gap: clamp(14px, 2.2vw, 32px); color: var(--ink-3); }
-.telemetry > span { flex: none; }
-.telemetry b { color: var(--ink-2); font-weight: 450; }
-.telemetry .live::before {
-  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--ink); margin-right: 8px; vertical-align: 1px;
-  animation: blink 2.6s var(--ease-io) infinite;
-}
-@keyframes blink { 50% { opacity: 0.2; } }
 
 @media (max-width: 760px) {
   .scene { bottom: 104px; }
@@ -341,9 +338,6 @@ button { font: inherit; color: inherit; }
   .next { min-width: 0; }
   .film__shade { background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 40%, transparent) 60%, transparent 100%); }
 }
-@media (max-width: 1080px) { .telemetry .opt3 { display: none; } }
-@media (max-width: 600px) { .telemetry .opt { display: none; } }
-@media (max-width: 460px) { .telemetry .opt4 { display: none; } }
 
 /* ───────── Vie : réponses au survol ───────── */
 @media (hover: hover) and (pointer: fine) {
@@ -420,6 +414,19 @@ button { font: inherit; color: inherit; }
 
 /* Formation */
 .edu { grid-column: span 6; padding-block: clamp(28px, 4vh, 44px); border-bottom: 1px solid var(--line); }
+.edu:not(.edu--current) .h3 { color: var(--ink-2); }
+.edu__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.edu__status {
+  display: inline-flex; align-items: center; gap: 7px; padding: 3px 9px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  color: var(--ink); font-size: var(--t-xs); font-weight: 520; white-space: nowrap;
+}
+.edu__status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ff9b8a; }
+[data-theme='light'] .edu__status::before { background: #b94d3b; }
+@media (prefers-reduced-motion: no-preference) {
+  .edu__status::before { animation: edu-pulse 2.8s var(--ease-io) infinite; }
+  @keyframes edu-pulse { 50% { transform: scale(1.15); opacity: 0.72; } }
+}
 .edu__place { margin-top: 10px; color: var(--ink-2); }
 .edu__when { color: var(--ink-3); margin-left: 14px; }
 .edu__note { margin-top: 4px; color: var(--ink-3); font-size: var(--t-sm); }
@@ -489,21 +496,33 @@ button { font: inherit; color: inherit; }
 .contact { padding-block: clamp(120px, 20vh, 240px) 0; }
 .contact__grid { align-items: end; row-gap: 48px; }
 .contact__main { grid-column: 1 / span 8; }
+.contact .display { font-size: clamp(2.5rem, 1rem + 5.2vw, 5.75rem); }
+.contact__status { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; color: var(--ink-2); font-size: var(--t-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+.contact__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
 .contact__mail {
-  display: inline-block; margin-top: clamp(28px, 5vh, 52px);
-  font-size: clamp(1.625rem, 0.6rem + 3.6vw, 4.25rem);
-  font-weight: 300; letter-spacing: -0.035em; line-height: 1.05;
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 24px; row-gap: 6px;
+  margin-top: clamp(36px, 6vh, 64px); padding-block: clamp(18px, 3vh, 28px);
+  border-block: 1px solid var(--line-2); transition: border-color 0.3s, padding 0.5s var(--ease);
+}
+.contact__mail-label { grid-column: 1 / -1; color: var(--ink-3); font-size: var(--t-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+.contact__mail-addr {
+  font-size: clamp(1.5rem, 0.5rem + 3vw, 3.5rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.05;
   overflow-wrap: anywhere;
 }
-.contact__mail .arr svg { width: 0.5em; height: 0.5em; vertical-align: 0.12em; }
+.contact__mail:hover { border-color: var(--ink); }
+.contact__mail .arr { align-self: center; font-size: clamp(1.5rem, 0.5rem + 3vw, 3.5rem); line-height: 1; }
+.contact__mail .arr svg { width: 0.7em; height: 0.7em; }
 .contact__mail .arr { display: inline-block; color: var(--ink-3); transition: transform 0.6s var(--ease), color 0.3s; }
-.contact__mail:hover .arr { transform: translate(0.1em, -0.1em); color: var(--ink); }
+.contact__mail:hover .arr { transform: translate(0.1em, -0.1em); color: var(--accent); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vh, 44px); }
 .contact__photo { grid-column: 10 / -1; }
 .contact__photo figure { aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden; background: var(--bg-raise); }
 .contact__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .contact__photo figure:hover img { transform: scale(1.03); }
-.contact__photo p { margin-top: 14px; color: var(--ink-3); font-size: var(--t-sm); max-width: 30ch; }
+.contact__facts { margin-top: 18px; display: grid; font-size: var(--t-sm); }
+.contact__facts div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-top: 1px solid var(--line); }
+.contact__facts dt { color: var(--ink-3); }
+.contact__facts dd { margin: 0; text-align: right; color: var(--ink); }
 @media (max-width: 860px) {
   .contact__main { grid-column: 1 / -1; }
   .contact__photo { grid-column: 1 / span 8; max-width: 300px; }
