@@ -9,6 +9,9 @@ const vb = (a) => a.join(' ');
 const fams = families.map((f) => ({ ...f, items: stack.find((s) => s.group === f.group)?.items ?? [] }));
 ---
 <div class="skills" data-skills>
+  <select class="sk-select" aria-label="Domaine de compétences">
+    {fams.map(f => <option value={f.id}>{f.group}</option>)}
+  </select>
   <div class="sk-tabs" role="tablist" aria-label="Familles de compétences">
     {fams.map((f, i) => (
       <button type="button" class="sk-tab" role="tab" id={`sk-tab-${f.id}`} aria-controls={`sk-panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={f.id}>{f.group}</button>

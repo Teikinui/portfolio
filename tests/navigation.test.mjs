@@ -8,9 +8,9 @@ test('la navigation suit les sections et conserve le téléchargement du CV', ()
   const [, panel] = html.match(/<div\b[^>]*\bid="section-links"[^>]*>(.*?)<\/div>/s);
   const links = [...panel.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/g)].map(([, id]) => id);
   const sections = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(links, ['parcours', 'formation', 'projets', 'competences']);
+  assert.deepEqual(links, ['accueil', 'parcours', 'projets', 'competences']);
   assert.deepEqual(sections.filter((id) => links.includes(id)), links);
-  assert.match(panel, /<a\b[^>]*\bdownload\b[^>]*>CV<\/a>/);
+  assert.match(html, /<a\b[^>]*href="\/portfolio\/cv\/[^"]+\.pdf"[^>]*\bdownload\b[^>]*>.*?Mon CV/s);
 });
 
 test('le bouton mobile nomme et contrôle le panneau replié', () => {

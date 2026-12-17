@@ -4,7 +4,7 @@ import test from 'node:test';
 import { certifications } from '../src/data/content.js';
 
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-const block = html.match(/<div\b[^>]*class="grid certs"[^>]*>(.*?)<\/section>/s)?.[1];
+const block = html.match(/<details\b[^>]*class="credentials"[^>]*>(.*?)<\/section>/s)?.[1];
 
 test('sept certifications, cinq cartes par organisme et cinq logos locaux', () => {
   assert.ok(block);

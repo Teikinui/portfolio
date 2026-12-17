@@ -1,0 +1,69 @@
+---
+import planet from '../assets/planet.webp';
+import world from '../assets/world.webp';
+---
+
+<div class="atlas">
+  <div class="planet">
+    <div class="sphere" data-world={world.src}>
+      <img
+        src={planet.src}
+        width="1200"
+        height="1200"
+        fetchpriority="high"
+        alt="Trajet de Tahiti à Paris sur un globe terrestre"
+        draggable="false"
+      />
+      <canvas hidden aria-hidden="true"></canvas>
+    </div>
+    <svg class="flight" viewBox="0 0 600 600" aria-hidden="true">
+      <path
+        id="route"
+        d="M29 408 Q155 50 495 86"
+        fill="none"
+        stroke="#132b60"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-dasharray="6 10"
+      />
+      <g class="plane" transform="translate(236 135) rotate(-32)">
+        <path
+          d="M28 0 Q28 -4 17 -4 H7 L-9 -24 H-14 L-7 -4 L-19 -3 L-24 -10 H-27 L-25 0 L-27 10 H-24 L-19 3 L-7 4 L-14 24 H-9 L7 4 H17 Q28 4 28 0Z"
+          fill="#10234b"
+          stroke="white"
+          stroke-width="2.8"
+          stroke-linejoin="round"
+          paint-order="stroke"
+        />
+      </g>
+    </svg>
+    <a class="pin tahiti" href="#tahiti" aria-label="Tahiti, découvrir mon BTS et mes expériences">
+      <span>Tahiti</span>
+    </a>
+    <a class="pin paris" href="#formation" aria-label="Paris, découvrir mon master à EPITECH">
+      <span>Paris</span>
+    </a>
+  </div>
+  <div class="rotate-tools" hidden>
+    <button type="button" aria-label="Faire tourner le globe vers la gauche" data-turn="-1">
+      <svg viewBox="0 0 24 24">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+    </button>
+    <button type="button" data-turn="0" aria-label="Faire tourner le globe">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 10c-5 5 1 8 10 7s11-5 6-7M7 14l-3.5-4L1 15" />
+        <path d="M6 11a6 6 0 1 1 12 0M8 16a6 6 0 0 0 9-1" />
+      </svg>
+      <span>Faire tourner le globe</span>
+    </button>
+    <button type="button" aria-label="Faire tourner le globe vers la droite" data-turn="1">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</div>
+<script>
+  import '../scripts/globe.js';
+</script>

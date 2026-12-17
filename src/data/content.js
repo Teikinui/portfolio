@@ -15,7 +15,7 @@ export const experience = [
     role: 'Technicien en sécurité opérationnelle',
     org: 'Gouvernement de la Polynésie française',
     dates: 'Nov. 2024 — août 2026',
-    lead: 'J’ai participé à la migration des applications locales vers Cloudflare Zero Trust, pour plus de 3 000 utilisateurs, et géré leurs accès.',
+    lead: 'Pour plus de 3 000 utilisateurs, j’ai géré les accès et participé à la migration des applications locales vers Cloudflare Zero Trust.',
     points: [
       'Scripts PowerShell pour installer les applications du parc via Microsoft Intune.',
       'Analyse des alertes de l’EDR HarfangLab et des journaux du SOC pour le suivi des incidents.',
@@ -27,13 +27,13 @@ export const experience = [
     role: 'Technicien support N1/N2',
     org: 'Chang Sang Consulting',
     dates: 'Janv. — févr. 2024',
-    lead: 'Incidents N1/N2 dans GLPI, installations sur site, et préparation d’un serveur VMware avec un NAS Synology et un commutateur Cisco.',
+    lead: 'J’ai résolu des incidents dans GLPI et dépanné les utilisateurs sur site. J’ai aussi préparé un serveur VMware avec un NAS Synology et un commutateur Cisco.',
   },
   {
     role: 'Technicien administrateur réseau',
     org: 'Électricité de Tahiti',
     dates: 'Mai — juin 2023',
-    lead: 'Mise en place d’un serveur Rundeck sous Red Hat et adaptation des scripts d’administration pour les automatiser.',
+    lead: 'J’ai installé Rundeck sur un serveur Red Hat et adapté les scripts de l’équipe pour automatiser les tâches d’administration.',
   },
 ];
 
@@ -42,8 +42,9 @@ export const experience = [
 export const projects = [
   {
     id: 'infra',
+    name: 'Infrastructure personnelle',
     title: 'Héberger mes services sur un NAS, derrière Cloudflare',
-    text: 'Mes applications tournent en conteneurs Docker sur un NAS. Elles sont publiées par un tunnel Cloudflare et protégées par Zero Trust ; l’administration passe par un VPN WireGuard.',
+    text: 'Mes applications tournent en conteneurs Docker sur un NAS. Je les publie via Cloudflare Tunnel et je protège les accès avec Zero Trust. Pour les administrer à distance, je passe par WireGuard.',
     tags: ['Docker', 'Cloudflare Tunnel', 'Zero Trust', 'WireGuard', 'Arcane'],
     nodes: {
       user: { x: 56, y: 70, label: 'Visiteur', m: [90, 34] },
@@ -56,6 +57,7 @@ export const projects = [
   },
   {
     id: 'ansible',
+    name: 'Automatisation Debian',
     title: 'Configurer un serveur Debian avec Ansible',
     text: 'Un playbook et ses rôles installent les paquets, créent les comptes Linux, déploient MariaDB et lancent les services. Écrit pendant le Bootcamp Sysadmin.',
     tags: ['Ansible', 'Debian', 'MariaDB', 'Bash'],
@@ -71,6 +73,7 @@ export const projects = [
   },
   {
     id: 'obsidian',
+    name: 'Mémoire pour assistant IA',
     title: 'Donner une mémoire à un assistant IA',
     text: 'Mes notes Obsidian sont reliées à un assistant IA. Il s’appuie dessus pour garder le contexte d’un échange à l’autre, au lieu de repartir de zéro.',
     tags: ['Obsidian', 'Assistant IA', 'Markdown'],
@@ -85,6 +88,7 @@ export const projects = [
   },
   {
     id: 'jobboard',
+    name: 'Plateforme d’alternance',
     title: 'Construire un site de recherche d’alternance en équipe',
     text: 'Une interface React et un back-end, développés en équipe à EPITECH.',
     note: 'Prix de la meilleure présentation à EPITECH.',
@@ -108,8 +112,8 @@ export const stack = [
 ];
 
 export const education = [
-  { title: 'Master of Science Cloud', place: 'EPITECH Paris', dates: '2026 — 2029', current: true, note: 'En alternance à partir de janvier 2027.' },
-  { title: 'BTS SIO, option SISR', place: 'La Mennais, Tahiti', dates: '2022 — 2024', note: 'Solutions d’infrastructure, systèmes et réseaux.' },
+  { title: 'Master of Science Cloud', place: 'EPITECH Paris', dates: '2026 — 2029', current: true, note: 'Depuis septembre 2026, je me spécialise en architecture cloud. Je cherche une alternance de 2 à 3 ans, à raison de 4 semaines en entreprise et 2 semaines à l’école.' },
+  { title: 'BTS SIO, option SISR', place: 'La Mennais, Tahiti', dates: '2022 — 2024', note: 'L’option « Solutions d’infrastructure, systèmes et réseaux » m’a formé à l’administration de serveurs et d’équipements réseau.' },
 ];
 
 export const certifications = [

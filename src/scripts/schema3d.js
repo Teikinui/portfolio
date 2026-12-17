@@ -63,6 +63,10 @@ export function mountSchema(fig, onContextLoss) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: matchMedia('(pointer: coarse)').matches });
   if (!gl) return;
   const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
+  // Three can count a draw even if the driver rejected its shader.
+  // Leave the SVG visible if the first frame fails or a later rebuild breaks.
+  let shaderFailed = false;
+  renderer.debug.onShaderError = () => { shaderFailed = true; };
   const labels = new CSS2DRenderer();
   labels.domElement.className = 'schema3d__labels';
   canvas.setAttribute('role', 'img');
@@ -157,7 +161,7 @@ export function mountSchema(fig, onContextLoss) {
       button.type = 'button';
       button.dataset.schemaNode = n.id;
       button.setAttribute('aria-label', title);
-      label(title, center, 'schema3d__node', button);
+      label('', center, 'schema3d__node', button);
       button.addEventListener('focus', () => { focus = n.id; applyState(); });
       button.addEventListener('blur', () => { focus = null; applyState(); });
       button.addEventListener('click', () => activate(n.id));
@@ -325,6 +329,7 @@ export function mountSchema(fig, onContextLoss) {
     packets.instanceMatrix.needsUpdate = true;
     if (packets.instanceColor) packets.instanceColor.needsUpdate = true;
     renderer.render(scene, camera);
+    if (shaderFailed && !stage.hidden) queueMicrotask(onContextLoss);
     if (labelsDirty) { labels.render(scene, camera); labelsDirty = false; }
     placeTip();
   }
@@ -375,7 +380,7 @@ export function mountSchema(fig, onContextLoss) {
     build(); resize();
     fig.dispatchEvent(new Event('sk:show'));
     animate();
-    if (renderer.info.render.triangles === 0 || gl.isContextLost()) { dispose(); return; }
+    if (shaderFailed || renderer.info.render.triangles === 0 || gl.isContextLost()) { dispose(); return; }
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     sizeObserver.observe(fig);
     stage.hidden = false;

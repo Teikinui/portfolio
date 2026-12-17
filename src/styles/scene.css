@@ -107,8 +107,6 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Adaptation à la page : couleur d'accent des scènes et mise en page dans la grille des projets */
-[data-theme='dark'] { --accent: #ff8a6b; }
-[data-theme='light'] { --accent: #c2371c; }
 [data-theme='light'] .pscene, [data-theme='light'] .sk-scene { --v-teal: #1f9b97; }
 .project__fig.pscene { aspect-ratio: auto; }
 .project__fig.pscene svg { position: static; inset: auto; width: 100%; height: auto; display: block; }

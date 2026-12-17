@@ -14,7 +14,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const home = `${base}#projets`;
+const home = `${base}#${project.id}`;
 const index = projects.findIndex((item) => item.id === project.id);
 const next = projects[(index + 1) % projects.length];
 
@@ -69,17 +69,19 @@ const sideEdges = side?.slice(0, -1).map((_, i) => ({ x1: xAt(i, side.length) + 
   </header>
 
   <main id="contenu" class="detail-main" data-project-detail>
-    <section class="detail-hero wrap" aria-labelledby="detail-title">
+    <div class="detail-cover wrap">
+    <section class="detail-hero" aria-labelledby="detail-title">
       <p class="detail-kicker">Projet {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
       <h1 id="detail-title">{project.title}</h1>
       <p class="detail-intro">{project.text}</p>
       <ul class="detail-tags" aria-label="Technologies utilisées">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
     </section>
 
-    <div class="detail-scene wrap">
+    <div class="detail-scene">
       {project.id === 'infra' ? <Infra /> : project.id === 'ansible' ? <Ansible /> : project.id === 'obsidian' ? <Obsidian /> : <Jobboard />}
     </div>
 
+    </div>
     <section class="detail-architecture wrap" aria-labelledby="architecture-title">
       <div class="detail-section-head">
         <h2 id="architecture-title">Architecture</h2>
@@ -143,7 +145,7 @@ const sideEdges = side?.slice(0, -1).map((_, i) => ({ x1: xAt(i, side.length) + 
 
     <footer class="detail-footer wrap">
       <a href={home}>← Tous les projets</a>
-      <a href={`${base}projets/${next.id}`}>Projet suivant : {next.title} →</a>
+      <a href={`${base}projets/${next.id}/`}>Projet suivant : {next.title} →</a>
       <a href={`mailto:${person.email}?subject=${encodeURIComponent(`Projet ${project.title}`)}`}>Parler de ce projet ↗</a>
     </footer>
   </main>

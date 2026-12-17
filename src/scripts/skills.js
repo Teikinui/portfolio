@@ -13,7 +13,10 @@ export function initSkills() {
   /* Onglets */
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+  const picker = root.querySelector('.sk-select');
+  picker.addEventListener('change', () => select(tabs[picker.selectedIndex]));
   const select = (tab, focus) => {
+    picker.value = tab.dataset.tab;
     tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     panels.forEach((p) => p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls')));
     if (focus) tab.focus({ preventScroll: true });
