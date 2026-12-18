@@ -1,1 +1,0 @@
-import{t as e}from"./scenes.DR7YuR9F.js";e();
