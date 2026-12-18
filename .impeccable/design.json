@@ -1,38 +1,374 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T17:45:00Z",
+  "generatedAt": "2026-12-17T23:27:49+00:00",
   "title": "Design System: Teikinui Decian — Portfolio",
   "extensions": {
     "colorMeta": {
-      "night-ground": { "role": "neutral", "displayName": "Night Ground", "tonalRamp": ["#050506", "#0b0c0e", "#111215", "#1b1c1f", "#2a2b2e", "#46464a", "#77767a", "#b6b5b2"] },
-      "bone-ink": { "role": "neutral", "displayName": "Bone Ink", "tonalRamp": ["#2b2b29", "#4a4a47", "#6c6b67", "#8d8c88", "#a3a29c", "#c4c3be", "#ecebe6", "#f7f6f2"] },
-      "ash-ink": { "role": "neutral", "displayName": "Ash Ink" },
-      "dust-ink": { "role": "neutral", "displayName": "Dust Ink" },
-      "paper-ground": { "role": "neutral", "displayName": "Paper Ground", "tonalRamp": ["#c9c8c2", "#d8d7d1", "#e7e6e0", "#efeee9", "#f4f3ef", "#f8f7f4", "#fbfbf9", "#ffffff"] },
-      "carbon-ink": { "role": "neutral", "displayName": "Carbon Ink" },
-      "graphite-ink": { "role": "neutral", "displayName": "Graphite Ink" },
-      "pencil-ink": { "role": "neutral", "displayName": "Pencil Ink" }
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Sol de nuit",
+        "canonical": "oklch(15.4% 0.005 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 264.4)",
+          "oklch(26.4% 0.003 264.4)",
+          "oklch(37.9% 0.004 264.4)",
+          "oklch(49.3% 0.005 264.4)",
+          "oklch(60.7% 0.004 264.4)",
+          "oklch(72.1% 0.003 264.4)",
+          "oklch(83.6% 0.002 264.4)",
+          "oklch(95.0% 0.001 264.4)"
+        ]
+      },
+      "night-raised": {
+        "role": "neutral",
+        "displayName": "Nuit relevée",
+        "canonical": "oklch(18.3% 0.008 274.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 274.4)",
+          "oklch(26.4% 0.006 274.4)",
+          "oklch(37.9% 0.007 274.4)",
+          "oklch(49.3% 0.008 274.4)",
+          "oklch(60.7% 0.008 274.4)",
+          "oklch(72.1% 0.006 274.4)",
+          "oklch(83.6% 0.004 274.4)",
+          "oklch(95.0% 0.001 274.4)"
+        ]
+      },
+      "bone-ink": {
+        "role": "neutral",
+        "displayName": "Encre os",
+        "canonical": "oklch(93.9% 0.007 97.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 97.4)",
+          "oklch(26.4% 0.005 97.4)",
+          "oklch(37.9% 0.006 97.4)",
+          "oklch(49.3% 0.007 97.4)",
+          "oklch(60.7% 0.006 97.4)",
+          "oklch(72.1% 0.005 97.4)",
+          "oklch(83.6% 0.003 97.4)",
+          "oklch(95.0% 0.001 97.4)"
+        ]
+      },
+      "ash-ink": {
+        "role": "neutral",
+        "displayName": "Encre cendre",
+        "canonical": "oklch(71.1% 0.009 98.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 98.9)",
+          "oklch(26.4% 0.006 98.9)",
+          "oklch(37.9% 0.008 98.9)",
+          "oklch(49.3% 0.009 98.9)",
+          "oklch(60.7% 0.008 98.9)",
+          "oklch(72.1% 0.006 98.9)",
+          "oklch(83.6% 0.004 98.9)",
+          "oklch(95.0% 0.001 98.9)"
+        ]
+      },
+      "dust-ink": {
+        "role": "neutral",
+        "displayName": "Encre poussière",
+        "canonical": "oklch(62.9% 0.009 99.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 99.0)",
+          "oklch(26.4% 0.006 99.0)",
+          "oklch(37.9% 0.008 99.0)",
+          "oklch(49.3% 0.009 99.0)",
+          "oklch(60.7% 0.008 99.0)",
+          "oklch(72.1% 0.006 99.0)",
+          "oklch(83.6% 0.004 99.0)",
+          "oklch(95.0% 0.001 99.0)"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Bleu signal",
+        "canonical": "oklch(77.1% 0.120 253.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.052 253.7)",
+          "oklch(26.4% 0.084 253.7)",
+          "oklch(37.9% 0.107 253.7)",
+          "oklch(49.3% 0.119 253.7)",
+          "oklch(60.7% 0.109 253.7)",
+          "oklch(72.1% 0.087 253.7)",
+          "oklch(83.6% 0.056 253.7)",
+          "oklch(95.0% 0.019 253.7)"
+        ]
+      },
+      "refusal-red": {
+        "role": "tertiary",
+        "displayName": "Rouge de refus",
+        "canonical": "oklch(73.4% 0.163 25.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 25.8)",
+          "oklch(26.4% 0.114 25.8)",
+          "oklch(37.9% 0.146 25.8)",
+          "oklch(49.3% 0.162 25.8)",
+          "oklch(60.7% 0.149 25.8)",
+          "oklch(72.1% 0.118 25.8)",
+          "oklch(83.6% 0.077 25.8)",
+          "oklch(95.0% 0.025 25.8)"
+        ]
+      },
+      "tile-night": {
+        "role": "neutral",
+        "displayName": "Tuile de nuit",
+        "canonical": "oklch(20.5% 0.008 274.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 274.5)",
+          "oklch(26.4% 0.006 274.5)",
+          "oklch(37.9% 0.007 274.5)",
+          "oklch(49.3% 0.008 274.5)",
+          "oklch(60.7% 0.007 274.5)",
+          "oklch(72.1% 0.006 274.5)",
+          "oklch(83.6% 0.004 274.5)",
+          "oklch(95.0% 0.001 274.5)"
+        ]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelaine",
+        "canonical": "oklch(96.1% 0.008 91.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 91.5)",
+          "oklch(26.4% 0.006 91.5)",
+          "oklch(37.9% 0.007 91.5)",
+          "oklch(49.3% 0.008 91.5)",
+          "oklch(60.7% 0.008 91.5)",
+          "oklch(72.1% 0.006 91.5)",
+          "oklch(83.6% 0.004 91.5)",
+          "oklch(95.0% 0.001 91.5)"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Sol papier",
+        "canonical": "oklch(94.8% 0.007 97.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 97.4)",
+          "oklch(26.4% 0.005 97.4)",
+          "oklch(37.9% 0.006 97.4)",
+          "oklch(49.3% 0.007 97.4)",
+          "oklch(60.7% 0.006 97.4)",
+          "oklch(72.1% 0.005 97.4)",
+          "oklch(83.6% 0.003 97.4)",
+          "oklch(95.0% 0.001 97.4)"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Papier relevé",
+        "canonical": "oklch(92.1% 0.008 98.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 98.9)",
+          "oklch(26.4% 0.006 98.9)",
+          "oklch(37.9% 0.007 98.9)",
+          "oklch(49.3% 0.008 98.9)",
+          "oklch(60.7% 0.007 98.9)",
+          "oklch(72.1% 0.006 98.9)",
+          "oklch(83.6% 0.004 98.9)",
+          "oklch(95.0% 0.001 98.9)"
+        ]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Encre carbone",
+        "canonical": "oklch(17.3% 0.004 264.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 264.5)",
+          "oklch(26.4% 0.003 264.5)",
+          "oklch(37.9% 0.004 264.5)",
+          "oklch(49.3% 0.004 264.5)",
+          "oklch(60.7% 0.004 264.5)",
+          "oklch(72.1% 0.003 264.5)",
+          "oklch(83.6% 0.002 264.5)",
+          "oklch(95.0% 0.001 264.5)"
+        ]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(40.5% 0.007 95.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 95.2)",
+          "oklch(26.4% 0.005 95.2)",
+          "oklch(37.9% 0.006 95.2)",
+          "oklch(49.3% 0.007 95.2)",
+          "oklch(60.7% 0.006 95.2)",
+          "oklch(72.1% 0.005 95.2)",
+          "oklch(83.6% 0.003 95.2)",
+          "oklch(95.0% 0.001 95.2)"
+        ]
+      },
+      "pencil-ink": {
+        "role": "neutral",
+        "displayName": "Crayon",
+        "canonical": "oklch(49.9% 0.008 97.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 97.5)",
+          "oklch(26.4% 0.006 97.5)",
+          "oklch(37.9% 0.007 97.5)",
+          "oklch(49.3% 0.008 97.5)",
+          "oklch(60.7% 0.007 97.5)",
+          "oklch(72.1% 0.006 97.5)",
+          "oklch(83.6% 0.004 97.5)",
+          "oklch(95.0% 0.001 97.5)"
+        ]
+      },
+      "signal-blue-paper": {
+        "role": "primary",
+        "displayName": "Bleu signal, thème papier",
+        "canonical": "oklch(49.3% 0.150 256.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.065 256.8)",
+          "oklch(26.4% 0.105 256.8)",
+          "oklch(37.9% 0.134 256.8)",
+          "oklch(49.3% 0.150 256.8)",
+          "oklch(60.7% 0.137 256.8)",
+          "oklch(72.1% 0.109 256.8)",
+          "oklch(83.6% 0.071 256.8)",
+          "oklch(95.0% 0.023 256.8)"
+        ]
+      },
+      "refusal-red-paper": {
+        "role": "tertiary",
+        "displayName": "Rouge de refus, thème papier",
+        "canonical": "oklch(54.9% 0.174 29.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.076 29.0)",
+          "oklch(26.4% 0.121 29.0)",
+          "oklch(37.9% 0.156 29.0)",
+          "oklch(49.3% 0.173 29.0)",
+          "oklch(60.7% 0.159 29.0)",
+          "oklch(72.1% 0.126 29.0)",
+          "oklch(83.6% 0.082 29.0)",
+          "oklch(95.0% 0.027 29.0)"
+        ]
+      },
+      "tile-paper": {
+        "role": "neutral",
+        "displayName": "Tuile papier",
+        "canonical": "oklch(98.5% 0.005 95.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 95.1)",
+          "oklch(26.4% 0.004 95.1)",
+          "oklch(37.9% 0.005 95.1)",
+          "oklch(49.3% 0.005 95.1)",
+          "oklch(60.7% 0.005 95.1)",
+          "oklch(72.1% 0.004 95.1)",
+          "oklch(83.6% 0.003 95.1)",
+          "oklch(95.0% 0.001 95.1)"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Titre du profil et appel de contact, deux lignes, la seconde en encre secondaire." },
-      "headline": { "displayName": "Headline", "purpose": "Titres des scènes du film et des sections." },
-      "title": { "displayName": "Title", "purpose": "Postes, projets, diplômes." },
-      "lede": { "displayName": "Lede", "purpose": "Paragraphe d'une scène." },
-      "body": { "displayName": "Body", "purpose": "Texte courant." },
-      "label": { "displayName": "Label", "purpose": "Données mesurées uniquement : heures, dates, index, temps de chargement." }
+      "display": {
+        "displayName": "Affiche",
+        "purpose": "Le nom dans le hero et l’appel du contact, rien d’autre."
+      },
+      "headline": {
+        "displayName": "Titre de section",
+        "purpose": "Titres de section courts et centrés, titres des fiches projets."
+      },
+      "title": {
+        "displayName": "Titre de carte",
+        "purpose": "Étapes du parcours, projets, diplômes, certifications."
+      },
+      "lede": {
+        "displayName": "Chapeau",
+        "purpose": "Introduction d’une fiche projet, limitée à 52ch."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Paragraphes et listes, 52 à 62 caractères, sans mot seul en dernière ligne."
+      },
+      "small": {
+        "displayName": "Petit",
+        "purpose": "Puces, noms de groupe, bulles d’explication, légendes."
+      },
+      "label": {
+        "displayName": "Date",
+        "purpose": "Geist Mono, chiffres tabulaires : dates des étapes et années de la frise seulement."
+      }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "card-night",
+        "value": "0 34px 80px -42px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.07)",
+        "purpose": "Cartes en verre en thème nuit : ombre longue décalée vers le bas, reflet d’un pixel en haut."
+      },
+      {
+        "name": "card-paper",
+        "value": "0 30px 70px -44px rgb(46 40 30 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.8)",
+        "purpose": "Les mêmes cartes en thème papier."
+      },
+      {
+        "name": "button-solid-hover",
+        "value": "0 14px 34px -16px color-mix(in srgb, var(--ink) 70%, transparent)",
+        "purpose": "Halo sous le bouton plein au survol."
+      },
+      {
+        "name": "packet-glow",
+        "value": "drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent))",
+        "purpose": "Lueur des paquets et du train bleus qui circulent sur les liens (filtre)."
+      }
+    ],
     "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Révélations de titres, remplissage des boutons." },
-      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Bascule de thème (0.6s)." },
-      { "name": "film-morph", "value": "lerp 1 - exp(-dt * 3.2)", "purpose": "Passage d'une formation de particules à la suivante, avec paliers entre scènes." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivées, survols, tracés : départ vif, arrivée douce."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Allers-retours symétriques."
+      },
+      {
+        "name": "duration-in",
+        "value": "160ms",
+        "purpose": "Couleurs et filets au survol."
+      },
+      {
+        "name": "duration-base",
+        "value": "420ms",
+        "purpose": "Soulignement des liens, changements d’état."
+      },
+      {
+        "name": "duration-slow",
+        "value": "900ms",
+        "purpose": "Entrées de section."
+      },
+      {
+        "name": "scroll-draw",
+        "value": "--draw: 0 → 1",
+        "purpose": "Les schémas et la frise se tracent au défilement ; sans script ou en mouvement réduit, --draw vaut 1 et tout est dessiné."
+      }
     ],
     "breakpoints": [
-      { "name": "nav-compact", "value": "960px" },
-      { "name": "single-column", "value": "860px" },
-      { "name": "film-narrow", "value": "760px" },
-      { "name": "brand-short", "value": "560px" },
-      { "name": "mail-short", "value": "400px" }
+      {
+        "name": "diagram-narrow",
+        "value": "@container (max-width: 520px)"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      },
+      {
+        "name": "timeline-narrow",
+        "value": "@container (max-width: 860px)"
+      },
+      {
+        "name": "one-column",
+        "value": "960px"
+      },
+      {
+        "name": "nav-and-projects",
+        "value": "1000px"
+      },
+      {
+        "name": "hero-floats",
+        "value": "1100px"
+      }
     ]
   },
   "components": [
@@ -40,69 +376,123 @@
       "name": "Bouton plein",
       "kind": "button",
       "refersTo": "button-solid",
-      "description": "Action principale : e-mail dans l'en-tête, CV au contact.",
-      "html": "<a class=\"ds-btn ds-btn--solid\" href=\"#\">Écrire un e-mail <svg viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 10 10 4M5 4h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></a>",
-      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgb(236 235 230 / 0.24); font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; color: #ecebe6; background: transparent; overflow: hidden; isolation: isolate; text-decoration: none; transition: color .4s cubic-bezier(.16,1,.3,1), border-color .4s; } .ds-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ecebe6; transform: scale(.2); opacity: 0; transition: transform .55s cubic-bezier(.16,1,.3,1), opacity .3s; } .ds-btn:hover { color: #0b0c0e; } .ds-btn:hover::before { transform: none; opacity: 1; } .ds-btn--solid { background: #ecebe6; color: #0b0c0e; border-color: #ecebe6; } .ds-btn--solid::before { background: #0b0c0e; } .ds-btn--solid:hover { color: #ecebe6; } .ds-btn:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+      "description": "L’action principale : télécharger le CV. Une seule par vue.",
+      "html": "<a class=\"ds-btn ds-btn--solid\" href=\"#\">Télécharger le CV <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M7 2v8M3.5 6.5 7 10l3.5-3.5M3 12.5h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); font: 520 0.9375rem/1 var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); letter-spacing: -0.008em; text-decoration: none; white-space: nowrap; background: var(--glass, rgb(17 18 22 / 0.58)); color: var(--ink, #ecebe6); backdrop-filter: blur(16px) saturate(140%); cursor: pointer; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { width: 14px; height: 14px; flex: none; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { transform: translateY(-1px); border-color: var(--line-2, rgb(236 235 230 / 0.2)); background: var(--glass-strong, rgb(17 18 22 / 0.82)); } .ds-btn:active { transform: scale(0.98); transition-duration: 90ms; } .ds-btn:focus-visible { outline: 2px solid var(--ink, #ecebe6); outline-offset: 4px; } .ds-btn--solid { background: var(--ink, #ecebe6); color: var(--bg, #0b0c0e); border-color: var(--ink, #ecebe6); backdrop-filter: none; } .ds-btn--solid:hover { background: var(--ink, #ecebe6); border-color: var(--ink, #ecebe6); box-shadow: 0 14px 34px -16px rgb(236 235 230 / 0.7); } .ds-btn--solid:hover svg { transform: translateY(2px); }"
     },
     {
-      "name": "Bouton contour",
+      "name": "Bouton en verre",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Liens secondaires (LinkedIn, GitHub).",
-      "html": "<a class=\"ds-btn\" href=\"#\">GitHub</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgb(236 235 230 / 0.24); font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; color: #ecebe6; background: transparent; text-decoration: none; transition: background .4s, color .4s; } .ds-btn:hover { background: #ecebe6; color: #0b0c0e; } .ds-btn:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+      "refersTo": "button-glass",
+      "description": "La seconde action, écrire un e-mail ; le fond vivant passe derrière.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Écrire un e-mail <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M4 10 10 4M5 4h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); font: 520 0.9375rem/1 var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); letter-spacing: -0.008em; text-decoration: none; white-space: nowrap; background: var(--glass, rgb(17 18 22 / 0.58)); color: var(--ink, #ecebe6); backdrop-filter: blur(16px) saturate(140%); cursor: pointer; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { width: 14px; height: 14px; flex: none; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { transform: translateY(-1px); border-color: var(--line-2, rgb(236 235 230 / 0.2)); background: var(--glass-strong, rgb(17 18 22 / 0.82)); } .ds-btn:active { transform: scale(0.98); transition-duration: 90ms; } .ds-btn:focus-visible { outline: 2px solid var(--ink, #ecebe6); outline-offset: 4px; } .ds-btn:hover svg { transform: translate(2px, -2px); }"
     },
     {
-      "name": "Pastille Suivant",
-      "kind": "custom",
-      "refersTo": "button-next",
-      "description": "Seule forme arrondie : avance d'une scène dans le film.",
-      "html": "<button class=\"ds-next\"><span class=\"ds-idx\">02</span> Suivant — Accès</button>",
-      "css": ".ds-next { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgb(236 235 230 / 0.24); background: #0b0c0e; color: #ecebe6; font: 450 0.9375rem 'Host Grotesk Variable', sans-serif; cursor: pointer; transition: border-color .4s; } .ds-next:hover { border-color: #ecebe6; } .ds-idx { font: 420 0.6875rem 'Geist Mono Variable', monospace; letter-spacing: .06em; color: #87867f; } .ds-next:focus-visible { outline: 1.5px solid #ecebe6; outline-offset: 4px; }"
+      "name": "Puce d’outil",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Un outil avec son logo monochrome ; pressée, elle allume ses nœuds dans le schéma.",
+      "html": "<span class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><svg class=\"ds-chip__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727\"/></svg>Cloudflare Zero Trust</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\"><svg class=\"ds-chip__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727\"/></svg>Cloudflare Tunnel</button></span>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 12px 0 9px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); background: var(--glass-tint, rgb(255 255 255 / 0.05)); color: var(--ink, #ecebe6); font: 500 0.8125rem/1 var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-chip__icon { width: 14px; height: 14px; flex: none; color: var(--ink-2, #a3a29c); } .ds-chip:hover { border-color: var(--line-2, rgb(236 235 230 / 0.2)); } .ds-chip:focus-visible { outline: 2px solid var(--ink, #ecebe6); outline-offset: 3px; } .ds-chip[aria-pressed='true'] { background: var(--ink, #ecebe6); color: var(--bg, #0b0c0e); border-color: var(--ink, #ecebe6); } .ds-chip[aria-pressed='true'] .ds-chip__icon { color: var(--bg, #0b0c0e); }"
     },
     {
-      "name": "Bande de télémétrie",
-      "kind": "custom",
-      "description": "Données réelles sur un filet pleine largeur, en bas du film.",
-      "html": "<div class=\"ds-hud\"><span>01 / 04</span><span>Paris <b>17:40</b></span><span>Papeete <b>06:40</b></span><span>Dispo <b>janv. 2027</b></span></div>",
-      "css": ".ds-hud { display: flex; gap: 24px; padding-top: 14px; border-top: 1px solid rgb(236 235 230 / 0.11); font: 420 0.6875rem 'Geist Mono Variable', monospace; letter-spacing: .06em; text-transform: uppercase; color: #87867f; white-space: nowrap; } .ds-hud b { color: #a3a29c; font-weight: 450; }"
+      "name": "Carte en verre",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Une preuve flottante du hero : outil, fait, source visible. Verre seulement au-dessus du fond vivant.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card__tag\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727\"/></svg>Cloudflare Zero Trust</span><p class=\"ds-card__title\">Plus de 3&#8239;000 utilisateurs passés en Zero Trust</p><p class=\"ds-card__src\">Gouvernement de la Polynésie française</p></article>",
+      "css": ".ds-card { max-width: 280px; padding: 16px 18px 18px; border-radius: 18px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); background: var(--glass, rgb(17 18 22 / 0.58)); color: var(--ink, #ecebe6); font-family: var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); backdrop-filter: blur(22px) saturate(140%); box-shadow: var(--shadow, 0 34px 80px -42px rgb(0 0 0 / 0.9)), inset 0 1px 0 var(--glass-hi, rgb(255 255 255 / 0.07)); } .ds-card__tag { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 11px 0 8px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); background: var(--glass-tint, rgb(255 255 255 / 0.05)); font-size: 0.75rem; font-weight: 500; } .ds-card__tag svg { width: 14px; height: 14px; color: var(--ink-2, #a3a29c); } .ds-card__title { margin: 12px 0 0; font-size: 0.9375rem; font-weight: 560; line-height: 1.3; letter-spacing: -0.012em; text-wrap: pretty; } .ds-card__src { margin: 6px 0 0; color: var(--ink-3, #8a8983); font-size: 0.8125rem; }"
     },
     {
-      "name": "Nœud de schéma",
+      "name": "En-tête",
+      "kind": "nav",
+      "refersTo": "button-small",
+      "description": "En-tête en verre de 64px : nom et rôle, ancres, CV en pilule, e-mail plein, bascule de thème.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-head__brand\" href=\"#\"><b>Teikinui Decian</b><span>Apprenti architecte cloud</span></a><nav class=\"ds-head__nav\" aria-label=\"Sections\"><a href=\"#\" aria-current=\"true\">Parcours</a><a href=\"#\">Projets</a><a href=\"#\">Compétences</a><a href=\"#\">Formation</a><a href=\"#\">Alternance</a><a class=\"ds-head__cv\" href=\"#\">CV</a></nav><span class=\"ds-head__end\"><a class=\"ds-head__mail\" href=\"#\">Écrire un e-mail <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M4 10 10 4M5 4h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></a><button class=\"ds-head__theme\" type=\"button\" aria-label=\"Changer de thème\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M8 1.75a6.25 6.25 0 0 1 0 12.5z\" fill=\"currentColor\"/></svg></button></span></header>",
+      "css": ".ds-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; padding: 0 24px; background: rgb(11 12 14 / 0.38); backdrop-filter: blur(18px) saturate(150%); border-bottom: 1px solid var(--line, rgb(236 235 230 / 0.1)); font: 0.9375rem/1 var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); color: var(--ink, #ecebe6); } .ds-head a { color: inherit; text-decoration: none; } .ds-head__brand { display: flex; gap: 10px; align-items: center; min-height: 44px; } .ds-head__brand b { font-weight: 600; letter-spacing: -0.01em; } .ds-head__brand span { color: var(--ink-3, #8a8983); } .ds-head__nav { display: flex; align-items: center; gap: 22px; } .ds-head__nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2, #a3a29c); background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 0 1px no-repeat; transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), background-size 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-head__nav a:hover, .ds-head__nav a[aria-current='true'] { color: var(--ink, #ecebe6); background-size: 100% 1px; } .ds-head__nav a.ds-head__cv { min-height: 36px; padding: 0 10px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); border-radius: 999px; background: none; } .ds-head__end { display: flex; align-items: center; gap: 10px; } .ds-head__mail { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink, #ecebe6); color: var(--bg, #0b0c0e) !important; font-size: 0.8125rem; font-weight: 520; } .ds-head__mail svg { width: 12px; height: 12px; } .ds-head__theme { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); background: var(--glass, rgb(17 18 22 / 0.58)); color: var(--ink, #ecebe6); cursor: pointer; } .ds-head__theme svg { width: 16px; height: 16px; } .ds-head a:focus-visible, .ds-head__theme:focus-visible { outline: 2px solid var(--ink, #ecebe6); outline-offset: 4px; }"
+    },
+    {
+      "name": "Onglets des familles",
       "kind": "custom",
-      "description": "Boîte d'un schéma de projet, tracée sur le fond de la page.",
-      "html": "<svg class=\"ds-dg\" viewBox=\"0 0 260 40\" width=\"260\" height=\"40\"><path d=\"M88 20 H160\" class=\"ds-edge\"/><rect x=\"8\" y=\"6\" width=\"80\" height=\"28\" rx=\"2\" class=\"ds-node\"/><text x=\"48\" y=\"20.5\">Playbook</text><rect x=\"160\" y=\"6\" width=\"80\" height=\"28\" rx=\"2\" class=\"ds-node ds-node--key\"/><text x=\"200\" y=\"20.5\">Debian</text></svg>",
-      "css": ".ds-edge { fill: none; stroke: rgb(236 235 230 / 0.24); } .ds-node { fill: #0b0c0e; stroke: rgb(236 235 230 / 0.24); } .ds-node--key { stroke: #ecebe6; } .ds-dg text { fill: #ecebe6; font: 420 12.5px 'Host Grotesk Variable', sans-serif; text-anchor: middle; dominant-baseline: central; }"
+      "refersTo": "tab-selected",
+      "description": "Les familles de compétences ; l’onglet choisi est plein, les autres en cendre.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Familles\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Cloud et accès</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Conteneurs et virtualisation</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Automatisation</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 4px; width: fit-content; padding: 4px; border-radius: 999px; border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.1)); background: var(--glass-tint, rgb(255 255 255 / 0.05)); } .ds-tab { min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2, #a3a29c); font: 520 0.9375rem/1 var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); white-space: nowrap; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab:hover { color: var(--ink, #ecebe6); } .ds-tab:focus-visible { outline: 2px solid var(--ink, #ecebe6); outline-offset: 2px; } .ds-tab[aria-selected='true'] { background: var(--ink, #ecebe6); color: var(--bg, #0b0c0e); }"
+    },
+    {
+      "name": "Schéma d’architecture",
+      "kind": "custom",
+      "refersTo": "diagram-tile",
+      "description": "Signature : tuiles de 44px à icône monochrome, lien fin, verbe en cendre, tuile clé cerclée de bleu, paquet bleu qui circule.",
+      "html": "<svg class=\"ds-dg\" viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"Agents, puis Cloudflare Zero Trust, qui autorise l’accès\"><rect class=\"ds-dg__group\" x=\"8\" y=\"8\" width=\"344\" height=\"134\" rx=\"16\"/><text class=\"ds-dg__glabel\" x=\"22\" y=\"28\">Accès des agents</text><path class=\"ds-dg__link\" d=\"M90 76H270\"/><text class=\"ds-dg__verb\" x=\"180\" y=\"66\" text-anchor=\"middle\">autorise</text><circle class=\"ds-dg__packet\" r=\"3.5\" cx=\"150\" cy=\"76\"/><g><rect class=\"ds-dg__tile\" x=\"68\" y=\"54\" width=\"44\" height=\"44\" rx=\"13\"/><svg x=\"79\" y=\"65\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" class=\"ds-dg__icon\"><path d=\"M12 3.2 5 6v5.5c0 4.3 3 7.6 7 9.3 4-1.7 7-5 7-9.3V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg><text class=\"ds-dg__label\" x=\"90\" y=\"120\" text-anchor=\"middle\">Agents</text></g><g><rect class=\"ds-dg__ring\" x=\"243\" y=\"49\" width=\"54\" height=\"54\" rx=\"17\"/><rect class=\"ds-dg__tile ds-dg__tile--key\" x=\"248\" y=\"54\" width=\"44\" height=\"44\" rx=\"13\"/><svg x=\"259\" y=\"65\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" class=\"ds-dg__logo\"><path fill=\"currentColor\" d=\"M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727\"/></svg><text class=\"ds-dg__label\" x=\"270\" y=\"120\" text-anchor=\"middle\">Zero Trust</text></g></svg>",
+      "css": ".ds-dg { width: 360px; max-width: 100%; height: auto; font-family: var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); } .ds-dg__group { fill: rgb(236 235 230 / 0.025); stroke: var(--line-2, rgb(236 235 230 / 0.2)); stroke-dasharray: 3 5; } .ds-dg__glabel { font-size: 12.5px; font-weight: 520; fill: var(--ink-3, #8a8983); } .ds-dg__link { fill: none; stroke: var(--edge, rgb(236 235 230 / 0.36)); stroke-width: 1.75; stroke-linecap: round; } .ds-dg__verb { font-size: 12.5px; fill: var(--ink-2, #a3a29c); } .ds-dg__packet { fill: var(--accent, #7db8ff); filter: drop-shadow(0 0 6px rgb(125 184 255 / 0.6)); animation: ds-dg-run 2.4s linear infinite; } .ds-dg__tile { fill: var(--tile, #16171b); stroke: var(--tile-edge, rgb(255 255 255 / 0.13)); } .ds-dg__tile--key { stroke: var(--accent, #7db8ff); stroke-width: 1.5; } .ds-dg__ring { fill: none; stroke: var(--accent, #7db8ff); opacity: 0.3; } .ds-dg__icon { fill: none; stroke: var(--ink, #ecebe6); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-dg__logo { color: var(--ink, #ecebe6); } .ds-dg__label { font-size: 14px; font-weight: 540; fill: var(--ink, #ecebe6); } @keyframes ds-dg-run { from { cx: 112px; } to { cx: 248px; } } @media (prefers-reduced-motion: reduce) { .ds-dg__packet { animation: none; } }"
+    },
+    {
+      "name": "Frise du parcours",
+      "kind": "custom",
+      "refersTo": "diagram-tile",
+      "description": "Signature : une rangée par période, l’étiquette au départ de sa barre, l’icône dit formation ou expérience ; ce qui vient est en bleu, prolongé en pointillés.",
+      "html": "<svg class=\"ds-tl\" viewBox=\"0 0 520 150\" role=\"img\" aria-label=\"Master of Science Cloud, de 2026 à 2029, en cours ; alternance dès janvier 2027, pour 2 à 3 ans\"><g class=\"ds-tl__row\"><svg class=\"ds-tl__icon\" x=\"30\" y=\"44\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\"><path d=\"m2.5 9.5 9.5-5 9.5 5-9.5 5z\"/><path d=\"M6.5 11.6V16c1.4 1.5 3.3 2.3 5.5 2.3s4.1-.8 5.5-2.3v-4.4\"/><path d=\"M21.5 9.5V15\"/></svg><text class=\"ds-tl__title\" x=\"30\" y=\"24\">Master of Science Cloud</text><text class=\"ds-tl__sub\" x=\"30\" y=\"40\">EPITECH Paris · 2026&#160;– 2029 · en cours</text><path class=\"ds-tl__bar ds-tl__bar--now\" d=\"M58 52H420\"/></g><g class=\"ds-tl__row ds-tl__row--next\"><svg class=\"ds-tl__icon\" x=\"70\" y=\"114\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\"><path d=\"M4 20.5v-15A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5v15\"/><path d=\"M15 10h3.5a1.5 1.5 0 0 1 1.5 1.5v9\"/><path d=\"M2.5 20.5h19\"/><path d=\"M7.5 8h4M7.5 12h4M7.5 16h4\"/></svg><text class=\"ds-tl__title\" x=\"70\" y=\"94\">Alternance, architecte cloud</text><text class=\"ds-tl__sub\" x=\"70\" y=\"110\">Dès janvier 2027 · 2 à 3 ans</text><path class=\"ds-tl__bar\" d=\"M98 122H360\"/><path class=\"ds-tl__dots\" d=\"M376 122H496\"/></g></svg>",
+      "css": ".ds-tl { width: 520px; max-width: 100%; height: auto; font-family: var(--sans, 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif); } .ds-tl__title { font-size: 15px; font-weight: 540; fill: var(--ink, #ecebe6); } .ds-tl__sub { font-size: 13px; fill: var(--ink-2, #a3a29c); } .ds-tl__icon { fill: none; stroke: var(--ink, #ecebe6); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-tl__bar { fill: none; stroke-width: 10; stroke-linecap: round; stroke: var(--accent, #7db8ff); } .ds-tl__bar--now { stroke: var(--ink, #ecebe6); } .ds-tl__row--next .ds-tl__title { fill: var(--accent, #7db8ff); } .ds-tl__row--next .ds-tl__icon { stroke: var(--accent, #7db8ff); } .ds-tl__dots { fill: none; stroke: var(--accent, #7db8ff); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.1 15; }"
     }
   ],
   "narrative": {
-    "northStar": "Le champ éclairé",
-    "overview": "Une seule matière, la lumière d'un nuage de points, raconte le travail : un champ ondulant se resserre en porte d'accès, puis en grille de serveurs, puis en pile d'infrastructure. Tout le reste de la page se tient en retrait de ce film : encre sur fond, filets d'un pixel, typographie légère, aucune couleur d'accent. L'emphase vient de la lumière et de la graisse, jamais d'une teinte.\n\nLa densité est éditoriale : de grandes marges, une grille de 12 colonnes, des sections séparées par des filets plutôt que par des boîtes. Le mouvement est lent et continu (ondes, flux de particules, paquets le long des schémas) ; rien ne rebondit, rien ne clignote sans mesurer quelque chose de réel.",
+    "northStar": "La doc d'architecture vivante",
+    "overview": "Le site se lit comme la documentation d'une architecture cloud posée sur un fond qui respire. Un nuage de particules reste fixe derrière toute la page et change de forme à chaque chapitre (champ, porte, grille de serveurs, pile, horizon). Par-dessus, le contenu flotte sur des cartes en verre dépoli. Le parcours et le travail ne sont jamais seulement racontés : une frise 2022 → 2030 place chaque étape de Tahiti à Paris, puis chaque poste et chaque projet a son schéma d'architecture, avec ses outils en tuiles, ses groupes en pointillés et ses liens où circulent des paquets.\n\nLe noir est l'identité ; le clair existe comme seconde lumière du même monde. Une seule couleur d'accent, un bleu signal, marque ce qui circule, ce qui est mis en avant et ce qui vient : l'alternance de janvier 2027. Le mouvement est mis en scène au défilement, à la manière d'une page produit (scènes épinglées, fenêtres qui arrivent, schémas qui se tracent de proche en proche), et tout reste lisible et complet sans script ou en mouvement réduit.",
     "keyCharacteristics": [
-      "Monochrome strict, deux thèmes symétriques (nuit / papier) avec bascule.",
-      "Un seul objet WebGL, piloté par le défilement, avec des paliers entre les scènes.",
-      "Host Grotesk en graisse 300 pour l'affichage, mono réservée aux données mesurées.",
-      "Formes à angles nets (2px) ; la seule pastille est « Suivant ».",
-      "Des schémas dessinés en traits fins sur le fond même de la page, sans carte."
+      "Noir par défaut, deux thèmes symétriques (nuit et papier) avec bascule.",
+      "Un fond de particules unique, fixe, dont la formation et la lumière suivent le chapitre.",
+      "Cartes en verre au-dessus du fond ; aucune carte dans une carte, sauf les tuiles d'un schéma.",
+      "Schémas d'architecture : tuiles d'icône de 44px, liens fins aux coudes arrondis, groupes en pointillés.",
+      "Un seul accent, le bleu signal ; le rouge ne sert qu'à l'accès refusé des simulations.",
+      "Titres de section courts et centrés. Les dates sont en caractères à chasse fixe."
     ],
     "rules": [
-      { "name": "The No-Accent Rule", "body": "Aucune couleur d'accent, nulle part. Si quelque chose doit ressortir, il gagne de la lumière (encre plus claire) ou de la graisse, pas une teinte.", "section": "colors" },
-      { "name": "The Two-Grounds Rule", "body": "Chaque valeur existe dans les deux thèmes ; un ajout qui ne fonctionne que dans l'un des deux n'est pas terminé.", "section": "colors" },
-      { "name": "The Measured-Mono Rule", "body": "La mono est réservée aux valeurs mesurées ou datées. Elle ne sert jamais de costume « technique » ni d'étiquette au-dessus d'un titre.", "section": "typography" },
-      { "name": "The Light-Weight Rule", "body": "L'affichage reste à 300 ; l'emphase dans un paragraphe passe à 420 et à l'encre principale, jamais au gras.", "section": "typography" },
-      { "name": "The Flat-Page Rule", "body": "Rien ne se soulève au-dessus du fond : ni carte, ni panneau surélevé, ni ombre portée.", "section": "elevation" }
+      {
+        "name": "The One Signal Rule",
+        "body": "Le bleu signal est la seule couleur d'accent. Il marque ce qui circule, ce qui est mis en avant et ce qui vient, jamais un fond, jamais une famille d'outils.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monochrome Logos Rule",
+        "body": "Les logos d'outils sont rendus dans l'encre du thème, jamais dans leurs couleurs de marque : le noir et l'os restent l'identité.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Grounds Rule",
+        "body": "Chaque valeur existe dans les deux thèmes ; un ajout qui ne fonctionne que dans l'un des deux n'est pas terminé.",
+        "section": "colors"
+      },
+      {
+        "name": "The Section Title Rule",
+        "body": "Le titre annonce la section. Le contenu suit directement. Jamais d'étiquette ni de date posée au-dessus d'un titre.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measured-Mono Rule",
+        "body": "La mono est réservée aux dates et aux durées ; elle ne sert jamais de costume « technique ».",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass-Has-A-Job Rule",
+        "body": "Le verre n'existe que là où le fond vivant passe derrière : cartes, en-tête, boutons secondaires, bulles. Jamais de verre sur verre.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do tirer chaque titre de scène d'un fait réel du CV (chiffre, outil, employeur).",
-      "Do garder la mono pour les heures, dates, index et temps de chargement.",
-      "Do séparer par des filets d'un pixel plutôt que par des fonds ou des boîtes.",
-      "Do tester chaque ajout dans les deux thèmes et sous 400px."
+      "Do tirer chaque nœud, chaque verbe et chaque date du CV ou de la description du projet.",
+      "Do donner à chaque poste et à chaque projet son schéma, dans ses deux dispositions.",
+      "Do garder le bleu signal pour ce qui circule, ce qui est mis en avant et ce qui vient.",
+      "Do tester chaque ajout dans les deux thèmes, sous 400px et en mouvement réduit."
     ],
     "donts": [
-      "Don't ajouter une couleur d'accent, un dégradé de texte ou une lueur.",
-      "Don't utiliser des cartes, des pilules ou des panneaux surélevés (seule exception : la pastille « Suivant »).",
+      "Don't revenir au plan de métro : pas de lignes colorées par famille, pas de stations ni de « prochain arrêt ».",
+      "Don't colorer les logos d'outils ni ajouter une seconde couleur d'accent.",
       "Don't poser une étiquette ou une date au-dessus d'un titre.",
-      "Don't utiliser des glyphes Unicode comme icônes ; les flèches sont des SVG au trait de 1.3."
+      "Don't utiliser des glyphes Unicode comme icônes : icônes en SVG, au trait de 1,3 à 1,6.",
+      "Don't mettre une carte dans une carte.",
+      "Don't animer en boucle un indicateur d'état : « En cours » se dit avec un point fixe."
     ]
   }
 }

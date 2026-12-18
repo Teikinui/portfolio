@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/diagram.css';
+import IconSprite from '../components/IconSprite.astro';
 
 interface Props { title: string; description: string; skipTo?: string }
 const { title, description, skipTo = '#parcours' } = Astro.props;
@@ -10,7 +12,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="fr" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -23,16 +25,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline>
+      // Le noir est l'identité : sombre par défaut, le clair seulement si la personne l'a choisi.
+      // `motion` active la mise en scène (scènes épinglées, schémas tracés) ; sans elle, la page est un document complet.
       (function () {
-        var t = null;
+        var d = document.documentElement, t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = t;
+        d.dataset.theme = t === 'light' ? 'light' : 'dark';
+        d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
       })();
     </script>
   </head>
   <body>
     <a class="skip" href={skipTo}>Aller au contenu</a>
+    <IconSprite />
+    <div class="sky" aria-hidden="true">
+      <canvas data-sky-canvas></canvas>
+      <div class="sky__shade"></div>
+    </div>
     <slot />
   </body>
 </html>

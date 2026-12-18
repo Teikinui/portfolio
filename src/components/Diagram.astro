@@ -1,0 +1,89 @@
+---
+// Un schéma d'architecture, dans ses deux dispositions (large et étroite).
+// La disposition affichée dépend de la largeur du schéma lui-même (requête de conteneur).
+import { renderMap, TILE } from '../lib/diagram.js';
+
+interface Props {
+  spec: any;
+  label?: string;
+  class?: string;
+  attrs?: Record<string, string>;
+}
+const { spec, label, class: cls = '', attrs = {} } = Astro.props;
+const aria = label ?? spec.label;
+const views = (['h', 'v'] as const).map((k) => renderMap(spec, k));
+const H = TILE / 2;
+
+const LH = 1.2;
+// Décalages verticaux des lignes d'une étiquette selon son alignement.
+function rows(lines: string[], sub: string | null, valign: string) {
+  const subs = sub ? String(sub).split('|') : [];
+  const all = [...lines.map((t) => ({ t, sub: false })), ...subs.map((t) => ({ t, sub: true }))];
+  const n = all.length;
+  const first = valign === 'top' ? 0.82 : valign === 'bottom' ? -((n - 1) * LH) - 0.28 : 0.35 - ((n - 1) * LH) / 2;
+  return all.map((row, i) => ({ ...row, dy: `${(i === 0 ? first : LH).toFixed(2)}em` }));
+}
+const verbDy = (valign: string) => (valign === 'top' ? '0.82em' : valign === 'bottom' ? '-0.3em' : '0.35em');
+const timing = (t0 = 0, t1 = 1) => `--l0:${t0};--ld:${Math.max(t1 - t0, 0.001).toFixed(3)}`;
+---
+<figure class:list={['lm', `lm--${spec.id}`, cls]} data-map={spec.id} data-lm {...attrs}>
+  {views.map((m) => (
+    <svg class={`lm-svg lm-${m.layout}`} viewBox={m.viewBox.join(' ')} role="img" aria-label={aria} focusable="false" data-layout={m.layout}>
+      <g class="dg-groups">
+        {m.groups.map((g: any) => (
+          <g class="dg-group">
+            <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="16" />
+            <text x={m.layout === 'v' ? g.x + g.w - 14 : g.x + 14} y={g.y + 14} dy="0.82em" text-anchor={m.layout === 'v' ? 'end' : 'start'}>{g.label}</text>
+          </g>
+        ))}
+      </g>
+      <g class="lm-lines">
+        {m.lines.map((l: any) => (
+          <path
+            class:list={['lm-line', `lm-line--${l.kind}`, { 'is-dash': l.dash }]}
+            d={l.d}
+            pathLength={l.dash ? undefined : '1'}
+            data-lid={l.id}
+            data-flow
+            data-stops={l.stops.map((s: any) => `${s.id}:${s.at}`).join(',')}
+            style={timing(l.t0, l.t1)}
+          />
+        ))}
+      </g>
+      <g class="lm-verbs">
+        {m.lines.flatMap((l: any) => l.verbs.map((v: any) => (
+          <text class="lm-verb" x={v.x} y={v.y} text-anchor={v.anchor} dy={verbDy(v.valign)} data-from={v.from} data-to={v.to} style={`--at:${v.time ?? 0}`}>{v.t}</text>
+        )))}
+      </g>
+      {m.deny && (
+        <g class="lm-deny" data-deny>
+          <rect x={m.deny.x - 16} y={m.deny.y - 3} width="32" height="6" rx="3" />
+          <text x={m.deny.side === 'w' ? m.deny.x - 26 : m.deny.x + 26} y={m.deny.y} dy="0.35em" text-anchor={m.deny.side === 'w' ? 'end' : 'start'}>{m.deny.t}</text>
+        </g>
+      )}
+      <g class="lm-fx" data-fx aria-hidden="true">
+        <circle class="lm-train" r="5.5" cx="-40" cy="-40" />
+      </g>
+      <g class="lm-stations">
+        {m.nodes.map((n: any) => (
+          <g
+            class:list={['lm-st', { 'is-key': n.key, 'is-next': n.next, 'is-btn': n.button }]}
+            data-station={n.id}
+            data-tools={n.tools.join('|')}
+            style={`--at:${n.at}`}
+          >
+            {n.key && <rect class="lm-ring" x={n.x - H - 6} y={n.y - H - 6} width={TILE + 12} height={TILE + 12} rx="18" />}
+            <rect class="lm-tile" x={n.x - H} y={n.y - H} width={TILE} height={TILE} rx="13" />
+            {n.icon && <use class="lm-icon" href={`#i-${n.icon}`} x={n.x - 11} y={n.y - 11} width="22" height="22" />}
+            <text class="lm-label" x={n.text.x} y={n.text.y} text-anchor={n.text.anchor}>
+              {rows(n.label, n.sub, n.text.valign).map((r) => (
+                <tspan class={r.sub ? 'lm-sub' : undefined} x={n.text.x} dy={r.dy}>{r.t}</tspan>
+              ))}
+            </text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  ))}
+  <slot />
+</figure>

@@ -1,0 +1,34 @@
+---
+import Diagram from './Diagram.astro';
+import ToolChip from './ToolChip.astro';
+import { journey } from '../data/content.js';
+import { stepMaps } from '../data/maps.js';
+---
+<section class="journey-sec" id="parcours" data-sky="0" data-sky-dim="0.3" aria-labelledby="parcours-t">
+  <div class="wrap">
+    <header class="head">
+      <h2 class="h2" id="parcours-t">Parcours</h2>
+    </header>
+
+    <ol class="journey">
+      {journey.map((s, i) => (
+        <li class:list={['step', { 'step--flip': i % 2 === 1 }]} data-step={s.id} {...(s.id === 'gouv' ? { 'data-sky': '1', 'data-sky-dim': '0.42', 'data-sky-x': '-3.4', 'data-sky-y': '-2.2' } : {})}>
+          <div class="step__text">
+            <h3 class="h3 step__title">{s.role}</h3>
+            <p class="step__meta"><strong>{s.org}</strong><span class="mono">{s.dates}</span>{s.status && <span class="step__status">{s.status}</span>}</p>
+            <ul class="chips step__tools" aria-label="Outils et domaines">
+              {s.tools.map((t) => <ToolChip tool={t} />)}
+            </ul>
+            {s.lead && <p class="step__lead">{s.lead}</p>}
+            {s.points && (
+              <ul class="step__points">{s.points.map((pt) => <li>{pt}</li>)}</ul>
+            )}
+          </div>
+          <div class="step__visual card">
+            <Diagram spec={stepMaps[s.id]} attrs={{ 'data-draw': 'scroll' }} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

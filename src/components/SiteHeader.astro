@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { person } from '../data/content.js';
+
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvUrl = `${base}${person.cv}`;
+const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Alternance architecte cloud')}`;
+const anchor = (id: string) => (home ? `#${id}` : `${base}#${id}`);
+const links = [
+  ['parcours', 'Parcours'],
+  ['projets', 'Projets'],
+  ['competences', 'Compétences'],
+  ['formation', 'Formation'],
+  ['alternance', 'Alternance'],
+];
+---
+<header class="header" data-header>
+  <div class="header__in">
+    <a class="brand" href={home ? '#top' : base} aria-label="Teikinui Decian, retour en haut">
+      <b>Teikinui Decian</b><span>Apprenti architecte cloud</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav__toggle" type="button" aria-label="Sections" aria-expanded="false" aria-controls="section-links">
+        <Icon name="menu" />
+      </button>
+      <div class="nav__links" id="section-links">
+        {links.map(([id, label]) => <a href={anchor(id)}>{label}</a>)}
+        <a href={cvUrl} download>CV</a>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--solid btn--sm" href={mailto} aria-label="Écrire un e-mail à Teikinui Decian">
+        <span class="nav__mail-long">Écrire un e-mail</span><span class="nav__mail-short">E-mail</span>
+        <Icon name="ne" />
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Passer en thème clair">
+        <Icon name="theme" />
+      </button>
+    </div>
+  </div>
+</header>

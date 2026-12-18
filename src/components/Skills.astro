@@ -1,0 +1,48 @@
+---
+import Diagram from './Diagram.astro';
+import ToolChip from './ToolChip.astro';
+import { stack } from '../data/content.js';
+import { families, toolFacts } from '../data/skills.js';
+
+const fams = families.map((f) => ({ ...f, items: stack.find((s) => s.group === f.group)?.items ?? [] }));
+---
+<section class="skills-sec" id="competences" data-sky="3" data-sky-dim="0.38" data-sky-y="-0.9" aria-labelledby="competences-t">
+  <div class="wrap">
+    <header class="head">
+      <h2 class="h2" id="competences-t">Compétences</h2>
+    </header>
+
+    <div class="skills card" data-skills>
+      <div class="sk-tabs" role="tablist" aria-label="Familles de compétences">
+        {fams.map((f, i) => (
+          <button type="button" class="sk-tab" role="tab" id={`sk-tab-${f.id}`} aria-controls={`sk-panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={f.id}>{f.group}</button>
+        ))}
+      </div>
+      {fams.map((f, i) => (
+        <div class:list={['sk-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`sk-panel-${f.id}`} aria-labelledby={`sk-tab-${f.id}`} data-panel={f.id} data-mode={f.mode ?? 'run'} tabindex="0">
+          <h3 class="sr-only">{f.group}</h3>
+          <Diagram
+            spec={f.map}
+            class="sk-map"
+            attrs={{
+              'data-draw': 'panel',
+              'data-msgs': JSON.stringify(f.msgs ?? {}),
+              'data-routes': JSON.stringify(f.routes ?? {}),
+              ...(f.id === 'cloud' ? { 'data-fmode': 'allow' } : {}),
+            }}
+          >
+            <div class="lm-tip" role="status" aria-live="polite" hidden></div>
+          </Diagram>
+          <div class="sk-actions" role="group" aria-label="Simulation du schéma">
+            {f.actions.map((a) => <button type="button" class="btn sk-act" data-action={a.id} {...(a.pressed !== undefined ? { 'aria-pressed': a.pressed ? 'true' : 'false' } : {})}>{a.label}</button>)}
+          </div>
+          <div class="sk-tools">
+            <ul class="sk-chips" aria-label="Outils">
+              {f.items.map((it) => <li><ToolChip as="button" tool={it} attrs={{ type: 'button', class: 'chip sk-chip', 'data-tool': it, 'data-fact': toolFacts[it], 'aria-pressed': 'false' }} /></li>)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

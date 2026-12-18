@@ -1,0 +1,15 @@
+---
+// Une seule définition de chaque icône par page ; les schémas et les cartes les reprennent par <use>.
+import { logos } from '../data/logos.js';
+import { pictos } from '../data/pictos.js';
+---
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    {Object.entries(logos).map(([id, d]) => (
+      <symbol id={`i-${id}`} viewBox="0 0 24 24"><path fill="currentColor" d={d} /></symbol>
+    ))}
+    {Object.entries(pictos).map(([id, body]) => (
+      <symbol id={`i-${id}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={body} />
+    ))}
+  </defs>
+</svg>

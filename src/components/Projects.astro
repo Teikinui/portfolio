@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import Diagram from './Diagram.astro';
+import ToolChip from './ToolChip.astro';
+import { projects } from '../data/content.js';
+import { projectMaps } from '../data/maps.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="projects" id="projets" data-seq="projects" data-sky="2" data-sky-dim="0.55" data-sky-x="2.8" aria-labelledby="projets-t" style={`--n:${projects.length}`}>
+  <div class="stage projects__stage">
+    <div class="projects__copy">
+      <h2 class="h2 projects__title" id="projets-t">
+        Ce que je construis<span class="projects__colon">&nbsp;:</span>
+        <span class="projects__names" aria-hidden="true">
+          {projects.map((p, i) => <span class:list={['projects__name', { on: i === 0 }]}>{p.phrase}</span>)}
+        </span>
+      </h2>
+      <ol class="projects__dots" aria-hidden="true">
+        {projects.map(() => <li><i></i></li>)}
+      </ol>
+    </div>
+
+    <div class="projects__windows">
+      {projects.map((p, i) => (
+        <article class="project card" data-project={p.id} data-win={i} aria-labelledby={`projet-${p.id}`}>
+          <header class="project__head">
+            <h3 class="project__title" id={`projet-${p.id}`}>{p.title}</h3>
+            <ul class="chips" aria-label="Outils du projet">
+              {p.tags.map((t) => <ToolChip tool={t} />)}
+            </ul>
+          </header>
+          <Diagram spec={projectMaps[p.id]} class="project__map" attrs={{ 'data-draw': 'window' }} />
+          <div class="project__foot">
+            <p class="project__text">{p.text}{p.note && <strong> {p.note}</strong>}</p>
+            <a class="link-arrow" href={`${base}projets/${p.id}/`} aria-label={`Voir le détail du projet : ${p.title}`}>Voir le projet <Icon name="ne" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -2,17 +2,21 @@
 
 Portfolio d'apprenti architecte cloud : https://teikinui.github.io/portfolio/
 
-Site statique Astro : un film de particules WebGL (three.js) piloté par le défilement, puis une page éditoriale.
+Site statique Astro. Le fond de particules WebGL (three.js) reste fixe derrière la page et change de forme à chaque chapitre. Le parcours, les postes, les projets et les compétences sont expliqués par des schémas d'architecture en SVG, tracés au défilement.
 
 ## Développement
 
 ```sh
 npm install
 npm run dev      # http://localhost:4321/portfolio/
-npm run build    # sortie dans dist/
+npm test         # construit le site puis lance les tests node:test
 ```
 
-`?scene=0` à `?scene=3` dans l'URL ouvre directement une scène du film.
+Node 22.23.4 ou plus récent (`engines` dans `package.json`).
+
+## Contenu
+
+Tout le texte vient du CV et se trouve dans `src/data/` : `content.js` pour le contenu, `maps.js` pour les schémas des étapes et des projets, `skills.js` pour les compétences. La carte des fichiers est dans `architecture-map.md`.
 
 ## Déploiement
 

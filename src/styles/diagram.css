@@ -1,0 +1,120 @@
+/* Schémas d'architecture : tuiles d'icône, liens fins, groupes en pointillés, une seule couleur d'accent.
+   --draw (0 → 1) trace le schéma au défilement ; sans script ou en mouvement réduit il vaut 1.
+   --lm-k est l'échelle d'affichage : le texte garde sa taille réelle quelle que soit la largeur. */
+.lm { position: relative; container-type: inline-size; --draw: 1; --lm-k: 1; margin: 0; }
+.lm-svg { width: 100%; height: auto; overflow: visible; }
+.lm-v { display: none; }
+@container (max-width: 520px) {
+  .lm-h { display: none; }
+  .lm-v { display: block; }
+}
+
+/* Liens : chacun a son horaire, il part à --l0 et se trace en --ld (fractions du tracé complet) */
+.lm-line, .lm-route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lm-line { stroke: var(--edge); stroke-width: 1.75; }
+.lm-line:not(.is-dash) {
+  --lp: clamp(0, (var(--draw) - var(--l0, 0)) / var(--ld, 1), 1);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--lp));
+  opacity: clamp(0, (var(--draw) - var(--l0, 0)) * 60, 1);
+}
+.lm-line.is-dash { stroke-dasharray: 2 6; opacity: calc(clamp(0, (var(--draw) - var(--l0, 0)) / var(--ld, 1), 1)); }
+.lm-route { stroke: none; }
+
+/* Groupes : un hôte, un réseau, un fournisseur */
+.dg-group { opacity: clamp(0, var(--draw) * 5, 1); }
+.dg-group rect { fill: color-mix(in srgb, var(--ink) 2.5%, transparent); stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.dg-group text { font-family: var(--sans); font-size: calc(12.5px / var(--lm-k)); font-weight: 520; letter-spacing: 0.005em; fill: var(--ink-3); }
+
+/* Nœuds : une tuile, son icône, son nom ; un nœud s'allume quand le tracé l'atteint */
+.lm-st { opacity: clamp(0, (var(--draw) - var(--at) * 0.94 + 0.02) * 16, 1); transition: opacity 0.2s linear; }
+.lm-tile { fill: var(--tile); stroke: var(--tile-edge); stroke-width: 1; transition: stroke var(--m-in) var(--ease), fill var(--m-base) var(--ease); }
+.lm-icon { color: var(--ink); transition: color var(--m-in) var(--ease); }
+.lm-st.is-key .lm-tile { stroke: var(--accent); stroke-width: 1.5; }
+.lm-ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.3; }
+.lm-st.is-next .lm-tile { fill: transparent; stroke: var(--ink-3); stroke-dasharray: 4 4; }
+.lm-st.is-next .lm-icon { color: var(--ink-2); }
+.lm-st.is-btn { cursor: pointer; }
+.lm-st.is-hl .lm-tile { stroke: var(--accent); stroke-width: 2; }
+.lm-st.is-hl .lm-icon { color: var(--accent); }
+.lm-st.on .lm-tile { fill: color-mix(in srgb, var(--accent) 16%, var(--tile)); stroke: var(--accent); }
+.lm-st.is-off { opacity: 0.4; }
+.lm-st.is-off .lm-tile { fill: transparent; stroke-dasharray: 3 3; }
+.lm-line.is-off { opacity: 0.2; }
+
+/* Texte : taille réelle constante, halo du fond pour rester lisible sur les traits */
+.lm-label {
+  font-family: var(--sans); font-size: calc(14px / var(--lm-k)); font-weight: 540; letter-spacing: -0.006em;
+  fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: calc(5px / var(--lm-k)); stroke-linejoin: round;
+}
+.lm-sub { font-family: var(--sans); font-size: 0.86em; font-weight: 450; fill: var(--ink-2); letter-spacing: 0; }
+.lm-st.is-next .lm-label { fill: var(--ink-2); }
+.lm-verb {
+  font-family: var(--sans); font-size: calc(12.5px / var(--lm-k)); font-weight: 430; fill: var(--ink-2);
+  paint-order: stroke; stroke: var(--bg); stroke-width: calc(4px / var(--lm-k)); stroke-linejoin: round;
+  opacity: clamp(0, (var(--draw) - var(--at) * 0.94) * 10, 1);
+}
+
+/* Ce qui circule : paquets et train, dans la couleur d'accent */
+.lm-train { fill: var(--accent); opacity: 0; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.lm.has-train .lm-train { opacity: 1; }
+.lm-packet { fill: var(--accent); }
+.lm-trail { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+
+/* Accès refusé (simulation) */
+.lm-deny { opacity: 0; transition: opacity 0.3s var(--ease); }
+.lm-deny rect { fill: var(--danger); }
+.lm-deny text { font-family: var(--sans); font-size: calc(13px / var(--lm-k)); font-weight: 600; fill: var(--danger); paint-order: stroke; stroke: var(--bg); stroke-width: calc(4px / var(--lm-k)); }
+.lm[data-phase='deny'] .lm-deny { opacity: 1; }
+
+/* Bulle d'explication ancrée à un nœud */
+.lm-tip {
+  position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none;
+  width: max-content; max-width: min(34ch, calc(100% - 16px));
+  padding: 10px 13px; border-radius: 12px;
+  background: var(--glass-strong); border: 1px solid var(--glass-edge); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  color: var(--ink); font-size: var(--t-xs); line-height: 1.4;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+.lm-tip b { display: block; margin-bottom: 2px; font-weight: 600; }
+.lm-tip.is-below { transform: translate(-50%, 16px); }
+.lm-tip[hidden] { display: none; }
+
+/* ───────── Frise du parcours ───────── */
+/* La frise passe en étroit avant les schémas : ses étiquettes sont longues. */
+@container (max-width: 860px) {
+  .lm--timeline .lm-h { display: none; }
+  .lm--timeline .lm-v { display: block; }
+}
+.tl-zones { opacity: clamp(0, var(--draw) * 4, 1); }
+.tl-zones rect { fill: color-mix(in srgb, var(--ink) 2.5%, transparent); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tl-zones text { font-family: var(--sans); font-size: calc(13px / var(--lm-k)); font-weight: 520; fill: var(--ink-3); }
+.tl-move { stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.tl-axis line { stroke: var(--line-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tl-axis text { font-family: var(--mono); font-size: calc(12px / var(--lm-k)); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.lm-line.tl-axis-line { stroke: var(--line-2); stroke-width: 1.5; }
+.lm-line.tl-bar { stroke: color-mix(in srgb, var(--ink) 52%, transparent); stroke-width: 10; }
+.lm-v .lm-line.tl-bar { stroke-width: 8; }
+.lm-line.tl-bar.is-current { stroke: var(--ink); }
+.lm-line.tl-bar.is-next { stroke: var(--accent); }
+.lm-line.tl-bar.is-dash { stroke-dasharray: 0.1 15; stroke-width: 8; }
+.lm-v .lm-line.tl-bar.is-dash { stroke-dasharray: 0.1 11; stroke-width: 6; }
+.lm--timeline .lm-label { font-size: calc(clamp(14px, 0.4vw + 10.5px, 16px) / var(--lm-k)); }
+.lm--timeline .lm-v .lm-label { font-size: calc(13.5px / var(--lm-k)); }
+/* L'icône garde sa taille réelle, comme le texte : elle s'échelonne autour de son centre (origine du groupe). */
+.tl-icon { color: var(--ink-3); transform: scale(calc(1 / var(--lm-k))); }
+.tl-item.is-current .tl-icon { color: var(--ink); }
+.tl-item.is-next .tl-icon { color: var(--accent); }
+.tl-item.is-next .lm-label { fill: var(--accent); }
+.tl-item.is-next .lm-sub { fill: var(--ink-2); }
+
+/* ───────── Rythme de l'alternance ───────── */
+.lm-line.rh-line { stroke: var(--accent); stroke-width: 6; }
+.lm-line.rh-line.is-dash { stroke-dasharray: 0.1 12; }
+.rh-dot { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+.rh-stop--start .rh-dot { fill: var(--accent); stroke: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-st, .lm-verb { transition: none; }
+}

@@ -1,0 +1,8 @@
+---
+// Puce d'outil : le nom en texte, précédé du logo de l'outil quand il en a un.
+import { iconFor } from '../data/tool-icons.js';
+
+interface Props { tool: string; as?: 'li' | 'span' | 'button'; icon?: string | null; attrs?: Record<string, string> }
+const { tool, as: Tag = 'li', icon = iconFor(tool), attrs = {} } = Astro.props;
+---
+<Tag class="chip" {...attrs}>{icon && <svg class="chip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`#i-${icon}`} /></svg>}{tool}</Tag>

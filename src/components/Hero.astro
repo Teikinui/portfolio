@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import ToolChip from './ToolChip.astro';
+import Timeline from './Timeline.astro';
+import { person, proofs } from '../data/content.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvUrl = `${base}${person.cv}`;
+const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Alternance architecte cloud')}`;
+// Profondeur de chaque carte : plus elle est grande, plus la carte part vite au défilement.
+const depth = [1.35, 0.85, 1.65, 1.1];
+const timelineLabel = 'Frise du parcours, de 2022 à 2030, de Tahiti à Paris. En Polynésie française : BTS SIO, option SISR, à La Mennais, de 2022 à 2024 ; Électricité de Tahiti en mai et juin 2023 ; Chang Sang Consulting en janvier et février 2024 ; Gouvernement de la Polynésie française de novembre 2024 à août 2026. En Île-de-France : Master of Science Cloud à EPITECH Paris, de 2026 à 2029, en cours ; alternance d’architecte cloud dès janvier 2027, pour 2 à 3 ans.';
+---
+<section class="hero" id="top" data-seq="hero" data-sky="0" data-sky-dim="1" aria-labelledby="hero-name">
+  <div class="stage hero__stage">
+    <ul class="floats" aria-label="Quelques preuves">
+      {proofs.map((p, i) => (
+        <li class={`float card fl-${i + 1}`} style={`--d:${depth[i]}`}>
+          <ToolChip as="span" tool={p.tag} icon={p.icon} />
+          <p class="float__title">{p.title}</p>
+          <p class="float__src">{p.source}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hero__copy">
+      <h1 class="display hero__name" id="hero-name">Teikinui Decian</h1>
+      <p class="hero__tag">Apprenti architecte cloud.</p>
+      <p class="hero__avail">Alternance de 2 à 3 ans dès janvier 2027, en Île-de-France.</p>
+      <div class="cta-row hero__cta">
+        <a class="btn btn--solid" href={cvUrl} download>Télécharger le CV <Icon name="dn" /></a>
+        <a class="btn" href={mailto}>Écrire un e-mail <Icon name="ne" /></a>
+      </div>
+    </div>
+
+    <div class="rise card" data-rise>
+      <div class="rise__head">
+        <h2 class="rise__title">Mon parcours, de Tahiti à Paris</h2>
+        <ul class="rise__legend" aria-hidden="true">
+          <li><svg class="rise__icon" viewBox="0 0 24 24"><use href="#i-graduation" /></svg>Formation</li>
+          <li><svg class="rise__icon" viewBox="0 0 24 24"><use href="#i-building" /></svg>Expérience</li>
+        </ul>
+      </div>
+      <Timeline label={timelineLabel} attrs={{ 'data-draw': 'rise' }} />
+    </div>
+
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </div>
+</section>

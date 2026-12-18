@@ -29,13 +29,15 @@ Le recruteur lit le site à côté d'autres candidatures. Le site doit se lire v
 ## Capabilities and Constraints
 
 - Langue : français.
-- Thèmes clair et sombre, avec une bascule.
+- Noir par défaut : c'est l'identité du site. Le thème clair reste disponible par une bascule (choix de l'utilisateur, 2026-12-17).
 - Profil unique d'architecte cloud : pas de sélecteur de profil.
 - Le niveau visé est celui d'Awwwards. Pas de cliché (hacker, terminal vert), pas de rendu brouillon : l'utilisateur a jugé son site précédent « trop basique » et les premières pistes conceptuelles « AI slop ».
 
 ## Brand Commitments
 
 L'utilisateur a choisi deux références sur Awwwards : temrysh.com (une seule scène WebGL forte, puis une page simple et nette) et asklionel.tech (un système vivant monochrome et cinématographique, avec de la télémétrie). Elles fixent le niveau d'exécution et l'ambition, pas un look à copier.
+
+Le 2026-12-17, l'utilisateur a demandé de s'inspirer de flowos.veloticstudios.com : cartes en verre, page vivante mise en scène au défilement, en gardant l'identité noire, avec des schémas qui expliquent le parcours et l'expérience. Il a refusé un langage de schéma en plan de métro et choisi des schémas d'architecture (logos d'outils, groupes, une seule couleur d'accent).
 
 ## Evidence on Hand
 

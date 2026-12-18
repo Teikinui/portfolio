@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import portrait from '../assets/portrait.jpeg';
+import { person, facts } from '../data/content.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvUrl = `${base}${person.cv}`;
+const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Alternance architecte cloud')}`;
+---
+<section class="contact-sec" id="contact" data-sky="4" data-sky-dim="0.85" aria-labelledby="contact-t">
+  <div class="wrap">
+    <div class="contact card">
+      <div class="contact__main">
+        <h2 class="display contact__title" id="contact-t">Me contacter</h2>
+        <a class="contact__mail" href={mailto}>
+          <span class="contact__mail-addr">{person.email.split('@')[0]}<wbr />@{person.email.split('@')[1]}</span>
+          <span class="contact__mail-arr" aria-hidden="true"><Icon name="ne" /></span>
+        </a>
+        <div class="cta-row">
+          <a class="btn btn--solid" href={cvUrl} download>Télécharger le CV <Icon name="dn" /></a>
+          <a class="btn" href={person.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="ne" /></a>
+          <a class="btn" href={person.github} target="_blank" rel="noopener">GitHub <Icon name="ne" /></a>
+        </div>
+      </div>
+      <div class="contact__side">
+        <figure class="contact__photo">
+          <Image src={portrait} alt="Portrait de Teikinui Decian" widths={[320, 485]} sizes="(max-width: 860px) 240px, 18vw" loading="lazy" />
+        </figure>
+        <dl class="contact__facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 Teikinui Decian · <a href={person.githubRepo} target="_blank" rel="noopener">Code source</a></p>
+      <a href="#top">Haut de page</a>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+import { education, certifications } from '../data/content.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const certGroups = new Map<string, typeof certifications>();
+for (const cert of certifications) {
+  const group = certGroups.get(cert.org) ?? [];
+  group.push(cert);
+  certGroups.set(cert.org, group);
+}
+const pendingCerts = certifications.filter(({ pending }) => pending).length;
+---
+<section class="education-sec" id="formation" data-sky="4" data-sky-dim="0.45" aria-labelledby="formation-t">
+  <div class="wrap">
+    <header class="head">
+      <h2 class="h2" id="formation-t">Formation</h2>
+    </header>
+
+    <div class="edu-row">
+      {education.map((e) => (
+        <article class:list={['edu', { 'edu--current': e.current }, 'card']}>
+          <div class="edu__head">
+            <h3 class="edu__title">{e.title}</h3>
+            {e.current && <span class="edu__status">En cours</span>}
+          </div>
+          <p class="edu__place">{e.place}<span class="mono">{e.dates}</span></p>
+          <p class="edu__note">{e.note}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="grid certs">
+      <div class="certs__intro">
+        <h3 class="certs__title"><strong>{certifications.length}</strong> certifications</h3>
+        <p class="certs__count">dont <strong>{pendingCerts}</strong> en cours</p>
+      </div>
+      <ul class="certs__board" role="list">
+        {[...certGroups].map(([org, items]) => {
+          const [first] = items;
+          const grouped = items.length > 1;
+          return (
+            <li class:list={['certs__card', 'card', { 'certs__card--group': grouped }]}>
+              <div class="certs__head">
+                <img class="certs__logo" src={`${base}certs/${first.logo}`} alt="" width="44" height="44" loading="lazy" />
+                <div>
+                  <h4>{grouped ? org : first.label}</h4>
+                  {!grouped && <p class="certs__org">{org}</p>}
+                  {!grouped && first.pending && <span class="certs__status">En cours</span>}
+                </div>
+              </div>
+              {grouped && (
+                <ul class="certs__items" role="list">
+                  {items.map(({ label, program, pending }) => (
+                    <li>
+                      {program && <p class="certs__org">{program}</p>}
+                      <h5>{label}</h5>
+                      {pending && <span class="certs__status">En cours</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>

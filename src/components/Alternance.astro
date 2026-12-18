@@ -1,0 +1,29 @@
+---
+import Rhythm from './Rhythm.astro';
+import { alternance } from '../data/content.js';
+
+const rows = [
+  ['Début', alternance.start],
+  ['Durée', alternance.duration],
+  ['Rythme', `${alternance.company} semaines en entreprise, ${alternance.school} à l’école`],
+  ['École', alternance.school_name],
+  ['Lieu', alternance.where],
+];
+---
+<section class="alt-sec" id="alternance" data-sky="4" data-sky-dim="0.45" aria-labelledby="alternance-t">
+  <div class="wrap">
+    <header class="head">
+      <h2 class="h2" id="alternance-t">Alternance en <span class="soft">architecture cloud</span></h2>
+    </header>
+
+    <div class="alt-grid">
+      <div class="card rhythm">
+        <h3 class="rhythm__title">Rythme de l’alternance</h3>
+        <Rhythm />
+      </div>
+      <dl class="card alt-facts">
+        {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>

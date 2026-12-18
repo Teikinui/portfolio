@@ -1,0 +1,84 @@
+---
+// Le rythme de l'alternance, dessiné comme une ligne qui change de voie :
+// 4 semaines sur la voie « en entreprise », 2 semaines sur la voie « à l'école », trois cycles,
+// puis la suite en pointillés jusqu'à la fin du master.
+import { roundedPath } from '../lib/diagram.js';
+
+const label = 'Schéma du rythme de l’alternance : à partir de janvier 2027, 4 semaines en entreprise, puis 2 semaines à l’école, en boucle jusqu’à la fin du master en 2029.';
+const CYCLES = 3;
+
+function build(layout: 'h' | 'v') {
+  const h = layout === 'h';
+  const u = h ? 32 : 21;                 // une semaine
+  const t0 = h ? 168 : 92;               // début du temps
+  const job = h ? 84 : 96;               // voie « en entreprise » (y en large, x en étroit)
+  const school = h ? 164 : 236;          // voie « à l'école »
+  const P = (t: number, lane: number): [number, number] => (h ? [t, lane] : [lane, t]);
+  const pts: [number, number][] = [P(t0, job)];
+  const stops: { p: [number, number]; kind: 'job' | 'school' }[] = [{ p: P(t0, job), kind: 'job' }];
+  for (let c = 0; c < CYCLES; c++) {
+    const a = t0 + c * 6 * u;
+    pts.push(P(a + 4 * u, job), P(a + 4 * u, school), P(a + 6 * u, school), P(a + 6 * u, job));
+    stops.push({ p: P(a + 4 * u, school), kind: 'school' });
+    if (c < CYCLES - 1) stops.push({ p: P(a + 6 * u, job), kind: 'job' });
+  }
+  const end = t0 + CYCLES * 6 * u;
+  const tail = end + (h ? 64 : 44);
+  const path = roundedPath(pts, pts.map(() => false), 14);
+  const weeks = Array.from({ length: CYCLES * 6 + 1 }, (_, w) => t0 + w * u);
+  return { h, u, t0, job, school, P, path, stops, end, tail, weeks, vb: h ? [0, 0, 800, 244] : [0, 0, 340, 560] };
+}
+const views = [build('h'), build('v')];
+const seg = (a: [number, number], b: [number, number]) => `M${a.join(' ')} L${b.join(' ')}`;
+---
+<figure class="lm lm--rythme" data-map="rythme" data-lm data-draw="scroll" data-train>
+  {views.map((m) => (
+    <svg class={`lm-svg lm-${m.h ? 'h' : 'v'}`} viewBox={m.vb.join(' ')} role="img" aria-label={label} focusable="false" style={`--vbw:${m.vb[2]}`}>
+      <g class="rh-rails">
+        <path d={seg(m.P(m.t0 - (m.h ? 18 : 14), m.job), m.P(m.tail, m.job))} />
+        <path d={seg(m.P(m.t0 - (m.h ? 18 : 14), m.school), m.P(m.tail, m.school))} />
+      </g>
+      <g class="rh-ticks">
+        {m.weeks.map((t, w) => {
+          const big = w % 6 === 0;
+          const [x, y] = m.P(t, m.school + (m.h ? 46 : 30));
+          return m.h
+            ? <line x1={x} y1={y} x2={x} y2={y + (big ? 10 : 5)} class:list={{ big }} />
+            : <line x1={x} y1={y} x2={x + (big ? 10 : 5)} y2={y} class:list={{ big }} />;
+        })}
+      </g>
+      <g class="lm-lines">
+        <path class="lm-line rh-line" d={m.path.d} pathLength="1" />
+        <path class="lm-line rh-line rh-tail is-dash" d={seg(m.P(m.end, m.job), m.P(m.tail, m.job))} style="--l0:0.9;--ld:0.1" />
+      </g>
+      <path class="lm-route" d={m.path.d} data-route />
+      <g class="lm-stations">
+        {m.stops.map((s, i) => (
+          <g class:list={['lm-st', 'rh-stop', { 'rh-stop--start': i === 0 }]} style={`--at:${(i / (m.stops.length + 1)).toFixed(2)}`}>
+            <circle class="rh-dot" cx={s.p[0]} cy={s.p[1]} r={i === 0 ? 8 : 5.5} />
+          </g>
+        ))}
+      </g>
+      {m.h ? (
+        <g class="rh-labels">
+          <text class="lm-label rh-lane" x={m.t0 - 30} y={m.job} dy="0.35em" text-anchor="end">En entreprise</text>
+          <text class="lm-label rh-lane" x={m.t0 - 30} y={m.school} dy="0.35em" text-anchor="end">À l’école</text>
+          <text class="lm-label" x={m.t0 + 2 * m.u} y={m.job - 22} text-anchor="middle">4 semaines</text>
+          <text class="lm-label" x={m.t0 + 5 * m.u} y={m.school + 18} dy="0.82em" text-anchor="middle">2 semaines</text>
+          <text class="lm-label lm-date" x={m.t0 - 4} y={m.job + 30} dy="0.82em" text-anchor="start">Janvier 2027</text>
+          <text class="lm-verb rh-end" x={m.tail} y={m.job - 18} text-anchor="end" style="--at:0.9">jusqu’en 2029</text>
+        </g>
+      ) : (
+        <g class="rh-labels">
+          <text class="lm-label rh-lane" x={m.job} y={m.t0 - 34} text-anchor="middle">En entreprise</text>
+          <text class="lm-label rh-lane" x={m.school} y={m.t0 - 34} text-anchor="middle">À l’école</text>
+          <text class="lm-label" x={m.job - 22} y={m.t0 + 2 * m.u} dy="0.35em" text-anchor="end">4 sem.</text>
+          <text class="lm-label" x={m.school + 22} y={m.t0 + 5 * m.u} dy="0.35em" text-anchor="start">2 sem.</text>
+          <text class="lm-label lm-date" x={m.job - 22} y={m.t0} dy="0.35em" text-anchor="end">Janv. 2027</text>
+          <text class="lm-verb rh-end" x={m.job + 18} y={m.tail} dy="0.35em" text-anchor="start" style="--at:0.9">jusqu’en 2029</text>
+        </g>
+      )}
+      <g class="lm-fx" data-fx aria-hidden="true"><circle class="lm-train" r="6" cx="-40" cy="-40" /></g>
+    </svg>
+  ))}
+</figure>
