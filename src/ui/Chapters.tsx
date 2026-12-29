@@ -119,7 +119,7 @@ function HomeLab() {
   return (
     <ol className="route" aria-label="Le trajet d’une demande">
       {homelabSteps.map((s, i) => (
-        <li key={s.name} data-lab-step={i}>
+        <li key={s.name} data-lab-step={i} style={{ '--below': homelabSteps.length - i } as CSSProperties}>
           {film ? <button type="button" onClick={() => seek(homelabAt(i))}>{s.name}</button> : <h4>{s.name}</h4>}
           <p>{s.text}</p>
         </li>
@@ -133,7 +133,7 @@ function Sessions() {
   return (
     <ol className="sessions" aria-label="Sessions de travail de l’agent">
       {memorySessions.map((s, i) => (
-        <li key={s.name} data-current={i === current || undefined}>
+        <li key={s.name} data-current={i === current || undefined} style={{ '--below': memorySessions.length - i } as CSSProperties}>
           {film ? <button type="button" aria-pressed={i === current} onClick={() => choose(i)} onFocus={() => choose(i)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') choose(i); }}>{s.name}</button> : <h4>{s.name}</h4>}
           <p>{s.text}</p>
         </li>

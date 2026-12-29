@@ -394,13 +394,23 @@
   .film .beat__stage::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 90%, transparent) 20%, color-mix(in srgb, var(--paper) 70%, transparent) 42%, transparent 68%); }
 }
 
-/* Mobile portrait : le texte ne bouge plus au scroll.
-   Les transforms animés sur du texte (translate des lignes, du corps, sticky + content-visibility,
-   will-change qui s'allume et s'éteint) font retramer le texte à chaque image : il tremble sur iOS
-   Safari et Chrome Android. Ici seule l'opacité varie, et le texte reste sur place. */
+/* Mobile : le texte ne se déplace jamais, seule son opacité varie.
+   Le film suit le doigt avec un léger retard, alors qu'un bloc sticky le suit tout de suite : le texte
+   partait par à-coups en fin d'étape. Il est donc fixé à l'écran, et le film seul décide de sa présence. */
 @media (max-width: 899px) {
-  .film .beat__stage { content-visibility: visible; }
+  .film .beat__stage { position: fixed; left: 0; right: 0; content-visibility: visible; }
+  /* opacity et non visibility : les lecteurs d'écran gardent accès à tout le texte. */
+  .film main .beat:not([data-on], [data-beat='hero']) .beat__stage { opacity: 0; }
   .film .beat__body, .film .beat[data-on] .beat__body { transform: none; will-change: auto; backface-visibility: visible; }
   .film .line__in { transform: none; opacity: var(--e); }
   .film .fade { transform: none; }
+
+  /* Le détail s'affiche toujours au même endroit, sous la liste : ouvrir une étape ne pousse plus rien.
+     Les lignes ont toutes la même hauteur, donc 100 % de l'une vaut une ligne. */
+  .film :is(.route, .sessions) { --detail: 4.3rem; min-height: 0; padding-bottom: var(--detail); }
+  .film :is(.route, .sessions) li { position: relative; }
+  .film :is(.route, .sessions) li > p { position: absolute; left: 0; right: 0; top: calc(var(--below) * 100% + 0.3rem); max-height: none; padding: 0; pointer-events: none; transition: none; }
+  .film .route li > p { left: 26px; }
+  .film :is(.route, .sessions) li[data-current] > p { max-height: none; padding: 0; transition: opacity 0.3s; }
 }
+@media (max-width: 899px) and (max-height: 500px) { .film :is(.route, .sessions) { --detail: 2.7rem; } }
