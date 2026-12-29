@@ -1,0 +1,37 @@
+/* Le document : même contenu, sans mouvement. Images fixes extraites de la scène. */
+html:not(.film) { scroll-behavior: auto; scroll-padding-top: 24px; }
+html:not(.film) .rail { display: none; }
+html:not(.film) .top { position: absolute; }
+html:not(.film) main { max-width: 1180px; margin: 0 auto; padding: 0 var(--mx) 96px; }
+html:not(.film) section { padding-top: clamp(64px, 9vw, 130px); }
+html:not(.film) section::before { content: ''; display: block; aspect-ratio: 21 / 9; margin-bottom: 40px; background: var(--graphite) center / cover no-repeat; }
+html:not(.film) #identity::before { background-image: url('/stills/identity.webp'); }
+html:not(.film) #epitech::before { background-image: url('/stills/epitech.webp'); }
+html:not(.film) #expertise::before { background-image: url('/stills/expertise.webp'); }
+html:not(.film) #projects::before { background-image: url('/stills/projects.webp'); }
+html:not(.film) #certifications::before { background-image: url('/stills/certifications.webp'); }
+html:not(.film) #journey::before { background-image: url('/stills/journey.webp'); }
+html:not(.film) #contact::before { background-image: url('/stills/contact.webp'); }
+html:not(.film) .beat + .beat { margin-top: clamp(52px, 7vw, 96px); }
+html:not(.film) .name { font-size: min(14vw, 10rem); }
+html:not(.film) .t-xl { font-size: min(9vw, 6rem); }
+html:not(.film) .award { font-size: min(8.4vw, 5rem); }
+html:not(.film) .school__text { margin-top: 24px; max-width: 62ch; }
+html:not(.film) .skills { display: grid; gap: 34px; margin-top: 30px; }
+html:not(.film) .skills__label { margin-bottom: 14px; font-size: 1rem; }
+html:not(.film) .skills__group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 40px; }
+html:not(.film) .skill h4 { font-size: 1.16rem; font-weight: 620; letter-spacing: -0.02em; margin-bottom: 4px; }
+html:not(.film) .skill__more > p { max-width: 46ch; }
+html:not(.film) .figure__n { display: block; font-size: min(22vw, 16rem); line-height: 0.9; letter-spacing: -0.06em; }
+html:not(.film) [data-beat='figure'] .body { margin-top: 20px; }
+html:not(.film) .lanes { max-width: 760px; }
+html:not(.film) .lanes > li > p:first-child { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; }
+html:not(.film) .lanes__where { margin-top: 6px; color: var(--dim); font-size: 0.94rem; }
+html:not(.film) :is(.route, .sessions) { display: grid; gap: 14px; max-width: 62ch; counter-reset: n; }
+html:not(.film) :is(.route, .sessions) h4 { font-size: 1.06rem; font-weight: 600; }
+html:not(.film) .study__list dd { color: var(--ink); }
+html:not(.film) .study__shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+html:not(.film) .plaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px 32px; margin: 28px 0; }
+html:not(.film) .plaques strong { font-size: 1.2rem; }
+html:not(.film) .actions { margin-top: 24px; }
+@media (max-width: 899px) { html:not(.film) .plaques { grid-template-columns: 1fr 1fr; } }
