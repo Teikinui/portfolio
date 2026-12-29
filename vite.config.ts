@@ -1,9 +1,7 @@
-import { existsSync, readdirSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Les CV déposés dans public/cv deviennent téléchargeables automatiquement.
-const cvFiles = existsSync('public/cv') ? readdirSync('public/cv').filter((f) => f.endsWith('.pdf')) : [];
 
 /**
  * Deux avertissements de la console viennent de dépendances ; on corrige leur cause au passage.
@@ -29,6 +27,5 @@ export default defineConfig({
   base: './',
   plugins: [upstream, react()],
   optimizeDeps: { rolldownOptions: { plugins: [upstream] } },
-  define: { __CV_FILES__: JSON.stringify(cvFiles) },
   build: { target: 'es2022', chunkSizeWarningLimit: 1600 },
 });

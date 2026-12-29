@@ -3,7 +3,7 @@ import { ansibleSteps, certifications, closing, contact, domains, epitech, figur
 import { homelabAt, type BeatId } from '../experience/chapters';
 import { live } from '../experience/live';
 import { Beat, Fade, Line } from './Beat';
-import { CvButton, CvList } from './Cv';
+import { CvButton } from './Cv';
 import { seek, travel, useFilm } from './film';
 import { ArrowDown, ArrowOut, Mail } from './icons';
 import { Skills } from './Skills';
@@ -215,7 +215,6 @@ export function Contact() {
           <a className="btn btn--quiet" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowOut /></a>
           <a className="btn btn--quiet" href={contact.github} target="_blank" rel="noreferrer">GitHub <ArrowOut /></a>
         </Fade>
-        <Fade i={3}><CvList /></Fade>
       </Beat>
     </section>
   );

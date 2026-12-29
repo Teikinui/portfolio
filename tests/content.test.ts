@@ -1,11 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
 import { createElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 const content = await import('../src/content/portfolio');
-const { certifications, closing, domains, figure, homelabSteps, journey, processes, projects, resumes } = content;
-vi.stubGlobal('__CV_FILES__', resumes.map((r) => r.file));
+const { certifications, closing, domains, figure, homelabSteps, journey, processes, projects, resume } = content;
 const { App } = await import('../src/App');
 const { BEAT_IDS, CHAPTERS, HOMELAB_STEPS } = await import('../src/experience/chapters');
 const { anchorOf } = await import('../src/film/anchors');
@@ -15,10 +14,9 @@ const text = plain(html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(
 const skills = Object.values(domains).flatMap((d) => d.groups.flatMap((g) => g.skills).map((s, i) => ({ ...s, id: `${d.id}.${i}` })));
 
 describe('contenu', () => {
-  it('les quatre CV existent et sont proposés, le CV Cloud en premier', () => {
-    expect(resumes).toHaveLength(4);
-    expect(resumes[0].id).toBe('cloud');
-    for (const r of resumes) { expect(existsSync(`public/cv/${r.file}`), r.file).toBe(true); expect(html).toContain(`./cv/${r.file}`); }
+  it('le CV Cloud existe et est proposé, seul', () => {
+    expect(existsSync(`public/cv/${resume.file}`)).toBe(true); expect(html).toContain(`./cv/${resume.file}`);
+    expect(html.match(/\.\/cv\//g)!.length).toBeGreaterThan(0); expect(html).not.toContain('Alternance_Admin');
   });
   it('l’essentiel est dans la page, sans 3D', () => {
     for (const s of ['Teikinui', 'DECIAN', 'Futur architecte cloud', 'Master of Science Cloud', 'EPITECH Paris', 'À la recherche d’une alternance dès janvier 2027', 'Île-de-France', '3 000+', '2 à 3 ans', '4 semaines en entreprise, 2 semaines à l’école', 'Architecting the Invisible']) expect(text).toContain(s);

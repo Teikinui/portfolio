@@ -18,14 +18,7 @@ Node 22.12 ou plus récent.
 
 Tout est dans `src/content/portfolio.ts` : textes, dates, compétences, projets, liens, référencement. La 3D n'est pas touchée.
 
-**Remplacer un CV.** Déposer le PDF dans `public/cv/` avec le même nom, puis reconstruire. Une version absente s'affiche « Sur demande » et ouvre un e-mail.
-
-| Version | Fichier |
-| --- | --- |
-| Architecture Cloud (par défaut) | `CV_Teikinui_DECIAN_Alternance_Cloud.pdf` |
-| Administration Systèmes et Réseaux | `CV_Teikinui_DECIAN_Alternance_Admin_Reseau.pdf` |
-| Cybersécurité | `CV_Teikinui_DECIAN_Alternance_Cybersecurite.pdf` |
-| Intelligence Artificielle | `CV_Teikinui_DECIAN_Alternance_IA.pdf` |
+**Remplacer le CV.** Déposer le PDF dans `public/cv/` sous le nom `CV_Teikinui_DECIAN_Alternance_Cloud.pdf`, puis reconstruire.
 
 Ces fichiers sont publics : vérifier qu'ils ne contiennent ni téléphone ni adresse.
 

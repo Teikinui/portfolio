@@ -34,13 +34,8 @@ export const contact = {
   github: 'https://github.com/Teikinui',
 };
 
-/** Le premier est le CV principal. Remplacer un PDF : garder le même nom dans public/cv. */
-export const resumes = [
-  { id: 'cloud', label: 'Architecture Cloud', file: 'CV_Teikinui_DECIAN_Alternance_Cloud.pdf' },
-  { id: 'sysres', label: 'Administration Systèmes et Réseaux', file: 'CV_Teikinui_DECIAN_Alternance_Admin_Reseau.pdf' },
-  { id: 'cyber', label: 'Cybersécurité', file: 'CV_Teikinui_DECIAN_Alternance_Cybersecurite.pdf' },
-  { id: 'ia', label: 'Intelligence Artificielle', file: 'CV_Teikinui_DECIAN_Alternance_IA.pdf' },
-] as const;
+/** Le seul CV publié. Le remplacer : garder le même nom dans public/cv. */
+export const resume = { label: 'Architecture Cloud', file: 'CV_Teikinui_DECIAN_Alternance_Cloud.pdf' } as const;
 
 export const epitech = {
   since: 'Depuis septembre 2026',
