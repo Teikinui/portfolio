@@ -60,6 +60,8 @@ Après un changement visuel : `npm run build`, puis `npm run stills` (images de 
 
 ## Mettre en ligne
 
+Chaque push sur `main` lance les tests et la compilation, puis publie `dist/` sur [GitHub Pages](https://teikinui.github.io/portfolio/). Le [workflow Pages](.github/workflows/pages.yml) récupère automatiquement l’adresse du site. Pour republier la même version, relancer le workflow sur `main` dans GitHub Actions.
+
 `dist/` est un site statique, utilisable à la racine ou dans un sous-dossier. Donner l'adresse finale au moment de construire, pour l'adresse canonique et l'image de partage :
 
 ```bash
