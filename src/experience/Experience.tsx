@@ -165,7 +165,8 @@ function Opening({ ready, onReady }: { ready: () => boolean; onReady: () => void
 
 export default function Experience({ onReady, onFail }: { onReady: () => void; onFail: () => void }) {
   const [quality] = useState<Quality | null>(() => { const t = detectTier(); return t && TIERS[t]; });
-  const [dpr, setDpr] = useState(() => (quality ? pixelRatio(quality, innerWidth, innerHeight) : 1));
+  const [start] = useState(() => (quality ? pixelRatio(quality, innerWidth, innerHeight) : 1));
+  const [dpr, setDpr] = useState(start);
   const [atelier] = useState(() => (quality ? openAtelier(quality, orderFrom(startingPoint())) : null));
   useEffect(() => { if (!quality) onFail(); }, [quality, onFail]);
   if (!quality || !atelier) return null;
@@ -182,8 +183,10 @@ export default function Experience({ onReady, onFail }: { onReady: () => void; o
     >
       <PerformanceMonitor
         // Changer de résolution coûte une image longue : on ne le fait que si la machine peine durablement
-        bounds={() => [48, Infinity]}
+        // Une baisse n'est pas définitive : quand la machine retrouve 58 images par seconde, la résolution remonte, jusqu'à sa valeur de départ
+        bounds={() => [48, 58]}
         onDecline={() => setDpr((d) => Math.max(0.65, d - 0.15))}
+        onIncline={() => setDpr((d) => Math.min(start, d + 0.15))}
       />
       <CameraRig />
       <Atmosphere quality={quality} />
