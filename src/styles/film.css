@@ -393,3 +393,14 @@
   .film :is([data-place='tech'], [data-place='left']) .beat__body { max-width: 46vw; }
   .film .beat__stage::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 90%, transparent) 20%, color-mix(in srgb, var(--paper) 70%, transparent) 42%, transparent 68%); }
 }
+
+/* Mobile portrait : le texte ne bouge plus au scroll.
+   Les transforms animés sur du texte (translate des lignes, du corps, sticky + content-visibility,
+   will-change qui s'allume et s'éteint) font retramer le texte à chaque image : il tremble sur iOS
+   Safari et Chrome Android. Ici seule l'opacité varie, et le texte reste sur place. */
+@media (max-width: 899px) {
+  .film .beat__stage { content-visibility: visible; }
+  .film .beat__body, .film .beat[data-on] .beat__body { transform: none; will-change: auto; backface-visibility: visible; }
+  .film .line__in { transform: none; opacity: var(--e); }
+  .film .fade { transform: none; }
+}
