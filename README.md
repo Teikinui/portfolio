@@ -22,7 +22,15 @@ Tout est dans `src/content/portfolio.ts` : textes, dates, compétences, projets,
 
 Ces fichiers sont publics : vérifier qu'ils ne contiennent ni téléphone ni adresse.
 
-**Ajouter une compétence.** Ajouter une ligne dans `domains`. Les champs `xp` et `done` sont facultatifs. Sans expérience documentée, la fiche ne montre que l'usage. La pièce 3D désignée se règle dans `src/film/anchors.ts`.
+**Ajouter une compétence.** Ajouter une ligne dans `domains`. `level` dit où elle a été pratiquée : `poste`, `projet` ou `formation`, et va toujours avec `xp`. Sans expérience documentée, omettre les deux : la fiche ne montre que l'usage. L'ordre compte, ce qui a servi en poste passe devant. La pièce 3D désignée se règle dans `src/film/anchors.ts`.
+
+**Le résumé « En bref ».** Il n'a pas de texte propre : `src/ui/Brief.tsx` assemble l'expérience, les compétences par niveau et les projets depuis `portfolio.ts`. Lien direct à donner à un recruteur : `#bref`.
+
+**Relier une contribution à sa scène.** Dans `journey`, ajouter `to` à une ligne (`to: 'security'`).
+
+**Schéma d'une étude de cas.** Champ `flow` du projet, de gauche à droite. Rester générique : ni adresse, ni domaine, ni configuration réelle.
+
+**Certifications.** Champ `logo` dans `certifications`, image dans `public/certs/` (SVG avec `width` et `height`, ou PNG sur fond blanc). Un vrai certificat peut remplacer un logo : masquer d'abord date de naissance, numéro et QR code.
 
 **Changer le chiffre clé.** Dans `src/content/headline.json`, modifier `users` (le texte) et `usersCount` (le nombre de pièces), puis lancer `npm run data`. Le nombre en 3D est bâti avec exactement une pièce par utilisateur.
 
@@ -43,7 +51,7 @@ Changer une durée dans `CUT` décale tout le reste : caméra, lumière, décors
 
 Règles vérifiées par les tests : une transformation finit avant que la suivante commence, deux textes ne se recouvrent jamais, aucun passage sans texte ne dépasse un écran, la caméra ne saute pas, et le film rejoué à l'envers repasse par les mêmes états.
 
-Chaque domaine, projet et étape a son adresse : `#cloud`, `#systems`, `#security`, `#automation`, `#ai`, `#homelab`, `#ansible`, `#jobboard`, `#memoire`, `#gouv`, `#paris`... Elles marchent aussi dans la version texte.
+Chaque domaine, projet et étape a son adresse : `#cloud`, `#systems`, `#security`, `#automation`, `#ai`, `#homelab`, `#ansible`, `#jobboard`, `#memoire`, `#gouv`, `#paris`... `#bref` ouvre le résumé. Elles marchent aussi dans la version texte.
 
 Autres paramètres : `?p=39.7` ouvre le film à 39,7 %, `?q=high|mid|low` force la qualité, `?mode=texte` ou `?mode=film` force la lecture.
 
@@ -71,4 +79,5 @@ Le contenu est écrit dans `dist/index.html`. La page devient un document illust
 - Relief de Tahiti : Terrain Tiles (Mapzen, Registry of Open Data on AWS), d'après SRTM, GMTED2010 et ETOPO1.
 - Plan de Paris (`source-assets/paris-osm.json`) : © les contributeurs d'OpenStreetMap, licence ODbL.
 - Polices : Geist et IBM Plex Mono, licence SIL Open Font License.
+- Les logos AWS, SecNumacadémie, SENS CYBER et PIX appartiennent à leurs organismes.
 - Le logo EPITECH appartient à EPITECH. Il est reconstruit en 3D à partir de `source-assets/epitech_logo.png`.

@@ -20,11 +20,10 @@ export function Decor({ quality, atelier }: { quality: Quality; atelier: Atelier
   useEffect(() => () => { rig.live.forEach((l) => l.free()); rig.prints.forEach((t) => t.dispose()); rig.live.clear(); rig.root.clear(); }, [rig]);
 
   const mount = useMemo(() => {
-    const size = quality.tier === 'low' ? 1024 : 2048;
     const print = (id: Cue['print']) => {
       if (!id) return undefined;
       let t = rig.prints.get(id);
-      if (!t) rig.prints.set(id, (t = id === 'medal' ? medalPrint(1024) : plaquePrint(size)));
+      if (!t) rig.prints.set(id, (t = id === 'medal' ? medalPrint(1024) : plaquePrint(2048)));
       return t;
     };
     return (id: ModelId) => {

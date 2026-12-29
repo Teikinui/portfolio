@@ -1,9 +1,8 @@
-/** Gravures des plaques et de la médaille, dessinées à la volée. */
+/** Impression des plaques et gravure de la médaille, dessinées à la volée. */
 import * as THREE from 'three';
 import letters from '../data/letters.json';
 import { certifications } from '../../content/portfolio';
 import { PLAQUE } from '../plan';
-import { rng } from '../swarm/random';
 
 const FONT = "'Geist Variable', system-ui, sans-serif";
 function sheet(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
@@ -15,27 +14,34 @@ function sheet(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void
 }
 const R = '#f00';
 
-/** Les cinq plaques, côte à côte dans une seule image : une colonne chacune, à la même échelle que la pièce. */
+/** Les cinq plaques, côte à côte dans une seule image : une colonne chacune, en couleurs, à la même échelle que la pièce. */
 export function plaquePrint(size: number) {
-  const list = certifications.items, W = size, H = Math.round((size / list.length) * ((PLAQUE.h - 0.5) / (PLAQUE.w - 0.5)));
-  return sheet(W, H, (g) => {
-    const cw = W / list.length, u = cw / 400, r = rng(5);
+  const list = certifications.items, cw = size / list.length, u = cw / 400, h = (400 * (PLAQUE.h - 0.5)) / (PLAQUE.w - 0.5);
+  const wrap = (g: CanvasRenderingContext2D, text: string) => text.split(' ').reduce<string[]>((rows, w) => { const last = rows.at(-1); if (last !== undefined && g.measureText(`${last} ${w}`).width < 340) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); return rows; }, []);
+  const t = sheet(size, Math.round(h * u), (g) => {
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#e6eaee'; g.fillRect(0, 0, size, h * u); g.fillStyle = '#0a0c10';
     list.forEach((c, i) => {
-      g.save(); g.translate(i * cw, 0); g.scale(u, u); const h = H / u;
-      g.fillStyle = R; g.strokeStyle = R; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-      let px = 56; const words = c.name.split(' ');
-      const wrap = () => { g.font = `650 ${px}px ${FONT}`; g.letterSpacing = `${-px * 0.035}px`; const lines: string[] = []; for (const w of words) { const last = lines[lines.length - 1]; if (last !== undefined && g.measureText(`${last} ${w}`).width < 336) lines[lines.length - 1] = `${last} ${w}`; else lines.push(w); } return lines; };
-      let lines = wrap(); while (lines.some((l) => g.measureText(l).width > 340) && px > 26) { px -= 2; lines = wrap(); }
+      g.save(); g.translate(i * cw, 0); g.scale(u, u);
+      let px = 56, lines: string[];
+      do { px -= 2; g.font = `650 ${px}px ${FONT}`; g.letterSpacing = `${-px * 0.035}px`; lines = wrap(g, c.name); } while (lines.some((l) => g.measureText(l).width > 340) && px > 26);
       lines.forEach((l, k) => g.fillText(l, 30, 84 + k * px * 1.02));
-      g.letterSpacing = '0px'; g.font = `500 27px ${FONT}`; const org = c.org.split(' '), rows: string[] = [];
-      for (const w of org) { const last = rows[rows.length - 1]; if (last !== undefined && g.measureText(`${last} ${w}`).width < 336) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); }
-      rows.forEach((l, k) => g.fillText(l, 32, h - 36 - (rows.length - 1 - k) * 32));
-      // Guillochis : un tracé propre à chaque plaque
-      g.lineWidth = 1.5; const top = 84 + lines.length * px * 1.02 + 6, bottom = h - 84 - rows.length * 32, f = 2 + Math.floor(r() * 5), ph = r() * 6;
-      for (let l = 0; l < 26; l++) { g.beginPath(); for (let x = 32; x <= 368; x += 6) { const t = (x - 32) / 336, env = Math.sin(t * Math.PI), y = top + (bottom - top) * (0.5 + 0.44 * env * Math.sin(t * f * 2.2 + ph + l * 0.12)); if (x > 32) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
+      g.letterSpacing = '0px'; g.font = `500 29px ${FONT}`; const rows = wrap(g, c.org);
+      rows.forEach((l, k) => g.fillText(l, 32, h - 36 - (rows.length - 1 - k) * 34));
       g.restore();
     });
   });
+  t.colorSpace = THREE.SRGBColorSpace;
+  // Les visuels arrivent après l'ouverture ; « multiply » efface leur fond blanc sur l'émail
+  const g = (t.image as HTMLCanvasElement).getContext('2d')!;
+  list.forEach((c, i) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(300 / img.width, 230 / img.height) * u, w = img.width * k, hh = img.height * k;
+      g.globalCompositeOperation = 'multiply'; g.drawImage(img, (i + 0.5) * cw - w / 2, (h * u) / 2 + 20 * u - hh / 2, w, hh); t.needsUpdate = true;
+    };
+    img.src = `./certs/${c.logo}`;
+  });
+  return t;
 }
 
 /** Gravure de la médaille : accolades du logo et texte circulaire. */

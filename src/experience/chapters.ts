@@ -6,24 +6,24 @@
  */
 const CUT = [
   ['hero', 0, 0.5],
-  ['school', 0.85, 0.85],
-  ['award', 0.5, 0.65],
-  ['cloud', 0.6, 1.0],
-  ['systems', 0.5, 1.2],
-  ['security', 0.5, 0.95],
+  ['school', 0.8, 0.65],
+  ['award', 0.45, 0.5],
+  ['cloud', 0.55, 0.9],
+  ['systems', 0.5, 1.05],
+  ['security', 0.45, 0.85],
   ['figure', 0.5, 0.65],
-  ['automation', 0.55, 0.9],
-  ['process', 0.1, 1.05],
-  ['ai', 0.5, 0.95],
-  ['homelab', 0.55, 2.35],
-  ['ansible', 0.42, 0.85],
-  ['jobboard', 0.45, 0.75],
-  ['memoire', 0.45, 0.85],
-  ['certifications', 0.45, 0.65],
-  ['bts', 0.6, 0.65],
+  ['automation', 0.5, 0.8],
+  ['process', 0.1, 0.9],
+  ['ai', 0.5, 0.75],
+  ['homelab', 0.5, 2.1],
+  ['ansible', 0.4, 0.75],
+  ['jobboard', 0.42, 0.7],
+  ['memoire', 0.42, 0.7],
+  ['certifications', 0.42, 0.5],
+  ['bts', 0.55, 0.55],
   ['edt', 0.3, 0.5],
   ['csc', 0.28, 0.5],
-  ['gouv', 0.3, 0.7],
+  ['gouv', 0.32, 0.95],
   ['paris', 0.5, 0.7],
   ['contact', 0.75, 0.45],
 ] as const;
@@ -31,7 +31,7 @@ export type BeatId = (typeof CUT)[number][0];
 
 const SCROLL = CUT.reduce((s, [, gap, hold]) => s + gap + hold, 0);
 /** Longueur totale en hauteurs d'écran. Sur téléphone, un geste parcourt plus : le film est un peu plus court. */
-export const FILM_LENGTH = { desktop: Math.round((SCROLL + 1) * 10) / 10, mobile: 24 };
+export const FILM_LENGTH = { desktop: Math.round((SCROLL + 1) * 10) / 10, mobile: 22 };
 
 export const BEATS = {} as Record<BeatId, [number, number]>;
 export const BEAT_IDS = CUT.map((c) => c[0]) as BeatId[];
@@ -56,12 +56,12 @@ const chapter = (id: string, n: string, label: string, first: BeatId, last: Beat
   from: first === 'hero' ? 0 : at(first, -0.5), to: last === 'contact' ? 100 : at(last, 1.5), land: land ?? at(first, 0.5),
 });
 export const CHAPTERS = [
-  chapter('identity', '01', 'Identity', 'hero', 'hero', 0),
+  chapter('identity', '01', 'Accueil', 'hero', 'hero', 0),
   chapter('epitech', '02', 'EPITECH', 'school', 'award'),
   chapter('expertise', '03', 'Expertise', 'cloud', 'ai'),
-  chapter('projects', '04', 'Projects', 'homelab', 'memoire', at('homelab', 0.07)),
+  chapter('projects', '04', 'Projets', 'homelab', 'memoire', at('homelab', 0.07)),
   chapter('certifications', '05', 'Certifications', 'certifications', 'certifications'),
-  chapter('journey', '06', 'Journey', 'bts', 'paris'),
+  chapter('journey', '06', 'Parcours', 'bts', 'paris'),
   chapter('contact', '07', 'Contact', 'contact', 'contact', 100),
 ];
 

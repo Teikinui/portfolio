@@ -103,6 +103,7 @@ else if (pat == 6) {
 else if (pat == 7) { float r = length(oP.xz) ; float f = 1. - smoothstep(.006, .03, px); relief = sin(r * 120.) * .0016 * f; rough += sin(r * 120.) * .03 * f; }
 else if (pat == 8) { float l = oN.x > oN.z ? oP.z : oP.x; float f = 1. - smoothstep(.03, .14, px); float s = sin(l * 17.); relief = smoothstep(-.35, .35, s) * .06 * f; albedo *= 1. - .25 * (1. - smoothstep(-.6, .1, s)) * f; }
 else if (pat == 9) { rough += (n3(oP * 30.) - .5) * .14; }
+else if (pat == 10) { albedo = texture2D(uPrint, vPrint).rgb; }
 diffuseColor.rgb = albedo;`;
 
 const pars = `#include <common>\nvarying vec3 vObj, vObjN, vW3; varying vec4 vCol, vSurf; varying vec2 vPrint; varying float vAlive, vSeed;

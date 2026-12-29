@@ -88,8 +88,11 @@ function Leader() {
     p.set(...anchor.at).project(camera);
     if (p.z > 1 || show < 0.05) return;
     const r = host.getBoundingClientRect(), x = (p.x * 0.5 + 0.5) * size.width, y = (-p.y * 0.5 + 0.5) * size.height;
-    if (x < r.right + 30 || x > size.width - 10 || y < 60 || y > size.height - 20) return;
-    const x0 = r.right + 12, y0 = r.top + r.height / 2, elbow = Math.max(x0 + 20, x - Math.abs(y0 - y)), l1 = elbow - x0, l2 = Math.hypot(x - elbow, y - y0), len = (l1 + l2) * m.k * m.k * (3 - 2 * m.k), ink = state.day > 0.5 ? '11,13,17' : '168,216,255';
+    // Le trait part de la fin de la ligne de texte : il ne barre pas les compétences voisines
+    let edge = r.right;
+    for (const b of host.closest('ul')?.querySelectorAll('[data-anchor]') ?? []) { const q = b.getBoundingClientRect(); if (Math.abs(q.top - r.top) < 4) edge = Math.max(edge, q.right); }
+    if (x < edge + 30 || x > size.width - 10 || y < 60 || y > size.height - 20) return;
+    const x0 = edge + 12, y0 = r.top + r.height / 2, elbow = Math.max(x0 + 20, x - Math.abs(y0 - y)), l1 = elbow - x0, l2 = Math.hypot(x - elbow, y - y0), len = (l1 + l2) * m.k * m.k * (3 - 2 * m.k), ink = state.day > 0.5 ? '11,13,17' : '168,216,255';
     g.strokeStyle = `rgba(${ink},${0.75 * show})`; g.lineWidth = 1.25; g.beginPath(); g.moveTo(x0, y0);
     g.lineTo(x0 + Math.min(l1, len), y0); if (len > l1) { const a = Math.min(1, (len - l1) / Math.max(1, l2)); g.lineTo(elbow + (x - elbow) * a, y0 + (y - y0) * a); } g.stroke();
     if (m.k > 0.97) { g.fillStyle = `rgba(${ink},${show})`; g.fillRect(x - 3.5, y - 3.5, 7, 7); g.strokeRect(x - 10.5, y - 10.5, 21, 21); }

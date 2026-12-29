@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { V3 } from '../world';
 
 /** Motifs de surface, lus par le fragment shader. */
-export const PAT = { plain: 0, grain: 1, brushX: 2, brushY: 3, brushZ: 4, print: 5, perf: 6, guilloche: 7, corrugated: 8, rubber: 9 } as const;
+export const PAT = { plain: 0, grain: 1, brushX: 2, brushY: 3, brushZ: 4, print: 5, perf: 6, guilloche: 7, corrugated: 8, rubber: 9, enamel: 10 } as const;
 export type Surface = {
   /** couleur linéaire */
   c: [number, number, number];

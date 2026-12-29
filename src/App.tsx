@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { Certifications, Contact, Epitech, Expertise, Identity, Journey, Projects } from './ui/Chapters';
 import { FILM_LENGTH } from './experience/chapters';
+import { Brief } from './ui/Brief';
 import { Header, Rail } from './ui/Chrome';
 import { FilmContext, switchMode } from './ui/film';
 import { warmInk } from './film/ink';
@@ -44,6 +45,7 @@ export function App() {
       )}
       <Header />
       <Rail />
+      <Brief />
       <main style={{ '--film-wide': FILM_LENGTH.desktop, '--film-tall': FILM_LENGTH.mobile } as CSSProperties}>
         <Identity /><Epitech /><Expertise /><Projects /><Certifications /><Journey /><Contact />
       </main>

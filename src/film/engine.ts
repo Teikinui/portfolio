@@ -50,6 +50,7 @@ export function startFilm() {
   ScrollTrigger.config({ ignoreMobileResize: true });
   history.scrollRestoration = 'manual';
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, autoRaf: false, anchors: false });
+  if (document.querySelector('dialog[open]')) lenis.stop();
   const raf = (t: number) => lenis?.raf(t * 1000);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(raf);

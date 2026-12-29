@@ -94,8 +94,8 @@ shot(at('award', -0.28), [7.4, 12.2, -57], [-1.4, 0.4, -95], 41, [0, 0.4, -96], 
 shot(at('award', 0.1), [2.4, 4.6, -73], [-5.6, 0.9, -98], 39, [0, 0.2, -98], 1.12);
 shot(at('award', 1), [-1.4, 3, -74.6], [-5.9, 1, -98], 38, [0, 0.4, -98], 1.12);
 shot(at('cloud', -0.52), [-9.4, 7.4, -93], [1, 7, -152], 43);
-shot(at('cloud', 0), [-8, 11, -110], [-6.6, 5.4, -172], 40, [4, 6, -172], 1.1);
-shot(at('cloud', 1), [-1, 13.6, -118], [-5.4, 3.6, -172], 38, [4, 5, -172], 1.12);
+shot(at('cloud', 0), [-8, 12.4, -101], [-8.4, 8.2, -172], 41, [4, 6, -172], 1.1);
+shot(at('cloud', 1), [-2, 14.6, -106], [-7.6, 7, -172], 40, [4, 5, -172], 1.12);
 shot(at('systems', -0.6), [-3.4, 0, -123], [-1, -20, -166], 44);
 shot(at('systems', -0.26), [-0.6, -22, -132], [0, -30.4, -180], 47);
 shot(at('systems', 0), [0, -29.4, -143], [-0.5, -30.2, -196], 45, [0, -30.2, -196]);
@@ -112,8 +112,8 @@ shot(at('figure', 1), [3.8, -27.9, -294], [0.6, -30.4, -340], 39, [0, -28.8, -34
 shot(at('automation', -0.56), [-9, -13, -318], [-3, -36, -374], 41);
 shot(at('automation', 0), [-24, -15.4, -347], [-10, -35.4, -392], 38, [-1, -35, -392], 1.06);
 shot(at('automation', 1), [-19, -18.4, -351], [-9, -35.4, -392], 37, [0, -35, -392], 1.02);
-shot(at('process', 0.1), [-13, -23, -357], [-7, -35, -392], 37, [0, -35, -392], 1.05);
-shot(at('process', 1), [5, -26, -361], [0.4, -35, -392], 37, [4, -35, -392], 1.05);
+shot(at('process', 0.1), [-13, -21.4, -353], [-8.6, -35, -392], 38, [0, -35, -392], 1.05);
+shot(at('process', 1), [4, -23.4, -354], [-4.6, -35, -392], 38, [4, -35, -392], 1.05);
 shot(at('ai', -0.5), [36, -20, -352], [46, -25.4, -392], 41);
 shot(at('ai', 0), [58, -13.4, -352], [64.6, -19.4, -392], 38, [74, -19, -392], 1.06);
 shot(at('ai', 1), [69, -16.4, -355.5], [66.6, -19.6, -392], 38, [74, -19, -392], 1.06);
@@ -194,8 +194,8 @@ const SCORE: { [K in keyof State]?: Cues } = {
   glowOn: [[0, 0.62], [at('school', -0.5), 0.45], [at('school', 0.2), 0.9], [at('school', 1), 0.9], [at('award', 0), 0.34], [at('cloud', 0), 0.55], [at('cloud', 1), 0.4], [at('systems', 0), 0.35], [at('figure', -0.5), 0.6], [at('figure', 1), 0.3], [at('automation', 0), 0.22], [at('ai', 0), 0.5], [at('homelab', 0), 0.42], [at('ansible', 0), 0.3], [at('jobboard', 0), 0.3], [at('memoire', 0), 0.55], [at('certifications', 0), 0.3], [at('bts', 0), 0.34], [at('edt', 0), 0.2], [at('gouv', 0), 0.24], [at('paris', 0), 0.7], [at('contact', 0), 0.6], [100, 0.55]],
   haze: [[0, 0.3], [at('school', 0), 0.55], [at('award', 0), 0.35], [at('cloud', 0), 0.25], [at('systems', 0), 0.4], [at('figure', 0), 0], [at('automation', 0), 0.3], [at('ai', 0), 0.45], [at('jobboard', 0), 0], [at('memoire', 0), 0.4], [100, 0.4]],
   fog: [[0, 0.0105], [at('school', -0.4), 0.0105], [at('school', 0), 0.0085], [at('award', 0), 0.012], [at('cloud', 0), 0.0112], [at('cloud', 1), 0.0112], [at('systems', 0), 0.0165], [at('security', 0), 0.0125], [at('figure', 0), 0.0052], [at('figure', 1), 0.0052], [at('automation', 0), 0.0082], [at('process', 1), 0.0082], [at('ai', 0), 0.011], [at('homelab', 0), 0.0108], [at('ansible', 0), 0.0108], [at('certifications', 1), 0.0108], [at('bts', 0), 0.0072], [at('edt', 0), 0.0104], [at('gouv', 1), 0.0104], [at('paris', 0), 0.0082], [at('contact', 0), 0.0036], [100, 0.0032]],
-  env: [[0, 0.42], [at('school', -0.8), 0.7], [at('school', -0.4), 0.6], [at('school', 0), 0.66], [at('award', 0), 0.62], [at('cloud', 0), 1.05], [at('cloud', 1), 1], [at('systems', 0), 0.5], [at('systems', 1), 0.68], [at('security', 0), 0.72], [at('figure', -0.2), 0.95], [at('figure', 1), 0.95], [at('automation', -0.45), 0.55], [at('automation', 0), 0.86], [at('ai', 0), 0.72], [at('homelab', 0), 0.84], [at('jobboard', 0), 0.86], [at('memoire', 0), 0.74], [at('certifications', 0), 0.9], [at('bts', 0), 0.84], [at('gouv', 1), 0.84], [at('paris', 0), 0.72], [at('contact', 0), 0.86], [100, 0.86]],
-  key: [[0, 0.7], [at('school', -0.7), 1.6], [at('school', 0), 1.9], [at('award', 0), 1.5], [at('cloud', 0), 3.6], [at('systems', 0), 0.35], [at('systems', 0.6), 1.2], [at('security', 0), 1.1], [at('figure', -0.2), 3.4], [at('figure', 1), 3.2], [at('automation', -0.45), 1.2], [at('automation', 0), 3], [at('process', 1), 3], [at('ai', 0), 2.2], [at('homelab', 0), 2.8], [at('ansible', 0), 3], [at('jobboard', 0), 2.7], [at('memoire', 0), 2.2], [at('certifications', 0), 2.7], [at('bts', 0), 4], [at('edt', 0), 3.2], [at('gouv', 1), 3.2], [at('paris', 0), 2.2], [at('contact', 0), 3.4], [100, 3.4]],
+  env: [[0, 0.42], [at('school', -0.8), 0.7], [at('school', -0.4), 0.6], [at('school', 0), 0.66], [at('award', 0), 0.62], [at('cloud', 0), 1.05], [at('cloud', 1), 1], [at('systems', 0), 0.5], [at('systems', 1), 0.68], [at('security', 0), 0.72], [at('figure', -0.2), 0.95], [at('figure', 1), 0.95], [at('automation', -0.45), 0.55], [at('automation', 0), 0.86], [at('ai', 0), 0.72], [at('homelab', 0), 0.84], [at('jobboard', 0), 0.86], [at('memoire', 0), 0.74], [at('certifications', 0), 1.3], [at('certifications', 1), 1.3], [at('bts', 0), 0.84], [at('gouv', 1), 0.84], [at('paris', 0), 0.72], [at('contact', 0), 0.86], [100, 0.86]],
+  key: [[0, 0.7], [at('school', -0.7), 1.6], [at('school', 0), 1.9], [at('award', 0), 1.5], [at('cloud', 0), 3.6], [at('systems', 0), 0.35], [at('systems', 0.6), 1.2], [at('security', 0), 1.1], [at('figure', -0.2), 3.4], [at('figure', 1), 3.2], [at('automation', -0.45), 1.2], [at('automation', 0), 3], [at('process', 1), 3], [at('ai', 0), 2.2], [at('homelab', 0), 2.8], [at('ansible', 0), 3], [at('jobboard', 0), 2.7], [at('memoire', 0), 2.2], [at('certifications', 0), 4.4], [at('certifications', 1), 4.4], [at('bts', 0), 4], [at('edt', 0), 3.2], [at('gouv', 1), 3.2], [at('paris', 0), 2.2], [at('contact', 0), 3.4], [100, 3.4]],
   keyX: [[0, -16], [at('school', 0), 22], [at('homelab', 0), 22], [at('certifications', 0), 12], [at('bts', 0), -28], [at('edt', 0), -16], [at('paris', 0), -28], [100, -34]],
   keyZ: [[0, 26], [at('school', 0), 34], [at('certifications', 1), 34], [at('bts', 0), 10], [at('edt', 0), 26], [at('paris', 0), 8], [100, 22]],
   back: [[0, 0.32], [h1, 0.32], [at('school', -0.72), 0.5], [at('school', -0.4), 0.5], [at('school', 0), 1], [at('award', 0), 1.6], [at('cloud', 0), 0.8], [at('systems', 0), 0.25], [at('figure', 0), 0.3], [at('automation', 0), 1.4], [at('ai', 0), 1.8], [at('homelab', 0), 1.6], [at('jobboard', 0), 0.4], [at('memoire', 0), 1.6], [at('bts', 0), 1.4], [at('csc', 1), 1.3], [at('csc', 1.6), 0.05], [at('gouv', 1), 0.05], [at('paris', 0), 1.5], [100, 1.8]],

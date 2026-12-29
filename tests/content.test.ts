@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const content = await import('../src/content/portfolio');
 const { certifications, closing, domains, figure, homelabSteps, journey, processes, projects, resume } = content;
+const { LEVELS } = content;
 const { App } = await import('../src/App');
 const { BEAT_IDS, CHAPTERS, HOMELAB_STEPS } = await import('../src/experience/chapters');
 const { anchorOf } = await import('../src/film/anchors');
@@ -25,9 +26,31 @@ describe('contenu', () => {
     for (const s of skills) { expect(text).toContain(plain(s.name)); expect(text, s.name).toContain(plain(s.use)); }
     for (const p of processes.items) for (const s of p.steps) expect(text).toContain(s);
     for (const p of projects) { expect(text).toContain(p.title); for (const s of p.study) expect(text).toContain(plain(s.text)); }
-    for (const j of journey) expect(text).toContain(j.place);
-    for (const c of certifications.items) expect(text).toContain(c.name);
+    for (const j of journey) { expect(text).toContain(j.place); for (const i of j.items) expect(text).toContain(plain(i.text)); }
+    for (const c of certifications.items) { expect(text).toContain(c.name); expect(existsSync(`public/certs/${c.logo}`), c.logo).toBe(true); }
     for (const f of closing.facts) expect(text).toContain(plain(f.value));
+  });
+  it('l’accueil donne l’expérience, la recherche et les accès directs', () => {
+    const hero = html.slice(html.indexOf('data-beat="hero"'), html.indexOf('data-beat="school"'));
+    for (const s of ['sécurité opérationnelle', 'Gouvernement de la Polynésie française', 'EPITECH Paris', 'janvier 2027', 'Île-de-France']) expect(plain(hero)).toContain(s);
+    for (const to of ['#projects', '#journey', '#contact']) expect(hero).toContain(`href="${to}"`);
+    expect(hero).toContain(resume.file);
+  });
+  it('le résumé dit où chaque compétence a été pratiquée', () => {
+    const brief = plain(html.slice(html.indexOf('id="bref"'), html.indexOf('</dialog>', html.indexOf('id="bref"'))));
+    for (const l of Object.values(LEVELS)) expect(brief).toContain(l);
+    for (const j of journey.filter((x) => x.job)) { expect(brief).toContain(j.title); expect(brief).toContain(plain(j.date)); }
+    for (const p of projects) expect(brief).toContain(`href="#${p.id}"`);
+    for (const s of skills) expect(brief, s.name).toContain(s.name);
+  });
+  it('un niveau est affiché si et seulement si la pratique est documentée', () => { for (const s of skills) expect(!!s.level, s.name).toBe(!!s.xp); });
+  it('chaque contribution et chaque projet renvoie à une scène qui existe', () => {
+    for (const j of journey) for (const i of j.items) if (i.to) expect(html, i.text).toContain(` id="${i.to}"`);
+    for (const p of projects) for (const f of p.flow) expect(text).toContain(plain(f.role));
+  });
+  it('l’interface est en français', () => {
+    const titles = [...CHAPTERS.map((c) => c.label), ...Object.values(domains).map((d) => d.title.join(' '))].join(' ');
+    expect(titles).not.toMatch(/\b(Identity|Journey|Projects|Cybersecurity|Networking|Systems|Artificial|Automation)\b/);
   });
   it('chaque compétence et chaque processus désigne une pièce de la scène', () => {
     for (const s of skills) expect(anchorOf(s.id), s.name).toBeDefined();

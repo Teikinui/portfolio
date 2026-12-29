@@ -1,6 +1,6 @@
 # Design
 
-Ce fichier décrit ce qui est construit (V2). Il sert de référence pour toute évolution.
+Ce fichier décrit ce qui est construit (V3). Il sert de référence pour toute évolution.
 
 ## Idée
 
@@ -16,7 +16,10 @@ Ce fichier décrit ce qui est construit (V2). Il sert de référence pour toute 
 - **Aucun vide.** Pas plus d'un écran de défilement sans texte.
 - **La couleur suit le lieu.** Nuit bleutée, bleu EPITECH pour l'école, plein jour pour le chiffre clé et Job Board. L'encre s'inverse avec la scène.
 - **Le bleu signale.** #0066FF marque ce qui est actif.
-- **L'objet prouve.** Chaque compétence désigne une pièce précise du décor.
+- **L'objet prouve.** Chaque compétence désigne une pièce précise du décor, et les contributions du parcours renvoient à la scène qui les montre.
+- **L'expérience passe devant.** L'accueil dit en premier le métier exercé, puis l'école et la recherche. Le carré bleu à côté d'une compétence veut dire « utilisé en poste ».
+- **Deux vitesses.** Le film pour découvrir, « En bref » pour décider en trente secondes, depuis l'en-tête de chaque écran.
+- **En français.** Titres et menu compris. Les noms de produits et la devise restent dans leur langue.
 
 ## Couleurs
 
@@ -30,7 +33,7 @@ Ce fichier décrit ce qui est construit (V2). Il sert de référence pour toute 
 
 ## Matières
 
-Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fumé presque noir. Les arêtes sont biseautées et la rugosité varie toujours un peu. Éclairage de studio (bandes et boîtes à lumière) plus une source principale, une à contre-jour et une ponctuelle par scène. Le halo ne touche que ce qui émet.
+Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fumé presque noir. Plaques des certifications en émail clair : seul endroit où des logos gardent leurs couleurs. Les arêtes sont biseautées et la rugosité varie toujours un peu. Éclairage de studio (bandes et boîtes à lumière) plus une source principale, une à contre-jour et une ponctuelle par scène. Le halo ne touche que ce qui émet.
 
 ## Typographie
 
@@ -43,14 +46,16 @@ Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fum�
 
 - Ordinateur : texte à gauche ou en bas, sujet à droite. Un trait fin relie la compétence choisie à sa pièce.
 - Portrait : sujet en haut, texte en bas, trajet de caméra dérivé du même découpage (`tall` dans `director.ts`).
-- Un voile à la couleur de la scène passe derrière chaque texte. Pas de cartes, pas de verre dépoli.
+- Accueil : une action pleine (projets), une discrète (CV), deux liens (parcours, contact).
+- Un voile à la couleur de la scène passe derrière chaque texte, plus dense là où le décor passe dessous. Pas de cartes, pas de verre dépoli.
 - Angles vifs, rayon de 2 px pour les boutons.
 
 ## Mouvement
 
 - Lignes révélées derrière un cache, calées sur le défilement et non sur une durée.
 - Navigation : trajet réel jusqu'à deux écrans environ, au-delà un fondu enchaîné vers la scène d'arrivée, caméra en mouvement. Environ 1,3 s dans tous les cas.
-- Étude de cas : panneau latéral, le film garde sa place.
+- Étude de cas et « En bref » : même panneau latéral, le film garde sa place et s'arrête.
+- Schémas d'architecture : une ligne, des nœuds carrés, jamais de boîtes. Verticaux sur téléphone.
 - Mouvement réduit demandé : la page devient le document illustré.
 
 ## À ne pas faire

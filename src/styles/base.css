@@ -78,7 +78,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .top__nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); font-size: 0.94rem; font-weight: 500; }
 .top__nav > * { padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
 .top__nav > *:hover { background-size: 100% 1px; }
-.top__school::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--electric); transform: translateY(-1.5px); }
+.top__brief::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--electric); transform: translateY(-1.5px); }
 
 .menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #07090d; color: var(--polar); --ink: var(--polar); --paper: var(--carbon); --dim: #b3bac3; --hair: rgb(243 245 247 / 0.22); --accent: var(--glacier); opacity: 0; transition: opacity 0.35s var(--ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete; overflow-y: auto; }
 .menu[open] { opacity: 1; }

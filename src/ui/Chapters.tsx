@@ -22,16 +22,18 @@ export function Identity() {
         <div className="hero__row">
           <div>
             <p className="hero__role">{identity.role}</p>
-            <p className="hero__school">{identity.school}, {identity.degree}</p>
+            <p className="hero__proof">{identity.proof}</p>
           </div>
           <div className="hero__more">
-            <p>{identity.domains.join(' · ')}</p>
+            <p>{identity.degree}, {identity.school}</p>
             <p className="status"><i aria-hidden="true" /><span>{identity.availability}, <span className="nb">{identity.where}</span></span></p>
           </div>
         </div>
         <div className="actions">
-          <a className="btn btn--solid" href="#epitech" onClick={travel('epitech')}>Explorer mon univers <ArrowDown /></a>
-          <CvButton />
+          <a className="btn btn--solid" href="#projects" onClick={travel('projects')}>Voir mes projets <ArrowDown /></a>
+          <CvButton label="Mon CV" />
+          <a className="link" href="#journey" onClick={travel('journey')}>Mon parcours</a>
+          <a className="link" href="#contact" onClick={travel('contact')}>Me contacter</a>
         </div>
       </Beat>
     </section>
@@ -165,12 +167,13 @@ export function Projects() {
 }
 
 export function Certifications() {
+  const film = useFilm();
   return (
     <section id="certifications" aria-labelledby="certs-title">
       <Beat id="certifications" place="certs">
         <h2 id="certs-title" className="t-md"><Line>{certifications.title}</Line></h2>
         <ul className="plaques fade" style={n(1.4)}>
-          {certifications.items.map((c) => <li key={c.name + c.org}><strong>{c.name}</strong><span>{c.org}</span></li>)}
+          {certifications.items.map((c) => <li key={c.name + c.org}>{!film && <img src={`./certs/${c.logo}`} alt="" />}<strong>{c.name}</strong><span>{c.org}</span></li>)}
         </ul>
         <dl className="langs fade" style={n(3)}>
           {certifications.languages.map((l) => <div key={l.name}><dt>{l.name}</dt><dd>{l.level}</dd></div>)}
@@ -190,7 +193,7 @@ export function Journey() {
           <p className="date"><Line>{s.date}</Line></p>
           <h3 className={i === 0 ? 't-xl' : 't-lg'}><Line i={0.6}>{s.title}</Line></h3>
           <Fade i={1.4} as="p" className="lead">{s.place}</Fade>
-          <ul className="points">{s.items.map((t, k) => <li key={t} className="fade" style={n(2 + k * 0.4)}>{t}</li>)}</ul>
+          <ul className="points">{s.items.map(({ text, to }, k) => <li key={text} className="fade" style={n(2 + k * 0.4)}>{to ? <a href={`#${to}`} onClick={travel(to)} title="Voir la scène">{text}</a> : text}</li>)}</ul>
         </Beat>
       ))}
     </section>

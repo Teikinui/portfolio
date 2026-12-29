@@ -21,7 +21,11 @@ const person = {
   ...(site && { url: site }),
 };
 const chunks = readdirSync('dist/assets').filter((f) => /^(Experience|engine|director|atelier\.worker)-.*\.js$/.test(f)).map((f) => `./assets/${f}`);
+const font = readdirSync('dist/assets').find((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f));
+if (!font) throw new Error('Police Geist absente de dist/assets');
 const head = [
+  // La police du nom et des titres part avec le HTML, sans attendre la feuille de style
+  `<link rel="preload" as="font" type="font/woff2" href="./assets/${font}" crossorigin />`,
   `<meta property="og:type" content="profile" />`,
   `<meta property="og:locale" content="fr_FR" />`,
   `<meta property="og:title" content="${esc(seo.title)}" />`,

@@ -29,7 +29,7 @@ const BY_NAME: Record<string, Record<string, Anchor>> = {
     'EDR HarfangLab': gate(1, 0.9), 'Analyse des journaux SOC': gate(1, -0.8), 'Gestion des incidents': gate(2, 0.6), 'GLPI': gate(2, -0.4), 'Sensibilisation au phishing': gate(3, 0.2),
   },
   automation: {
-    'Ansible': lane(1, 1), 'Docker': lane(2, 2), 'PowerShell': lane(3, 0), 'Bash': lane(1, 0), 'Python': lane(2, 0), 'Rundeck': lane(0, 1), 'n8n': { at: [GANTRY_X[1], W.line[1] + 9.6, LANES[2]], r: 7 }, 'Git': lane(2, 1), 'GitHub': lane(3, 2),
+    'Ansible': lane(1, 1), 'Docker': lane(2, 2), 'PowerShell': lane(3, 0), 'Bash': lane(1, 0), 'Python': lane(2, 0), 'Rundeck': lane(0, 1), 'n8n': { at: [GANTRY_X[1], W.line[1] + 9.6, LANES[2]], r: 7 }, 'Git': lane(2, 1), 'GitHub': lane(3, 2), 'GitHub Actions': lane(3, 1),
   },
   ai: {
     'OpenAI API': tool(0), 'Anthropic API': tool(5), 'OpenRouter': { at: [a[0] + 5.2, a[1] + 1.4, a[2]], r: 4 }, 'Modèles locaux': { at: [a[0] + 2.4, a[1] - 7.6, a[2] + 3], r: 4 },

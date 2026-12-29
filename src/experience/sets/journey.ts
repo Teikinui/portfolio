@@ -10,16 +10,16 @@ import { logotype } from './school';
 
 const TAU = Math.PI * 2, X = Math.PI / 2;
 
-/** Cinq plaques usinées ; le texte est gravé, pas superposé. */
+/** Cinq plaques émaillées : le nom et le visuel officiel font partie de la pièce, pas d'une image superposée. */
 export function plaques(sc: Sculpt, gl: Sculpt) {
-  const steel: Surface = { c: [0.74, 0.75, 0.77], metal: 1, rough: 0.42, pat: PAT.print }, n = PLAQUES.length;
+  const enamel: Surface = { c: [1, 1, 1], metal: 0, rough: 0.5, pat: PAT.enamel }, n = PLAQUES.length;
   PLAQUES.forEach((p, i) => {
     const x = p[0] - W.wall[0], y = p[1] - W.wall[1], { w, h } = PLAQUE, o = { delay: i * 0.14, from: [0, 0, 12] as V3, turn: [0, 1.1, 0] as V3 };
     sc.piece(o, () => {
       sc.at([x, y, 0], [X, 0, 0], () => sc.plate(0, 0, 0, w, h, 0.34, 0.34, MAT.anodized, { bevel: 0.07 }));
       // Dans l'atlas, chaque plaque occupe une colonne
       const a = [i / n, 1, (i + 1) / n, 0];
-      sc.box(x, y, 0.18, w - 0.5, h - 0.5, 0.06, steel, { bevel: 0.02, uv: a as [number, number, number, number] });
+      sc.box(x, y, 0.18, w - 0.5, h - 0.5, 0.06, enamel, { bevel: 0.02, uv: a as [number, number, number, number] });
       for (const s of [-1, 1]) for (const t of [-1, 1]) sc.screw(x + s * (w / 2 - 0.2), y + t * (h / 2 - 0.2), 0.2, 0.07, [X, 0, 0]);
       for (const s of [-1, 1]) sc.cyl(x + s * 2, y + h / 2 + 5, -0.1, 0.045, 10, MAT.steel, { seg: 8, bevel: 0 });
     });

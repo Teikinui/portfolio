@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { contact, credits, domains, identity, projects } from '../content/portfolio';
+import { contact, credits, domains, projects, source } from '../content/portfolio';
 import { CHAPTERS } from '../experience/chapters';
 import { CvButton } from './Cv';
 import { hold, switchMode, travel } from './film';
 import { Close } from './icons';
+import { openPanel } from './Panel';
 
 export function Header() {
   const dialog = useRef<HTMLDialogElement>(null), close = () => dialog.current?.close();
@@ -22,7 +23,8 @@ export function Header() {
         <b>TD.</b><span>Teikinui DECIAN</span>
       </a>
       <nav className="top__nav" aria-label="Navigation principale">
-        <a className="top__school" href="#epitech" onClick={travel('epitech')}>{identity.school}</a>
+        <button type="button" className="top__brief" aria-haspopup="dialog" onClick={() => openPanel('bref')}>En bref</button>
+        <a className="top__text" href="#projects" onClick={travel('projects')}>Projets</a>
         <button type="button" className="top__text" data-film-only onClick={() => switchMode('texte')}>Version texte</button>
         <button type="button" className="top__text" data-text-only onClick={() => switchMode('film')}>Version 3D</button>
         <button type="button" onClick={() => { dialog.current?.showModal(); setOpen(true); hold(true); }} aria-haspopup="dialog" aria-expanded={open}>Menu</button>
@@ -56,7 +58,7 @@ export function Header() {
               <CvButton className="btn btn--solid" />
               <button type="button" className="link" data-film-only onClick={() => switchMode('texte')}>Lire la version texte</button>
               <button type="button" className="link" data-text-only onClick={() => switchMode('film')}>Lancer l’expérience 3D</button>
-              <p className="menu__credits">{credits.text} <a href={credits.url} target="_blank" rel="noreferrer">{credits.label}</a></p>
+              <p className="menu__credits"><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>. {credits.text} <a href={credits.url} target="_blank" rel="noreferrer">{credits.label}</a></p>
             </div>
           </div>
         </div>
