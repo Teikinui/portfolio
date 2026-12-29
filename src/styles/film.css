@@ -14,7 +14,8 @@
 }
 .film .beat[data-beat='hero'] { --in: 1; }
 .film .beat__stage { content-visibility: auto; position: sticky; top: 0; height: 100svh; padding: calc(var(--my) * 2 + 48px) calc(var(--mx) + 46px) calc(var(--my) * 1.4) var(--mx); display: flex; }
-.film .beat__body { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; opacity: calc(1 - var(--out)); transform: translateY(calc(var(--out) * -5svh)); transition: color 0.35s; color: var(--ink); }
+.film .beat__body { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; opacity: calc(1 - var(--out)); transform: translate3d(0, calc(var(--out) * -5svh), 0); transition: color 0.35s; color: var(--ink); backface-visibility: hidden; }
+.film .beat[data-on] .beat__body { will-change: transform, opacity; }
 .film .beat[data-on] :is(a, button) { pointer-events: auto; }
 
 /* Copies peintes une fois pendant le chargement (film/ink.ts) */
@@ -44,8 +45,8 @@
 
 /* 01 */
 .name { display: flex; flex-direction: column; margin-left: -0.055em; }
-.film .name__a { transform: translate(calc(var(--out) * -16vw), calc(var(--out) * -10svh)) scale(calc(1 + var(--out) * 0.4)); transform-origin: 0 100%; }
-.film .name__b { transform: translate(calc(var(--out) * 10vw), calc(var(--out) * 14svh)) scale(calc(1 + var(--out) * 0.4)); transform-origin: 0 0; }
+.film .name__a { transform: translate3d(calc(var(--out) * -16vw), calc(var(--out) * -10svh), 0) scale(calc(1 + var(--out) * 0.4)); transform-origin: 0 100%; backface-visibility: hidden; }
+.film .name__b { transform: translate3d(calc(var(--out) * 10vw), calc(var(--out) * 14svh), 0) scale(calc(1 + var(--out) * 0.4)); transform-origin: 0 0; backface-visibility: hidden; }
 .hero__row { margin-top: clamp(24px, 5svh, 52px); display: grid; gap: clamp(14px, 2.6svh, 26px); }
 .hero__role { font-size: clamp(1.4rem, 2.35vw, 2.6rem); font-weight: 620; letter-spacing: -0.035em; line-height: 1.08; }
 .hero__school { margin-top: 0.42em; font-size: clamp(1.02rem, 1.3vw, 1.4rem); font-weight: 500; letter-spacing: -0.014em; }

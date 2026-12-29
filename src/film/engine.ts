@@ -83,8 +83,9 @@ export function startFilm() {
     for (const b of beats) {
       const i = b.a === 0 ? 1 : Math.min(1, Math.max(0, (p - b.a) / b.fi));
       const o = b.b === 100 ? 0 : Math.min(1, Math.max(0, (p - (b.b - b.fo)) / b.fo));
-      if (i !== b.last) b.el.style.setProperty('--in', i.toFixed(4));
-      if (o !== b.lastOut) b.el.style.setProperty('--out', o.toFixed(4));
+      // 3 décimales suffisent : chaque pas de 0,001 représente moins de 0,05 px sur un écran de 800 px, invisible à l'œil et sans sous-pixel qui tremble.
+      if (i !== b.last) b.el.style.setProperty('--in', i.toFixed(3));
+      if (o !== b.lastOut) b.el.style.setProperty('--out', o.toFixed(3));
       b.last = i; b.lastOut = o;
       if (b.steps && i > 0 && o < 1) b.steps.style.setProperty('--p', ((p - b.a) / (b.b - b.a)).toFixed(4));
       const on = i > 0.02 && o < 0.98;
