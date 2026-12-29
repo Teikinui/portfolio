@@ -29,7 +29,7 @@ Tout est dans `src/content/portfolio.ts` : textes, dates, compétences, projets,
 
 Ces fichiers sont publics : vérifier qu'ils ne contiennent ni téléphone ni adresse.
 
-**Ajouter une compétence.** Une ligne dans `domains`. `xp` et `did` sont facultatifs : sans expérience documentée, la fiche ne montre que l'usage. La pièce 3D désignée se règle dans `src/film/anchors.ts`.
+**Ajouter une compétence.** Ajouter une ligne dans `domains`. Les champs `xp` et `done` sont facultatifs. Sans expérience documentée, la fiche ne montre que l'usage. La pièce 3D désignée se règle dans `src/film/anchors.ts`.
 
 **Changer le chiffre clé.** Dans `src/content/headline.json`, modifier `users` (le texte) et `usersCount` (le nombre de pièces), puis lancer `npm run data`. Le nombre en 3D est bâti avec exactement une pièce par utilisateur.
 

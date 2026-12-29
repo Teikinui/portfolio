@@ -3,7 +3,7 @@ import { domains } from '../content/portfolio';
 import { gateZ, LANES, PLAQUES, TOOLS, ZONES, GANTRY_X } from '../experience/plan';
 import { W, type V3 } from '../experience/world';
 
-export type Anchor = { at: V3; r: number };
+type Anchor = { at: V3; r: number };
 const Z = ZONES, h = W.hall, g = W.gates, s = W.server, a = W.agent;
 const zone = (id: keyof typeof Z, dy = 1.6, r = 9): Anchor => ({ at: [Z[id].c[0], Z[id].c[1] + dy, Z[id].c[2]], r });
 const rackAt = (side: number, y: number, z: number, r = 1.6): Anchor => ({ at: [side * 2.55, h.y + y, z], r });

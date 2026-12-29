@@ -43,8 +43,8 @@ export function Epitech() {
     <section id="epitech" aria-labelledby="epitech-title">
       <Beat id="school" place="school">
         <div>
-          <h2 id="epitech-title" className="t-lg"><span className="in-scene">EPITECH Paris, </span><Line>Master of Science</Line><Line i={0.8}>Cloud</Line></h2>
-          <Fade i={1.6} as="p" className="lead">EPITECH Paris<br /><span className="dim">{epitech.since}</span></Fade>
+          <h2 id="epitech-title" className="t-lg"><span className="in-scene">{identity.school + ', '}</span><Line>Master of Science</Line><Line i={0.8}>Cloud</Line></h2>
+          <Fade i={1.6} as="p" className="lead">{identity.school}<br /><span className="dim">{epitech.since}</span></Fade>
         </div>
         <Fade i={2.2} className="school__text">
           <p className="lead">{epitech.ambition}</p>

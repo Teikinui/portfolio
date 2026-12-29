@@ -36,7 +36,8 @@ describe('contenu', () => {
     processes.items.forEach((_, i) => expect(anchorOf(`process.${i}`)).toBeDefined());
   });
   it('chaque moment du film a une ancre unique dans la page', () => {
-    for (const id of [...BEAT_IDS, ...CHAPTERS.map((c) => c.id)]) expect(html.match(new RegExp(` id="${id}"`, 'g')), id).toHaveLength(id === 'hero' || BEAT_IDS.includes(id as never) || CHAPTERS.some((c) => c.id === id) ? 1 : 0);
+    const ids = new Set([...BEAT_IDS, ...CHAPTERS.map((c) => c.id)]);
+    for (const id of ids) expect(html.match(new RegExp(` id="${id}"`, 'g')), id).toHaveLength(1);
     expect(homelabSteps).toHaveLength(HOMELAB_STEPS);
   });
   it('aucune certification AWS professionnelle n’est annoncée', () => {

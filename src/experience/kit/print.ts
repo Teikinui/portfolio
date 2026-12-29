@@ -25,13 +25,11 @@ export function boardPrint(size: number) {
   return sheet(size, size, (g) => {
     const s = size / 2048, r = rng(7); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round';
     g.strokeStyle = R; g.lineWidth = 3.4;
-    const k = 1500 / tahiti.n, ox = 330, oy = 560;
-    for (const l of tahiti.lines) {
+    const ox = 330, oy = 560;
+    for (const pts of tahiti.lines) {
       g.beginPath();
-      for (let i = 0; i < l.pts.length; i += 2) {
-        const q = 14, x = ox + Math.round((l.pts[i] / 20) * k / q) * q, y = oy + Math.round((l.pts[i + 1] / 20) * k / q) * q;
-        if (i) g.lineTo(x, y); else g.moveTo(x, y);
-      }
+      g.moveTo(ox + pts[0] * tahiti.step, oy + pts[1] * tahiti.step);
+      for (let i = 2; i < pts.length; i += 2) g.lineTo(ox + pts[i] * tahiti.step, oy + pts[i + 1] * tahiti.step);
       g.stroke();
     }
     // Bus parallèles, coudes à 45°

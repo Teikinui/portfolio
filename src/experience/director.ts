@@ -39,7 +39,7 @@ export const state = {
   day: 0,
   beam: 0,
 };
-export type State = typeof state;
+type State = typeof state;
 
 // ───────────────────────── Formations
 type Step = { id: FormationId; from: number; to: number; arc?: number; stagger?: number; shrink?: number; via?: [number, number, number, number] };
@@ -165,7 +165,7 @@ shot(at('contact', -0.5), [768, -3.4, -338], [796, -26, -391], 41);
 shot(at('contact', 0), [788.6, -12.6, -332.4], [842, -18, -402], 40);
 shot(100, FINAL.wide.pos, FINAL.wide.look, 38);
 shots.sort((a, b) => a.p - b.p);
-export const CAMERA: Key[] = shots.map(({ p, pos, look, fov, roll }) => ({ p, pos, look, fov, roll }));
+const CAMERA: Key[] = shots.map(({ p, pos, look, fov, roll }) => ({ p, pos, look, fov, roll }));
 const TALL: Key[] = shots.map(({ p, pos, look, fov, roll, tall: t }) => (p === 100
   ? { p, pos: FINAL.tall.pos, look: FINAL.tall.look, fov, roll }
   : { p, look: t.look, pos: [0, 1, 2].map((i) => t.look[i] + (pos[i] - look[i]) * t.k) as V3, fov, roll }));

@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "data": "node scripts/build-data.mjs && node scripts/build-shapes.mjs",
+    "data": "node scripts/build-data.mjs",
     "stills": "node scripts/capture-stills.mjs"
   },
   "dependencies": {

@@ -10,13 +10,13 @@ import { BEATS, CHAPTERS, homelabStep, landing, type BeatId } from '../experienc
 
 export const visible = new Set<BeatId>();
 let lenis: Lenis | null = null, settle: (() => void) | null = null, travelling: gsap.core.Tween | null = null;
-export const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
-export const currentP = () => (window.scrollY / Math.max(1, maxScroll())) * 100;
+const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+const currentP = () => (window.scrollY / Math.max(1, maxScroll())) * 100;
 const screens = (dp: number) => (Math.abs(dp) / 100) * (maxScroll() / window.innerHeight);
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** Place le film à une position, sans aucun lissage. */
-export function cutTo(p: number) {
+function cutTo(p: number) {
   lenis?.scrollTo((p / 100) * maxScroll(), { immediate: true, force: true });
   ScrollTrigger.update(); settle?.();
 }

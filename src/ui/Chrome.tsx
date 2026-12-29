@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { contact, credits, domains, projects } from '../content/portfolio';
+import { contact, credits, domains, identity, projects } from '../content/portfolio';
 import { CHAPTERS } from '../experience/chapters';
 import { CvButton } from './Cv';
 import { hold, switchMode, travel } from './film';
@@ -22,7 +22,7 @@ export function Header() {
         <b>TD.</b><span>Teikinui DECIAN</span>
       </a>
       <nav className="top__nav" aria-label="Navigation principale">
-        <a className="top__school" href="#epitech" onClick={travel('epitech')}>EPITECH Paris</a>
+        <a className="top__school" href="#epitech" onClick={travel('epitech')}>{identity.school}</a>
         <button type="button" className="top__text" data-film-only onClick={() => switchMode('texte')}>Version texte</button>
         <button type="button" className="top__text" data-text-only onClick={() => switchMode('film')}>Version 3D</button>
         <button type="button" onClick={() => { dialog.current?.showModal(); setOpen(true); hold(true); }} aria-haspopup="dialog" aria-expanded={open}>Menu</button>

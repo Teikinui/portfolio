@@ -43,8 +43,6 @@ export const resumes = [
 ] as const;
 
 export const epitech = {
-  title: 'EPITECH Paris',
-  degree: 'Master of Science Cloud',
   since: 'Depuis septembre 2026',
   motto: 'Architecting the Invisible',
   ambition: 'Mon cap\u00a0: concevoir des infrastructures cloud fiables, sécurisées et automatisées.',
@@ -57,7 +55,7 @@ export const epitech = {
   },
 };
 
-export type Skill = {
+type Skill = {
   name: string;
   /** à quoi sert la technologie */
   use: string;
@@ -66,7 +64,7 @@ export type Skill = {
   /** une réalisation concrète */
   done?: string;
 };
-export type SkillGroup = { label?: string; skills: Skill[] };
+type SkillGroup = { label?: string; skills: Skill[] };
 export type Domain = { id: string; title: string[]; phrase: string; groups: SkillGroup[] };
 
 export const domains: Record<'cloud' | 'systems' | 'security' | 'automation' | 'ai', Domain> = {

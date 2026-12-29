@@ -10,7 +10,7 @@ import { blocksOfParis, city, components, island, plaques } from './journey';
 import { assembly, core, gimbal, playbook } from './line';
 import { hall, logotype, medal, podium } from './school';
 
-export type Model = { solid?: Sculpt; glass?: Sculpt; /** x, y, z, rotation Y, échelle (×3) */ instances?: Float32Array };
+type Model = { solid?: Sculpt; glass?: Sculpt; /** x, y, z, rotation Y, échelle (×3) */ instances?: Float32Array };
 type Build = (fine: boolean) => Model;
 const solid = (fn: (sc: Sculpt, fine: boolean) => void): Build => (fine) => { const sc = new Sculpt(); fn(sc, fine); return { solid: sc }; };
 const both = (fn: (sc: Sculpt, gl: Sculpt, fine: boolean) => void): Build => (fine) => { const sc = new Sculpt(), gl = new Sculpt(); fn(sc, gl, fine); return { solid: sc, glass: gl }; };
@@ -27,9 +27,8 @@ const racks = (variant: number): Build => () => {
   }
   return { solid: sc, instances: row(at) };
 };
-export const RACK_Z = (() => { let best = W.hall.z0; for (let z = W.hall.z0; z > W.hall.z1; z -= PITCH) if (Math.abs(z - W.server[2]) < Math.abs(best - W.server[2])) best = z; return best; })();
 
-export const MODELS = {
+const MODELS = {
   module: both((sc, gl, fine) => motherboard(sc, gl, fine, true)),
   logo: solid((sc) => logotype(sc, 44)),
   hall: solid((sc) => hall(sc)),

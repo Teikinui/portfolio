@@ -36,19 +36,16 @@ export const MAT = {
   board: { c: [0.008, 0.02, 0.042], metal: 0, rough: 0.42, pat: PAT.grain },
   print: { c: [0.008, 0.02, 0.042], metal: 0, rough: 0.42, pat: PAT.print },
   chip: { c: g3(0.016), metal: 0, rough: 0.36, pat: PAT.grain },
-  ceramic: { c: [0.76, 0.78, 0.8], metal: 0, rough: 0.36, pat: PAT.grain },
   cable: { c: g3(0.02), metal: 0, rough: 0.55, pat: PAT.rubber },
   cableBlue: { c: [0.004, 0.06, 0.34], metal: 0, rough: 0.45, pat: PAT.rubber },
   perf: { c: g3(0.05), metal: 0.8, rough: 0.42, pat: PAT.perf },
   corrugated: { c: g3(0.1), metal: 0.85, rough: 0.44, pat: PAT.corrugated },
-  blue: { c: [0.0, 0.1, 0.62], metal: 0.25, rough: 0.36, pat: PAT.grain },
   ice: { c: g3(0.6), metal: 0, rough: 0.4, emit: 0.55, hue: 0.08 },
   iceSoft: { c: g3(0.6), metal: 0, rough: 0.4, emit: 0.3, hue: 0.12 },
   signal: { c: [0, 0.1, 0.6], metal: 0, rough: 0.4, emit: 0.7, hue: 0.9 },
 } satisfies Record<string, Surface>;
-export type MatName = keyof typeof MAT;
 
-export type Part = {
+type Part = {
   /** centre de rotation, déduit de la géométrie s'il n'est pas donné */
   pivot?: V3;
   /** ordre d'arrivée, 0 → 1 */

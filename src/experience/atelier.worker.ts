@@ -3,7 +3,7 @@ import { buffersOf } from './kit/sculpt';
 import { buildModel, type ModelId } from './sets';
 import { buildFormations, packFormations } from './swarm/formations';
 
-export type Order = { formations?: { count: number; density: number }; models: ModelId[]; fine: boolean };
+type Order = { formations?: { count: number; density: number }; models: ModelId[]; fine: boolean };
 const post = self as unknown as { postMessage(m: unknown, t: Transferable[]): void; onmessage: ((e: MessageEvent<Order>) => void) | null };
 post.onmessage = ({ data }) => {
   // Les modèles arrivent dans l'ordre du film ; la matière instanciée part juste après le premier

@@ -51,7 +51,7 @@ function module({ density }: Ctx) {
 }
 
 // ───────────────────────── 02 EPITECH
-export const LOGO_WIDTH = 44;
+const LOGO_WIDTH = 44;
 export const LOGO_Y = 2.1;
 function epitech({ density }: Ctx) {
   const b = new Builder(21, density);
@@ -119,7 +119,7 @@ function cloud({ density }: Ctx) {
 }
 
 // ───────────────────────── 03.2 Centre de données : chemins de câbles, dalles, rangées lointaines
-export const RACK_PITCH = 2.62;
+const RACK_PITCH = 2.62;
 function hall({ density }: Ctx) {
   const b = new Builder(51, density), { y, z0, z1 } = W.hall, L = z0 - z1;
   // Rangées extérieures, simplifiées
@@ -155,7 +155,7 @@ function gates({ density }: Ctx) {
 }
 
 /** 3 000 pièces, une par utilisateur : c'est le compte exact de cellules. */
-export const FIGURE_WIDTH = 47;
+const FIGURE_WIDTH = 47;
 function figure() {
   const b = new Builder(71), cell = FIGURE_WIDTH / users.w, [fx, fy, fz] = W.figure;
   for (let i = 0; i < users.cells.length; i += 2) {
@@ -170,7 +170,7 @@ function figure() {
 
 // ───────────────────────── 03.4 Automatisation : la ligne avance d'un poste à chaque étape
 /** Avancement d'un module selon les portiques déjà franchis : 0 = vierge, 3 = vérifié. */
-export const slotX = (slot: number) => W.line[0] - SLOT * (SLOTS / 2) + slot * SLOT + 1.6;
+const slotX = (slot: number) => W.line[0] - SLOT * (SLOTS / 2) + slot * SLOT + 1.6;
 const passed = (x: number) => GANTRY_X.filter((g) => x > g).length;
 function lines(shift: number) {
   return ({ density }: Ctx) => {
@@ -344,7 +344,7 @@ function journey({ density }: Ctx) {
  * Les initiales TD, éclatées en profondeur : chaque pièce est posée sur le rayon qui la relie à
  * l'objectif. Elles ne se recomposent que depuis le dernier point de vue du film.
  */
-export const MONOGRAM: { x0: number; x1: number; y: number; h: number }[] = [];
+const MONOGRAM: { x0: number; x1: number; y: number; h: number }[] = [];
 {
   const rows = 34, h = 1 / rows;
   for (let r = 0; r < rows; r++) {
@@ -355,7 +355,7 @@ export const MONOGRAM: { x0: number; x1: number; y: number; h: number }[] = [];
     if (inn < 0) MONOGRAM.push({ x0: 0.92, x1: out, y, h }); else MONOGRAM.push({ x0: 0.92, x1: 1.16, y, h }, { x0: inn, x1: out, y, h });
   }
 }
-export function finalFrame(tall: boolean) {
+function finalFrame(tall: boolean) {
   const f = tall ? FINAL.tall : FINAL.wide, sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = (a: V3): V3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
   const F = norm(sub(f.look, f.pos)), R = norm(cross(F, [0, 1, 0])), U = cross(R, F);
@@ -423,7 +423,7 @@ export function buildFormations(count: number, density = 1): Block[][] {
 }
 
 /** Texture de données : 4 texels par bloc et par formation. */
-export const TEX_COLS = 256;
+const TEX_COLS = 256;
 export function packFormations(formations: Block[][]) {
   const count = formations[0].length, rows = Math.ceil(count / TEX_COLS);
   const width = TEX_COLS * 4, height = rows * formations.length;

@@ -45,7 +45,7 @@ export function multiply(a: Quat, b: Quat): Quat {
   ];
 }
 
-export type Rect = { x: number; z: number; w: number; d: number };
+type Rect = { x: number; z: number; w: number; d: number };
 
 export class Builder {
   blocks: Block[] = [];

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { BUMP, HAZE, HAZE_PARS, LOOK, NEAR_FADE, NOISE } from '../kit/hardware';
 
-export type SwarmUniforms = ReturnType<typeof swarmUniforms>;
+type SwarmUniforms = ReturnType<typeof swarmUniforms>;
 export function swarmUniforms(texture: THREE.DataTexture, rows: number) {
   return {
     ...LOOK,

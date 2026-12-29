@@ -64,7 +64,6 @@ export const CHAPTERS = [
   chapter('journey', '06', 'Journey', 'bts', 'paris'),
   chapter('contact', '07', 'Contact', 'contact', 'contact', 100),
 ];
-export type ChapterId = 'identity' | 'epitech' | 'expertise' | 'projects' | 'certifications' | 'journey' | 'contact';
 
 /** Chaque domaine, chaque projet et chaque étape a sa propre adresse (#systems, #homelab, #gouv…). */
 export const LANDINGS: Record<string, number> = {
