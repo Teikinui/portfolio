@@ -1,37 +1,23 @@
 /** Le vocabulaire informatique réel : carte mère, serveur, baie. Unités locales, Y vers le haut. */
-import { GLASS } from '../kit/hardware';
 import { MAT, PAT, Sculpt, type Surface } from '../kit/sculpt';
 import { rng } from '../swarm/random';
 import type { V3 } from '../world';
 
-export const BOARD = { w: 17, d: 12 };
-export const CPU: V3 = [-1.7, 0, 0.7];
-export const DIMM_X = [3.0, 3.72, 4.44, 5.16];
-export const SFP: V3[] = [-6.4, -4.9, -3.4, -1.9].map((x) => [x, 0.45, -5.5]);
-/** Radiateurs d'alimentation : les ailettes sont faites de la matière instanciée. */
-export const SINKS = [{ x: -5.6, z: 0.7, w: 1.5, d: 5 }, { x: -1.7, z: -3.1, w: 5, d: 1.5 }];
+const BOARD = { w: 17, d: 12 };
+const CPU: V3 = [-1.7, 0, 0.7];
+const DIMM_X = [3.0, 3.72, 4.44, 5.16];
+const SFP: V3[] = [-6.4, -4.9, -3.4, -1.9].map((x) => [x, 0.45, -5.5]);
+/** Radiateurs d'alimentation. */
+const SINKS = [{ x: -5.6, z: 0.7, w: 1.5, d: 5 }, { x: -1.7, z: -3.1, w: 5, d: 1.5 }];
 
 const LID: Surface = { c: [0.56, 0.575, 0.6], metal: 1, rough: 0.27, pat: PAT.print };
 const uvAt = (x: number, z: number, w: number, d: number): [number, number, number, number] => [(x - w / 2) / BOARD.w + 0.5, (z - d / 2) / BOARD.d + 0.5, (x + w / 2) / BOARD.w + 0.5, (z + d / 2) / BOARD.d + 0.5];
 
-/** Carte mère complète. `layered` ajoute le châssis et le capot de verre de la vue éclatée. */
-export function motherboard(sc: Sculpt, gl: Sculpt | null, fine: boolean, layered: boolean) {
+/** Carte mère du serveur que l'on sort de sa baie. */
+function motherboard(sc: Sculpt, fine: boolean) {
   const r = rng(77);
-  if (layered) {
-    sc.piece({ delay: 0, from: [0, -7, 0], open: [0, -2.6, 0] }, () => {
-      sc.plate(0, -1.25, 0, 18.8, 13.8, 0.26, 0.55, MAT.anodized, { bevel: 0.05, windows: Array.from({ length: 6 }, (_, i) => [-6.6 + i * 2.65, 4.6, 1.7, 0.5, 0.22]) });
-      for (const s of [-1, 1]) {
-        sc.box(0, -0.72, s * 6.72, 18, 0.9, 0.16, MAT.aluX, { bevel: 0.05 });
-        sc.box(s * 9.22, -0.72, 0, 0.16, 0.9, 12.9, MAT.aluZ, { bevel: 0.05 });
-        for (const t of [-1, 1]) { sc.cyl(s * 9.05, -0.72, t * 6.55, 0.34, 1.02, MAT.aluY, { seg: 18, bevel: 0.06 }); sc.screw(s * 9.05, -0.19, t * 6.55, 0.15); }
-      }
-      for (let i = 0; i < 26; i++) sc.box(-7.6 + i * 0.6, -0.72, 6.83, 0.34, 0.5, 0.05, MAT.black, { bevel: 0 });
-    });
-    sc.piece({ delay: 0.1, from: [0, -5, 0], open: [0, -1.4, 0] }, () => { for (const x of [-7.8, 0, 7.8]) for (const z of [-5.3, 5.3]) sc.cyl(x, -0.62, z, 0.2, 1, MAT.gold, { seg: 6, bevel: 0.02 }); });
-  }
   sc.piece({ delay: 0.12, from: [0, -3.4, 0] }, () => {
     sc.box(0, -0.08, 0, BOARD.w, 0.16, BOARD.d, MAT.print, { bevel: 0.03, uv: [0, 0, 1, 1] });
-    if (layered) for (const x of [-7.8, 7.8]) for (const z of [-5.3, 5.3]) { sc.cyl(x, 0.02, z, 0.3, 0.04, MAT.gold, { seg: 18, bevel: 0 }); sc.screw(x, 0.08, z, 0.16); }
   });
   // Support et processeur
   const [cx, , cz] = CPU;
@@ -89,20 +75,9 @@ export function motherboard(sc: Sculpt, gl: Sculpt | null, fine: boolean, layere
   SFP.forEach(([x, y, z], i) => sc.piece({ delay: 0.3 + i * 0.03, from: [0, 0, -4] }, () => {
     sc.box(x, y, z, 1.18, 0.84, 1.9, MAT.steel, { bevel: 0.03 }); sc.box(x, y, z - 0.96, 0.94, 0.6, 0.04, MAT.black, { bevel: 0 });
     for (const s of [-1, 1]) sc.box(x + s * 0.3, y + 0.34, z - 0.97, 0.09, 0.05, 0.05, s < 0 ? MAT.ice : MAT.signal, { bevel: 0 });
-    if (layered) { sc.box(x, y - 0.04, z - 1.35, 0.62, 0.42, 0.9, MAT.cableBlue, { bevel: 0.06 }); sc.cyl(x, y - 0.04, z - 2, 0.17, 0.6, MAT.black, { seg: 10, rot: [Math.PI / 2, 0, 0], r2: 0.11 }); }
   }));
   sc.piece({ delay: 0.33, from: [0, 0, -4] }, () => { for (const x of [0.2, 1.7]) { sc.box(x, 0.52, -5.4, 1.3, 1, 1.5, MAT.aluZ, { bevel: 0.04 }); sc.box(x, 0.5, -6.16, 0.9, 0.62, 0.03, MAT.black, { bevel: 0 }); } });
   if (fine) sc.piece({ delay: 0.3, from: [0, 1.4, 0] }, () => { for (let i = 0; i < 26; i++) { const w = 0.3 + r() * 0.55; sc.box(-8 + r() * 16, 0.08, r() < 0.5 ? -4.6 + r() * 1.2 : 5.4, w, 0.14, w * (0.6 + r() * 0.4), MAT.chip, { bevel: 0.02 }); } });
-  // Capot de verre fumé, son cadre
-  if (gl && layered) {
-    const lid = { delay: 0.86, from: [0, 6.5, 0] as V3, open: [0, 4.2, 0] as V3 };
-    sc.piece(lid, () => {
-      for (const s of [-1, 1]) { sc.box(0, 2.1, s * 6.62, 18.7, 0.3, 0.34, MAT.graphite, { bevel: 0.06 }); sc.box(s * 9.18, 2.1, 0, 0.34, 0.3, 12.9, MAT.graphite, { bevel: 0.06 }); }
-      for (const s of [-1, 1]) for (const t of [-1, 1]) sc.screw(s * 9.18, 2.27, t * 6.62, 0.14);
-      sc.box(0, 2.0, 6.42, 17.6, 0.05, 0.05, MAT.ice, { bevel: 0 });
-    });
-    gl.piece(lid, () => gl.box(0, 2.1, 0, 18.1, 0.1, 13, GLASS.thin, { bevel: 0.02 }));
-  }
 }
 
 /** Serveur 1U/2U ouvert : façade, disques, ventilateurs, carte, alimentations. Largeur 17,6 (x), profondeur 26 (z). */
@@ -134,7 +109,7 @@ export function server(sc: Sculpt, fine: boolean, o: { board?: boolean; lid?: bo
   for (const s of [0, 1]) sc.piece({ delay: 0.55 + s * 0.08, from: [0, 0, -8] }, () => {
     sc.box(6.2, 0.62 + s * 1.12, -9.4, 5, 1.02, 7.4, MAT.graphite, { bevel: 0.05 }); if (s) sc.box(6.2, 2.27, -9.4, 3.4, 0.03, 2.2, MAT.anodized, { bevel: 0 }); sc.box(6.2, 0.62 + s * 1.12, -5.68, 4.4, 0.8, 0.06, MAT.perf, { bevel: 0 });
   });
-  if (o.board !== false) sc.at([-1.2, 0.3, -3.4], null, () => motherboard(sc, null, fine, false), 0.86);
+  if (o.board !== false) sc.at([-1.2, 0.3, -3.4], null, () => motherboard(sc, fine), 0.86);
 }
 
 /** Une baie complète, façade vers -X. Largeur 2,5 (z), hauteur 7,6, profondeur 2,4 (x). */

@@ -3,7 +3,7 @@ import { Sculpt, type SculptData } from '../kit/sculpt';
 import { SERVER_SCALE, SERVERS } from '../plan';
 import { W } from '../world';
 import { cloud } from './cloud';
-import { motherboard, rack, server } from './computer';
+import { rack, server } from './computer';
 import { aisle, gates } from './datacenter';
 import { homelab } from './homelab';
 import { blocksOfParis, city, components, island, plaques } from './journey';
@@ -29,7 +29,6 @@ const racks = (variant: number): Build => () => {
 };
 
 const MODELS = {
-  module: both((sc, gl, fine) => motherboard(sc, gl, fine, true)),
   logo: solid((sc) => logotype(sc, 44)),
   hall: solid((sc) => hall(sc)),
   medal: solid((sc, fine) => medal(sc, fine)),

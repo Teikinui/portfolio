@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Atelier } from '../atelier';
-import { formationAt, rig as moduleRig, state } from '../director';
+import { formationAt, state } from '../director';
 import type { Quality } from '../quality';
 import { createBlockGeometry, createSwarmDepthMaterial, createSwarmMaterial, swarmUniforms } from './material';
 
@@ -36,7 +36,6 @@ export function Swarm({ quality, atelier }: { quality: Quality; atelier: Atelier
     u.uFrom.value = f.from; u.uTo.value = f.to; u.uMix.value = f.mix;
     u.uArc.value = f.arc; u.uStagger.value = f.stagger; u.uShrink.value = f.shrink; u.uVia.value.set(...f.via);
     u.uIntro.value = state.intro;
-    u.uRig.value.copy(moduleRig.matrix); u.uRigQ.value.set(moduleRig.q.x, moduleRig.q.y, moduleRig.q.z, moduleRig.q.w); u.uRigS.value = moduleRig.s; u.uRigOpen.value = moduleRig.open;
     rig.mirrorY.value = state.floorY;
     rig.main.visible = state.warm < 2;
     rig.mirror.visible = quality.mirror && (state.warm === 1 || (!state.warm && state.floorOn > 0.01));

@@ -138,35 +138,7 @@ const simplifyRing = (ring, eps) => {
     }
     grid[j * N + i] = n ? s / n : 0;
   }
-  // Les pistes suivent les courbes de niveau, arrondies au 1/20 de cellule puis calées sur le circuit.
-  const step = 14, scale = 1500 / N;
-  const snap = (v) => Math.round((Math.round((v - 0.5) * 20) / 20) * scale / step);
-  const levels = [6, 60, 130, 210, 300, 390, 480, 580, 680, 780, 880, 990, 1100, 1220, 1340, 1470, 1600];
-  const POINTS = 208;
-  const lines = [];
-  for (const c of contours().size([N, M]).thresholds(levels)(Array.from(grid))) {
-    for (const poly of c.coordinates) for (const ring of poly) {
-      let len = 0; const cum = [0];
-      for (let i = 1; i < ring.length; i++) { len += Math.hypot(ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]); cum.push(len); }
-      if (len < 15) continue;
-      const pts = [];
-      for (let k = 0, s = 0; k < POINTS; k++) {
-        const d = (len * k) / (POINTS - 1);
-        while (s < cum.length - 2 && cum[s + 1] < d) s++;
-        const u = (d - cum[s]) / Math.max(1e-6, cum[s + 1] - cum[s]);
-        const x = snap(ring[s][0] + (ring[s + 1][0] - ring[s][0]) * u);
-        const y = snap(ring[s][1] + (ring[s + 1][1] - ring[s][1]) * u);
-        if (x !== pts.at(-2) || y !== pts.at(-1)) pts.push(x, y);
-      }
-      lines.push({ len, pts });
-    }
-  }
-  lines.sort((a, b) => b.len - a.len);
-  const kept = lines.slice(0, 72);
-  console.log('courbes', lines.length, '->', kept.length);
-  out('tahiti', { step, lines: kept.map((l) => l.pts) });
-
-  // Les strates utilisent la même grille, arrondie à la dizaine de mètres.
+  // Les strates sont tirées de la grille, arrondie à la dizaine de mètres.
   const heights = Array.from(grid, (v) => Math.round(v / 10) * 10);
   const strataLevels = [5, 90, 190, 300, 420, 550, 690, 840, 1000, 1170, 1350, 1540];
   const strata = contours().size([N, M]).thresholds(strataLevels)(heights).map((c) => ({

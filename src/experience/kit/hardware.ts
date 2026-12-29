@@ -36,7 +36,9 @@ export const HAZE = /* glsl */ `
   float hazeF = 1. - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);
   float hazeL = pow(max(0., dot(normalize(-vViewPosition), uHazeDir)), 5.);
   gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor + uHaze * hazeL, hazeF);
-#endif`;
+#endif
+  // Un seul pixel invalide, étalé par le halo, suffirait à noircir toute l'image
+  gl_FragColor = clamp(gl_FragColor, 0., 200.);`;
 /** Ce qui frôle l'objectif se dissout au lieu d'être coupé net. */
 export const NEAR_FADE = /* glsl */ `
 if (vViewPosition.z < 2.2 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) > smoothstep(.5, 2.2, vViewPosition.z)) discard;`;
@@ -135,7 +137,7 @@ export function createHardware(u: HardwareUniforms) {
         vec3 lamp = mix(mix(uIce, vec3(1.), .3), uAccent * 1.5, vSurf.w);
         totalEmissiveRadiance += lamp * vSurf.z * 4. * uLed * uGlow * vAlive;
         float pick = uFocus.w * (1. - smoothstep(uFocusR * .45, uFocusR, distance(vW3, uFocus.xyz)));
-        float edgeF = pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.);
+        float edgeF = pow(max(0., 1. - abs(dot(normalize(vViewPosition), normal))), 2.);
         totalEmissiveRadiance += pick * (uAccent * (.10 + .5 * edgeF) + uIce * .12 * edgeF);
         vec3 cd = vW3 - uCarrier.xyz; totalEmissiveRadiance += uCarrier.w * exp(-dot(cd, cd) * .12) * mix(uAccent, uIce, .4) * (.12 + albedo);`)
       .replace('#include <fog_fragment>', HAZE);
@@ -175,7 +177,7 @@ export function createGlass(u: HardwareUniforms, side: typeof THREE.BackSide | t
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += mix(uIce, uAccent * 1.4, vSurf.w) * vSurf.z * 2.4 * uLed * uGlow * vAlive;')
       .replace('#include <opaque_fragment>', `
-        float fr = pow(1. - abs(dot(normal, normalize(vViewPosition))), 3.);
+        float fr = pow(max(0., 1. - abs(dot(normal, normalize(vViewPosition)))), 3.);
         float a = clamp(uBase + fr * .4, 0., .95) * (vCol.r * 2.);
         #ifdef USE_FOG
         float gf = exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);

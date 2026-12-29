@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import type { Atelier } from './atelier';
 import { state } from './director';
 import { createGlass, createHardware, createHardwareDepth, hardwareUniforms, type HardwareUniforms } from './kit/hardware';
-import { boardPrint, medalPrint, plaquePrint } from './kit/print';
+import { medalPrint, plaquePrint } from './kit/print';
 import { hydrate } from './kit/sculpt';
 import { preheat } from './preheat';
 import type { Quality } from './quality';
@@ -24,7 +24,7 @@ export function Decor({ quality, atelier }: { quality: Quality; atelier: Atelier
     const print = (id: Cue['print']) => {
       if (!id) return undefined;
       let t = rig.prints.get(id);
-      if (!t) rig.prints.set(id, (t = id === 'board' ? boardPrint(size) : id === 'medal' ? medalPrint(1024) : plaquePrint(size)));
+      if (!t) rig.prints.set(id, (t = id === 'medal' ? medalPrint(1024) : plaquePrint(size)));
       return t;
     };
     return (id: ModelId) => {
@@ -75,13 +75,13 @@ export function Decor({ quality, atelier }: { quality: Quality; atelier: Atelier
     const p = state.p;
     // Une pièce livrée est montée tout de suite si sa scène approche, sinon une seule par image
     let budget = 1;
-    for (const id of atelier.models.keys()) { const [a, b] = STAGE[id].range, near = p > a - 4 && p < b + 1; if (near || (budget > 0 && state.warm === 0)) { mount(id); if (!near) budget--; } }
+    for (const id of atelier.models.keys()) { const { range, again } = STAGE[id], near = [range, again].some((r) => r && p > r[0] - 4 && p < r[1] + 1); if (near || (budget > 0 && state.warm === 0)) { mount(id); if (!near) budget--; } }
     for (const l of rig.live.values()) {
-      const { cue } = l, on = state.warm === 1 || (!state.warm && p >= cue.range[0] && p <= cue.range[1]);
+      const { cue } = l, on = state.warm === 1 || (!state.warm && [cue.range, cue.again].some((r) => r && p >= r[0] && p <= r[1]));
       l.root.visible = on;
       if (l.mirror) l.mirror.visible = on && (state.floorOn > 0.01 || state.warm === 1);
       if (!on) continue;
-      const k = cue.live ? cue.live() : ramp(cue.k, p), o = cue.open ? ramp(cue.open, p) : 0;
+      const k = cue.live?.(p) ?? ramp(cue.k, p), o = cue.open ? ramp(cue.open, p) : 0;
       for (const u of l.uniforms) { u.uK.value = k; u.uOpen.value = o; u.uGlow.value = cue.glow ? ramp(cue.glow, p) : 1; }
       cue.move?.(l.root, p, clock.elapsedTime);
       if (l.mirror && cue.move) { l.mirror.position.set(l.root.position.x, 2 * cue.mirror! - l.root.position.y, l.root.position.z); l.mirror.rotation.set(-l.root.rotation.x, l.root.rotation.y, -l.root.rotation.z); }

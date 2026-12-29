@@ -3,9 +3,8 @@ import * as THREE from 'three';
 import paris from '../data/paris.json';
 import strata from '../data/strata.json';
 import { REQUEST_PATH } from '../director';
-import { ISLAND_SCALE, stratumY } from '../island';
+import { coast, ISLAND_SCALE, PAPEETE, ringsOf, stratumY, toHome } from '../island';
 import { GATES, gateZ, LAB, LANES, NOTES, SERVERS, SESSIONS, SLOT, TOOLS, ZONES } from '../plan';
-import { SFP } from '../sets/computer';
 import { TUNNEL } from '../sets/cloud';
 import { AWARD_Y, LOGO_Y } from '../swarm/formations';
 import { rng } from '../swarm/random';
@@ -14,13 +13,24 @@ import { arc, curve, trace, v, type Line } from './ribbon';
 
 const TAU = Math.PI * 2;
 
-/** Les fibres sortent des ports de la carte (position finale du module) et rejoignent chaque lettre. */
-export function fibreLines(): Line[] {
-  const r = rng(3), out: Line[] = [];
-  for (let i = 0; i < 44; i++) {
-    const [px, py, pz] = SFP[i % 4], a: V3 = [0.5 + px * 1.5 + (r() - 0.5) * 0.5, -4.6 + py * 1.5 + (r() - 0.5) * 0.3, 4 + pz * 1.5 - 2.6];
-    const x = -21 + (42 * i) / 43, y = LOGO_Y + (r() - 0.5) * 7;
-    out.push({ pts: curve([v(a), v([a[0], a[1], a[2] - 6]), v([a[0] * 0.8 + x * 0.12, -4.4 + r() * 1.6, -22]), v([x * 0.72, y * 0.4 - 1.4, -44]), v([x, y, W.epitech[2] - 1.6])], 60), w: 0.03, hue: r(), delay: r() * 0.35 });
+/** L'île à l'ouverture : ses courbes de niveau, et le récif qui l'entoure. */
+export function homeLines(): Line[] {
+  const out: Line[] = [], n = strata.strata.length, up = (r: { x: number; z: number }[], y: number) => r.map((p) => v(toHome(p.x, y, p.z)));
+  for (let k = 0; k < n - 1; k++) for (const poly of ringsOf(k)) for (const ring of poly) {
+    const loop = [...ring, ring[0]].map(([x, z]) => ({ x, z }));
+    out.push({ pts: up(loop, stratumY(k + 1) + 0.03), w: k ? 0.02 : 0.045, hue: Math.min(1, 0.15 + k / n), delay: 0.2 + (k / n) * 0.6 });
+  }
+  // Le récif : un trait interrompu par ses passes
+  const c = coast(0.5), reef = c.map((p, i) => ({ x: p.x + p.nx * (1.5 + Math.sin(i * 0.23) * 0.3), z: p.z + p.nz * (1.5 + Math.sin(i * 0.23) * 0.3) }));
+  for (let i = 0; i < reef.length - 12; i += 17) out.push({ pts: up(reef.slice(i, i + 14), 0.02), w: 0.028, hue: 0.1, delay: 0.1 + (i / reef.length) * 0.4 });
+  return out;
+}
+/** De Papeete à l'école : les lignes s'élèvent de la ville et rejoignent chacune une lettre. */
+export function voyageLines(): Line[] {
+  const r = rng(3), out: Line[] = [], near = coast(0.3).filter((p) => Math.hypot(p.x - PAPEETE.x, p.z - PAPEETE.z) < 4);
+  for (let i = 0; i < 40; i++) {
+    const s = near[Math.floor(r() * near.length)], a = toHome(s.x - s.nx * 0.6, stratumY(1), s.z - s.nz * 0.6), x = -21 + (42 * i) / 39, y = LOGO_Y + (r() - 0.5) * 7;
+    out.push({ pts: curve([v(a), v([a[0] + (r() - 0.5), a[1] + 3 + r() * 2.4, a[2] - 4]), v([a[0] * 0.6 + x * 0.14, -2.6 + r() * 2.4, -20]), v([x * 0.72, y * 0.4 - 1.4, -44]), v([x, y, W.epitech[2] - 1.6])], 64), w: 0.03, hue: r(), delay: r() * 0.35 });
   }
   return out;
 }

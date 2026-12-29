@@ -1,13 +1,11 @@
-/** Impressions : circuit, gravures et étiquettes, dessinés à la volée. R = piste sous vernis, G = métal nu, B = sérigraphie. */
+/** Gravures des plaques et de la médaille, dessinées à la volée. */
 import * as THREE from 'three';
-import tahiti from '../data/tahiti.json';
 import letters from '../data/letters.json';
 import { certifications } from '../../content/portfolio';
 import { PLAQUE } from '../plan';
-import { BOARD, CPU } from '../sets/computer';
 import { rng } from '../swarm/random';
 
-const FONT = "'Geist Variable', system-ui, sans-serif", MONO = "'IBM Plex Mono', monospace";
+const FONT = "'Geist Variable', system-ui, sans-serif";
 function sheet(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d')!; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
@@ -15,56 +13,7 @@ function sheet(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void
   const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.flipY = false;
   return t;
 }
-const R = '#f00', G = '#0f0', B = '#00f';
-
-/**
- * Le circuit de la carte. Ses pistes suivent les courbes de niveau de Tahiti : la carte mère
- * de l'ouverture porte déjà l'île d'où tout part.
- */
-export function boardPrint(size: number) {
-  return sheet(size, size, (g) => {
-    const s = size / 2048, r = rng(7); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = R; g.lineWidth = 3.4;
-    const ox = 330, oy = 560;
-    for (const pts of tahiti.lines) {
-      g.beginPath();
-      g.moveTo(ox + pts[0] * tahiti.step, oy + pts[1] * tahiti.step);
-      for (let i = 2; i < pts.length; i += 2) g.lineTo(ox + pts[i] * tahiti.step, oy + pts[i + 1] * tahiti.step);
-      g.stroke();
-    }
-    // Bus parallèles, coudes à 45°
-    for (let b = 0; b < 26; b++) {
-      const n = 4 + Math.floor(r() * 9), p = 11, vert = r() < 0.5;
-      const a = 60 + r() * 1900, u0 = r() * 900, u1 = u0 + 300 + r() * 900, d = (r() - 0.5) * 460, m = u0 + (u1 - u0) * (0.2 + r() * 0.5);
-      for (let i = 0; i < n; i++) {
-        const o = i * p, e = m + (d > 0 ? -o : o), pts = [[u0, a + o], [e, a + o], [e + Math.abs(d), a + o + d], [u1 + Math.abs(d), a + o + d]];
-        g.strokeStyle = R; g.beginPath();
-        pts.forEach(([x, y], j) => { const [X, Y] = vert ? [y, x] : [x, y]; if (j) g.lineTo(X, Y); else g.moveTo(X, Y); });
-        g.stroke();
-        const [ex, ey] = pts[3]; g.fillStyle = G; g.beginPath(); g.arc(vert ? ey : ex, vert ? ex : ey, 5, 0, 7); g.fill();
-      }
-    }
-    for (let i = 0; i < 900; i++) { g.fillStyle = G; g.beginPath(); g.arc(r() * 2048, r() * 2048, 2.6 + r() * 2.4, 0, 7); g.fill(); }
-    for (let i = 0; i < 240; i++) {
-      const x = r() * 2000, y = r() * 2000, w = 12 + r() * 22; g.fillStyle = G;
-      if (r() < 0.5) { g.fillRect(x, y, w * 0.5, w); g.fillRect(x + w, y, w * 0.5, w); } else { g.fillRect(x, y, w, w * 0.5); g.fillRect(x, y + w, w, w * 0.5); }
-      if (r() < 0.4) { g.strokeStyle = B; g.lineWidth = 2; g.strokeRect(x - 7, y - 7, w * 2 + 12, w * 2 + 12); }
-    }
-    g.fillStyle = B; g.font = `500 30px ${MONO}`;
-    ['TD-2026', 'TAHITI 17°39′S 149°25′O', 'PARIS 48°48′N 2°21′E', 'IDENTITY', 'NETWORK', 'STORAGE', 'COMPUTE'].forEach((t, i) => g.fillText(t, 90 + (i % 2) * 1180, 90 + i * 290));
-    // Capot du processeur : gravé à sa propre place, sur un fond vierge
-    const w = (2.6 / BOARD.w) * 2048, h = (2.6 / BOARD.d) * 2048, x = (CPU[0] / BOARD.w + 0.5) * 2048 - w / 2, y = (CPU[2] / BOARD.d + 0.5) * 2048 - h / 2;
-    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(x - 6, y - 6, w + 12, h + 12);
-    g.save(); g.translate(x, y); g.scale(w / 512, h / 512); engraving(g); g.restore();
-  });
-}
-function engraving(g: CanvasRenderingContext2D) {
-  g.fillStyle = R; g.strokeStyle = R; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.font = `700 236px ${FONT}`; g.letterSpacing = '-14px'; g.fillText('TD', 250, 318);
-  g.letterSpacing = '0px'; g.font = `400 25px ${MONO}`; g.fillText('TAHITI', 118, 452); g.fillText('PARIS', 402, 452);
-  g.lineWidth = 3; g.beginPath(); g.moveTo(182, 444); g.lineTo(344, 444); g.stroke();
-  g.lineWidth = 2; for (const [x, y] of [[40, 40], [472, 40], [40, 472], [472, 472]]) { g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke(); }
-}
+const R = '#f00';
 
 /** Les cinq plaques, côte à côte dans une seule image : une colonne chacune, à la même échelle que la pièce. */
 export function plaquePrint(size: number) {

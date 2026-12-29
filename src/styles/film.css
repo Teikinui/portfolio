@@ -53,7 +53,7 @@
 .hero__more { display: grid; gap: 8px; line-height: 1.45; color: var(--dim); }
 .hero__more .status { color: var(--ink); }
 [data-beat='hero'] .actions { margin-top: clamp(20px, 4svh, 40px); }
-/* Entrée : le nom se lève derrière son cache pendant que la machine s'assemble. */
+/* Entrée : le nom se lève derrière son cache pendant que l'île monte de la mer. */
 .film .name > span { overflow-y: clip; overflow-clip-margin: 0.04em; }
 .film .name > span > span { display: block; animation: rise 1.25s var(--ease) both; }
 .film .name__b > span { animation-delay: 0.12s; }

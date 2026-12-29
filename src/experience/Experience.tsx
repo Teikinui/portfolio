@@ -11,7 +11,7 @@ import { openAtelier } from './atelier';
 import { Atmosphere } from './Atmosphere';
 import { Decor } from './Decor';
 import { landing } from './chapters';
-import { cameraAt, pose, poseRig, state } from './director';
+import { cameraAt, pose, state } from './director';
 import { Fibers } from './fibers/Fibers';
 import { Finish, Lens } from './Finish';
 import { detectTier, pixelRatio, TIERS, type Quality } from './quality';
@@ -40,7 +40,6 @@ function CameraRig() {
   useFrame(({ camera, size, clock }, dt) => {
     const cam = camera as THREE.PerspectiveCamera, aspect = size.width / size.height, portrait = aspect < 0.9;
     state.portrait = portrait;
-    poseRig(state.p, portrait);
     cameraAt(state.p, pose, portrait);
     const m = pointer.current, ease = 1 - Math.exp(-dt * 2.6);
     m.x += (m.tx - m.x) * ease; m.y += (m.ty - m.y) * ease;

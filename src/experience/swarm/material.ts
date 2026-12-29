@@ -16,15 +16,13 @@ export function swarmUniforms(texture: THREE.DataTexture, rows: number) {
     uVia: { value: new THREE.Vector4() },
     uShrink: { value: 0.4 },
     uIntro: { value: 0 },
-    /** repère mobile de l'objet qui porte la première formation */
-    uRig: { value: new THREE.Matrix4() }, uRigQ: { value: new THREE.Vector4(0, 0, 0, 1) }, uRigS: { value: 1 }, uRigOpen: { value: 0 },
   };
 }
 
 const COMMON = /* glsl */ `
 uniform highp sampler2D uData;
-uniform float uRows, uFrom, uTo, uMix, uStagger, uArc, uShrink, uTime, uIntro, uRigS, uRigOpen, uFocusR;
-uniform vec4 uVia, uRigQ, uFocus; uniform mat4 uRig;
+uniform float uRows, uFrom, uTo, uMix, uStagger, uArc, uShrink, uTime, uIntro, uFocusR;
+uniform vec4 uVia, uFocus;
 #ifdef SWARM_MIRROR
 uniform float uMirrorY;
 #endif
@@ -37,14 +35,9 @@ vec4 swarmTexel(float form, int k){
 }
 vec3 qrot(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 vec4 qmul(vec4 a, vec4 b){ return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
-void rig(float form, inout vec4 p, inout vec4 s, inout vec4 q, float lift){
-  if (form > .5) return;
-  p.xyz = (uRig * vec4(p.xyz + vec3(0., lift * uRigOpen, 0.), 1.)).xyz; s.xyz *= uRigS; q = qmul(uRigQ, q);
-}
 void swarm(out vec3 P, out vec3 N, vec3 n0){
   vec4 a0 = swarmTexel(uFrom,0), a1 = swarmTexel(uFrom,1), a2 = swarmTexel(uFrom,2), a3 = swarmTexel(uFrom,3);
   vec4 b0 = swarmTexel(uTo,0), b1 = swarmTexel(uTo,1), b2 = swarmTexel(uTo,2), b3 = swarmTexel(uTo,3);
-  rig(uFrom, a0, a1, a2, a3.w); rig(uTo, b0, b1, b2, b3.w);
   float id = float(gl_InstanceID), s = h11(id + 1.7);
   float t = clamp(uMix * (1. + uStagger) - b0.w * uStagger, 0., 1.);
   float e = t * t * t * (t * (t * 6. - 15.) + 10.);
@@ -60,10 +53,10 @@ void swarm(out vec3 P, out vec3 N, vec3 n0){
   vec3 scale = mix(a1.xyz, b1.xyz, e) * (1. - uShrink * air);
   vec4 q2 = dot(a2, b2) < 0. ? -b2 : b2;
   vec4 q = normalize(mix(a2, q2, e));
-  // Ouverture : les composants descendent se poser sur la carte.
+  // Ouverture : les maisons montent avec la plaine, puis s'allument.
   if (uIntro < 1.) {
     float k = clamp(uIntro * 2.1 - a0.w * 1.1, 0., 1.); k = 1. - pow(1. - k, 4.);
-    pos += qrot(uRigQ, vec3(0., 3.5 + s * 5., 0.)) * (1. - k);
+    pos.y -= (1. - k) * 1.2;
     scale *= smoothstep(0., .3, k);
   }
   vec3 half_ = scale * .5;
@@ -132,7 +125,7 @@ export function createSwarmMaterial(uniforms: SwarmUniforms, mirrorY?: { value: 
         float dot1 = 1. - smoothstep(r, r + px * 1.4, max(q.x * 1.4, q.y));
         float vis = 1. - smoothstep(.02, .07, px);
         totalEmissiveRadiance += on * uLed * (vis * mix(uIce, uAccent, step(.6, vSeed)) * dot1 * 2.4 + (1. - vis) * uIce * .03 * vMat.y);
-        float edgeF = pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.);
+        float edgeF = pow(max(0., 1. - abs(dot(normalize(vViewPosition), normal))), 2.);
         totalEmissiveRadiance += vNear * (uAccent * (.10 + .5 * edgeF) + uIce * .12 * edgeF);
         vec3 cd = vW3 - uCarrier.xyz; totalEmissiveRadiance += uCarrier.w * exp(-dot(cd, cd) * .12) * mix(uAccent, uIce, .4) * (.12 + albedo);`)
       .replace('#include <fog_fragment>', HAZE);

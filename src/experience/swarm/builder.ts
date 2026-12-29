@@ -17,12 +17,10 @@ export type Block = {
   delay: number;
   /** ne jamais découper ni supprimer */
   keep: boolean;
-  /** étage de la vue éclatée (formation attachée à un objet mobile) */
-  lift: number;
   /** famille : une pièce d'une famille devient une pièce de la même famille dans la formation suivante */
   tag: number;
 };
-export type Opts = Partial<Pick<Block, 'tone' | 'emis' | 'blue' | 'rough' | 'delay' | 'keep' | 'q' | 'lift' | 'tag'>>;
+export type Opts = Partial<Pick<Block, 'tone' | 'emis' | 'blue' | 'rough' | 'delay' | 'keep' | 'q' | 'tag'>>;
 
 export const IDENTITY: Quat = [0, 0, 0, 1];
 
@@ -70,7 +68,7 @@ export class Builder {
     this.blocks.push({
       p: [x, y, z], s: [sx, sy, sz], q: o.q ?? IDENTITY,
       tone: o.tone ?? 0.3, emis: o.emis ?? 0, blue: o.blue ?? 0, rough: o.rough ?? 0.34,
-      delay: o.delay ?? -1, keep: o.keep ?? false, lift: o.lift ?? 0, tag: o.tag ?? 0,
+      delay: o.delay ?? -1, keep: o.keep ?? false, tag: o.tag ?? 0,
     });
     return this;
   }
@@ -171,7 +169,7 @@ export function fit(b: Builder, count: number, mode: 'split' | 'hide'): Block[] 
   const result = list.slice();
   for (let i = base; i < count; i++) {
     const host = list[Math.floor(b.rand() * base)], p = b.sources.length ? b.sources[i % b.sources.length] : host.p;
-    result.push({ ...host, p: [...p] as V3, s: [0, 0, 0], emis: 0, keep: false, tag: 0, lift: 0 });
+    result.push({ ...host, p: [...p] as V3, s: [0, 0, 0], emis: 0, keep: false, tag: 0 });
   }
   return result;
 }

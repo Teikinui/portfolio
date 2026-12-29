@@ -4,8 +4,9 @@ export type V3 = [number, number, number];
 export const FLOOR = { hall: -7, dc: -34, figure: -38, line: -38, lab: -26 };
 
 export const W = {
-  module: [0, 0, 0] as V3,
   epitech: [0, 0, -64] as V3,
+  /** Tahiti à l'ouverture, au ras de la mer : la même île reviendra plus tard, plus grande, sous un autre angle */
+  home: { at: [9, -7, 14] as V3, s: 0.64, r: -0.55 },
   stage: [0, -7, -98] as V3,
   cloud: [0, 8, -168] as V3,
   hall: { x: 0, y: FLOOR.dc, z0: -150, z1: -206 },

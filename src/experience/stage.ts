@@ -1,7 +1,7 @@
 /** Mise en place : où se trouve chaque objet, quand il s'assemble, comment il bouge. */
 import type * as THREE from 'three';
 import { at } from './chapters';
-import { rig, state } from './director';
+import { state } from './director';
 import type { Keys } from './ramp';
 import { ramp } from './ramp';
 import { LAB_ORIGIN } from './sets/homelab';
@@ -13,16 +13,19 @@ import { ZONES } from './plan';
 export type Cue = {
   at: V3;
   range: [number, number];
+  /** seconde apparition du même objet */
+  again?: [number, number];
   /** assemblage, 0 → 1 */
   k: Keys;
-  live?: () => number;
+  /** assemblage piloté autrement ; null : suivre `k` */
+  live?: (p: number) => number | null;
   /** second mouvement : ouverture, extraction */
   open?: Keys;
   glow?: Keys;
   /** hauteur du plan de réflexion */
   mirror?: number;
   shadow?: boolean;
-  print?: 'board' | 'medal' | 'plaques';
+  print?: 'medal' | 'plaques';
   /** montée en vague d'une rangée : z de départ, z d'arrivée, étalement */
   wave?: V3;
   tilt?: V3;
@@ -36,7 +39,13 @@ const spin = (i: number) => (root: THREE.Group, p: number, t: number) => { const
 const drawer: Keys = [[at('systems', 0.34), 0], [at('systems', 0.66), 1], [at('systems', 1.08), 1], [at('security', -0.62), 0]];
 
 export const STAGE: Record<ModelId, Cue> = {
-  module: { at: [0, 0, 0], range: [0, at('school', 0.02)], k: span(0, 1), live: () => (state.warm ? 1 : state.intro), print: 'board', move: (r) => { r.position.copy(rig.pos); r.quaternion.copy(rig.q); r.scale.setScalar(rig.s); }, open: [[0, 0], [at('hero', 0.5), 0], [at('school', -0.7), 1], [at('school', -0.52), 0.55]] },
+  // La même île sert deux fois : l'ouverture, puis le parcours
+  island: {
+    at: W.island, range: [0, at('school', 0.02)], again: [at('certifications', 1), at('csc', 0)],
+    k: span(at('bts', -0.9), at('bts', 0.16)), live: (p) => (p > at('school', 1) ? null : state.warm ? 1 : state.intro),
+    open: [[at('bts', 0.94), 0], [at('edt', 0), 1]],
+    move: (r, p) => { const home = p <= at('school', 1), { at: o, s, r: a } = W.home; r.position.set(...(home ? o : W.island)); r.scale.setScalar(home ? s : 1); r.rotation.y = home ? a : 0; },
+  },
   logo: { at: [W.epitech[0], LOGO_Y, W.epitech[2]], range: [at('school', -0.7), at('award', -0.12)], k: span(at('school', -0.46), at('school', 0.2)), mirror: FLOOR.hall },
   hall: { at: [0, FLOOR.hall, W.epitech[2]], range: [at('school', -0.75), at('award', -0.1)], k: span(at('school', -0.7), at('school', -0.02)), mirror: FLOOR.hall, shadow: false },
   medal: { at: [W.stage[0], W.stage[1] + AWARD_Y, W.stage[2]], range: [at('award', -0.6), at('cloud', -0.3)], k: span(at('award', -0.5), at('award', 0.06)), mirror: FLOOR.hall, print: 'medal', move: (r, p) => { r.rotation.y = 0.3 - ramp([[at('award', -0.1), 0], [at('award', 1.2), 0.62]], p); } },
@@ -58,13 +67,12 @@ export const STAGE: Record<ModelId, Cue> = {
   chassis: { at: W.ansible, range: [at('homelab', 0.92), at('jobboard', -0.3)], k: span(at('ansible', -0.85), at('ansible', -0.02)), tilt: [0.5, -0.32, 0] },
   playbook: { at: [W.ansible[0], W.ansible[1], W.ansible[2] - 9], range: [at('homelab', 0.92), at('jobboard', -0.3)], k: span(at('ansible', -0.6), at('ansible', 0)) },
   plaques: { at: W.wall, range: [at('certifications', -0.8), at('bts', -0.2)], k: span(at('certifications', -0.7), at('certifications', 0.12)), print: 'plaques' },
-  island: { at: W.island, range: [at('certifications', 1), at('csc', 0)], k: span(at('bts', -0.9), at('bts', 0.16)), open: [[at('bts', 0.94), 0], [at('edt', 0), 1]] },
   components: { at: [W.board.x0, W.board.y, W.board.z], range: [at('bts', 0.6), at('paris', 0.1)], k: [[at('edt', -0.7), 0], [at('edt', 0.04), 0.5], [at('csc', 0.04), 0.76], [at('gouv', 0.04), 1]] },
   city: { at: W.paris, range: [at('gouv', 0.8), 100], k: span(at('paris', -0.9), at('paris', 0.12)) },
   blocks: { at: W.paris, range: [at('gouv', 0.8), 100], k: span(at('paris', -0.8), at('paris', 0.1)) },
 };
 /** Ordre de fabrication : ce que le visiteur verra d'abord sort de l'atelier en premier. */
 export const orderFrom = (p: number) => (Object.keys(STAGE) as ModelId[]).sort((a, b) => {
-  const d = ({ range: [x, y] }: Cue) => (p >= x && p <= y ? -1 : p < x ? x - p : 200 + p - y);
+  const far = ([x, y]: [number, number]) => (p >= x && p <= y ? -1 : p < x ? x - p : 200 + p - y), d = (c: Cue) => Math.min(far(c.range), c.again ? far(c.again) : Infinity);
   return d(STAGE[a]) - d(STAGE[b]);
 });

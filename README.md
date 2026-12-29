@@ -40,7 +40,7 @@ Ces fichiers sont publics : vérifier qu'ils ne contiennent ni téléphone ni ad
 | Durée de chaque texte et de chaque transition, en hauteurs d'écran | `CUT` dans `src/experience/chapters.ts` |
 | Trajet de caméra, lumière, couleurs, ordre des transformations | `src/experience/director.ts` |
 | Quand et où chaque décor s'assemble | `src/experience/stage.ts` |
-| Forme des décors (carte mère, serveurs, NAS, médaille...) | `src/experience/sets/` |
+| Forme des décors (île, serveurs, NAS, médaille...) | `src/experience/sets/` |
 | Métaux, verres, gravures | `src/experience/kit/` |
 | Formations de la matière | `src/experience/swarm/formations.ts` |
 | Fibres lumineuses | `src/experience/fibers/layouts.ts` |

@@ -4,7 +4,7 @@ Ce fichier décrit ce qui est construit (V2). Il sert de référence pour toute 
 
 ## Idée
 
-« De Tahiti à Paris, des infrastructures locales au Cloud. » On entre dans une machine et on n'en ressort plus : carte mère, école, nuage, centre de données, porte Zero Trust, 3 000 personnes, ligne d'automatisation, agent IA, Home Lab, projets, relief de Tahiti qui devient circuit, Paris. Deux matières se répondent :
+« De Tahiti à Paris, des infrastructures locales au Cloud. » On part de Tahiti, la nuit : les lumières de la côte, puis des lignes qui s'élèvent de Papeete et mènent à l'école, nuage, centre de données, porte Zero Trust, 3 000 personnes, ligne d'automatisation, agent IA, Home Lab, projets, relief de Tahiti qui devient circuit, Paris. Deux matières se répondent :
 
 - **les décors**, objets usinés qui s'assemblent pièce par pièce à l'arrivée de la caméra ;
 - **la matière**, 3 060 pièces qui ne disparaissent jamais et relient un décor au suivant. À la fin, elle ne s'aligne en **TD** que depuis le point de vue final.

@@ -5,7 +5,7 @@
 import epitechLogo from '../data/epitech.json';
 import users from '../data/users.json';
 import { CONTAINERS, GANTRY_X, GATES, gateZ, LAB, LANES, NOTES, SERVERS, SERVER_SCALE, SERVICES, SESSIONS, SLOT, SLOTS, TOOLS, ZONES } from '../plan';
-import { CPU, DIMM_X, SFP, SINKS } from '../sets/computer';
+import { coast, onLand, PAPEETE, stratumY, toHome } from '../island';
 import { FINAL, FLOOR, W, type V3 } from '../world';
 import { Builder, euler, fit, match, multiply, type Block, type Opts, type Quat } from './builder';
 
@@ -14,7 +14,7 @@ const TAU = Math.PI * 2;
 const TAG = { brace: 1, letter: 2, module: 3, note: 4 };
 type Ctx = { density: number; count: number; prev: Block[] };
 export type FormationId =
-  | 'module' | 'epitech' | 'stage' | 'cloud' | 'hall' | 'gates' | 'figure' | 'line0' | 'line1' | 'line2'
+  | 'shore' | 'epitech' | 'stage' | 'cloud' | 'hall' | 'gates' | 'figure' | 'line0' | 'line1' | 'line2'
   | 'agent' | 'lab' | 'blank' | 'configured' | 'jobboard' | 'memory' | 'wall' | 'journey' | 'finalWide' | 'finalTall';
 
 /** Un quartier de composants sur une dalle. */
@@ -26,27 +26,22 @@ function district(b: Builder, cx: number, y: number, cz: number, w: number, d: n
   }
 }
 
-// ───────────────────────── 01 Le module : ailettes et composants de la carte, en repère local
-function module({ density }: Ctx) {
-  const b = new Builder(11, density);
-  for (const k of SINKS) {
-    const long = k.d > k.w, L = long ? k.d : k.w, n = 26;
-    for (let i = 0; i < n; i++) { const o = -L / 2 + 0.2 + ((L - 0.4) * i) / (n - 1); b.box(k.x + (long ? 0 : o), 0.78, k.z + (long ? o : 0), long ? k.w * 0.94 : 0.055, 1.04, long ? 0.055 : k.d * 0.94, { tone: 0.62, rough: 0.28, delay: 0.55 + (i / n) * 0.25, lift: 0.8, keep: true }); }
-  }
-  // Composants montés en surface, en rangées serrées autour des puces
-  const row = (x: number, z: number, n: number, step: number, alongX: boolean, big = 1) => {
-    for (let i = 0; i < n; i++) {
-      const s = 0.1 * big, px = x + (alongX ? i * step : 0), pz = z + (alongX ? 0 : i * step);
-      b.box(px, 0.04 * big + 0.01, pz, alongX ? s : s * 2, 0.09 * big, alongX ? s * 2 : s, { tone: b.pick([0.16, 0.5, 0.62]), rough: 0.34, delay: 0.3 + b.rand() * 0.4 });
+// ───────────────────────── 01 Tahiti, la nuit : les maisons de la côte, plus serrées autour de Papeete
+function shore({ density }: Ctx) {
+  const b = new Builder(11, density), q = euler(0, W.home.r, 0), k = W.home.s, ground = stratumY(1);
+  for (const c of coast(0.16 / density)) {
+    const far = Math.hypot(c.x - PAPEETE.x, c.z - PAPEETE.z), town = Math.exp(-((far / 5.5) ** 2));
+    for (let i = 0; i < 1 + Math.round(town * 4); i++) {
+      if (b.rand() > 0.34 + town * 0.6) continue;
+      // Toujours sur la plaine côtière, jamais dans la mer ni dans la montagne
+      const inset = 0.25 + b.rand() * (0.7 + town * 2.2), x = c.x - c.nx * inset, z = c.z - c.nz * inset;
+      if (!onLand(0, x, z) || onLand(1, x, z)) continue;
+      const h = 0.12 + b.rand() * (0.12 + town * 0.7), w = 0.17 + b.rand() * 0.16, lit = b.rand() < 0.62 + town * 0.2;
+      b.box(...toHome(x, ground + h / 2, z), w * k, h * k, w * k, { q, tone: lit ? 0.8 : 0.3, rough: 0.4, emis: lit ? b.r(1.6, 2.8) : 0, delay: Math.min(1, 0.3 + far * 0.018 + b.rand() * 0.2), keep: true });
     }
-  };
-  for (let i = 0; i < 9; i++) { row(CPU[0] + 2.75 + i * 0.0, -1.6 + i * 0.52, 5, 0.2, true); row(-1.0 + i * 0.4, 3.3, 3, 0.24, false); }
-  for (const x of DIMM_X) row(x + 0.36, -2.9, 28, 0.22, false, 0.8);
-  for (let i = 0; i < b.n(60); i++) row(b.r(-8, 7.6), b.r(-4.6, 5.4), 3 + Math.floor(b.rand() * 7), b.r(0.18, 0.26), b.rand() < 0.5, b.r(0.7, 1.3));
-  for (let i = 0; i < 48; i++) b.box(-6.9 + (i % 24) * 0.3, 0.05, 3.55 + Math.floor(i / 24) * 0.9, 0.1, 0.08, 0.1, { tone: 0.7, rough: 0.2, delay: 0.4 });
-  for (let i = 0; i < 14; i++) b.box(b.r(-7.6, 7.4), 0.08, b.r(-4.2, 5.2), 0.1, 0.08, 0.1, { tone: 0.8, emis: 1.9, delay: 0.95 });
-  // Le reste de la matière attend dans les ports réseau
-  b.sources = SFP.map(([x, y, z]) => [x, y, z - 1.4] as V3);
+  }
+  // Le reste de la matière attend sous la ville
+  b.sources = [toHome(PAPEETE.x, -0.6, PAPEETE.z)];
   return b;
 }
 
@@ -381,7 +376,7 @@ function final(tall: boolean) {
 }
 
 const RECIPES: { id: FormationId; build: (c: Ctx) => Builder; mode?: 'split' | 'hide'; aligned?: boolean; after?: FormationId }[] = [
-  { id: 'module', build: module },
+  { id: 'shore', build: shore },
   { id: 'epitech', build: epitech },
   { id: 'stage', build: stage },
   { id: 'cloud', build: cloud },
@@ -430,7 +425,7 @@ export function packFormations(formations: Block[][]) {
   const data = new Float32Array(width * height * 4);
   formations.forEach((list, f) => list.forEach((b, i) => {
     const o = ((f * rows + Math.floor(i / TEX_COLS)) * width + (i % TEX_COLS) * 4) * 4;
-    data.set([b.p[0], b.p[1], b.p[2], b.delay, b.s[0], b.s[1], b.s[2], b.emis, b.q[0], b.q[1], b.q[2], b.q[3], b.tone, b.blue, b.rough, b.lift], o);
+    data.set([b.p[0], b.p[1], b.p[2], b.delay, b.s[0], b.s[1], b.s[2], b.emis, b.q[0], b.q[1], b.q[2], b.q[3], b.tone, b.blue, b.rough, 0], o);
   }));
   return { data, width, height, rows };
 }
