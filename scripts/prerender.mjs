@@ -20,7 +20,7 @@ const person = {
   sameAs: [contact.linkedin, contact.github],
   ...(site && { url: site }),
 };
-const chunks = readdirSync('dist/assets').filter((f) => /^(Experience|engine|director)-.*\.js$/.test(f)).map((f) => `./assets/${f}`);
+const chunks = readdirSync('dist/assets').filter((f) => /^(Experience|engine|director|atelier\.worker)-.*\.js$/.test(f)).map((f) => `./assets/${f}`);
 const head = [
   `<meta property="og:type" content="profile" />`,
   `<meta property="og:locale" content="fr_FR" />`,
@@ -29,7 +29,8 @@ const head = [
   `<meta name="twitter:card" content="summary_large_image" />`,
   ...(site ? [`<link rel="canonical" href="${esc(site)}/" />`, `<meta property="og:url" content="${esc(site)}/" />`, `<meta property="og:image" content="${esc(site)}/og.jpg" />`] : []),
   // La scène ne se précharge que si le film va démarrer : la version texte ne télécharge pas la 3D.
-  `<script>addEventListener('DOMContentLoaded',function(){if(document.documentElement.classList.contains('film'))${JSON.stringify(chunks)}.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.append(l)})})</script>`,
+  // Préchargement immédiat (dans le head, pas d'attente de DOMContentLoaded) : la détection film est dupliquée pour partir au plus tôt.
+  `<script>(function(){try{var m=new URLSearchParams(location.search).get('mode');try{m=m||localStorage.getItem('td-mode')}catch(e){}var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,gl=false;try{gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}if(gl&&m!=='texte'&&(!calm||m==='film'))${JSON.stringify(chunks)}.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.append(l)})}catch(e){}})()</script>`,
   `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`,
 ].join('\n    ');
 
