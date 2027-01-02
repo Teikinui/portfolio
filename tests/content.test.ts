@@ -59,6 +59,9 @@ describe('contenu', () => {
   it('une étude de cas ouverte reçoit la molette et le clic, même dans un temps du film où le pointeur est coupé', () => {
     expect(readFileSync('src/styles/film.css', 'utf8')).toMatch(/\.film \.study\[open\] \{[^}]*pointer-events: auto/);
   });
+  it('l’en-tête collant de la version texte ne laisse pas passer les clics vers les liens cachés dessous', () => {
+    expect(readFileSync('src/styles/document.css', 'utf8')).toMatch(/html:not\(\.film\) \.top \{[^}]*pointer-events: auto/);
+  });
   it('chaque moment du film a une ancre unique dans la page', () => {
     const ids = new Set([...BEAT_IDS, ...CHAPTERS.map((c) => c.id)]);
     for (const id of ids) expect(html.match(new RegExp(` id="${id}"`, 'g')), id).toHaveLength(1);

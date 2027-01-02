@@ -38,7 +38,7 @@ export async function goTo(p: number, immediate = false) {
   const shot = await freeze(), scene = shot?.parentElement, main = document.querySelector('main');
   const lead = Math.min(2.4, Math.abs(d) * 0.3) * Math.sign(d);
   main?.setAttribute('data-cut', '');
-  if (shot && scene) { shot.style.visibility = 'visible'; travelling = gsap.fromTo(shot, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.05, duration: 0.8, ease: 'power2.inOut', onComplete: () => { shot.style.visibility = 'hidden'; }, onInterrupt: () => { shot.style.visibility = 'hidden'; } }); }
+  if (shot && scene) { shot.style.visibility = 'visible'; travelling = gsap.fromTo(shot, { opacity: 1, scale: 1 }, { opacity: 0, scale: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1.05, duration: 0.8, ease: 'power2.inOut', onComplete: () => { shot.style.visibility = 'hidden'; }, onInterrupt: () => { shot.style.visibility = 'hidden'; } }); }
   cutTo(p - lead);
   lenis?.scrollTo(to, { force: true, duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3) });
   setTimeout(() => main?.removeAttribute('data-cut'), 260);

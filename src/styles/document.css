@@ -1,7 +1,7 @@
 /* Le document : même contenu, sans mouvement. Images fixes extraites de la scène. */
 html:not(.film) { scroll-behavior: auto; scroll-padding-top: 88px; }
 html:not(.film) .rail { display: none; }
-html:not(.film) .top { position: sticky; padding-block: 10px; background: var(--paper); }
+html:not(.film) .top { position: sticky; padding-block: 10px; background: var(--paper); pointer-events: auto; }
 html:not(.film) main { max-width: 1180px; margin: 0 auto; padding: 0 var(--mx) 96px; }
 html:not(.film) section { padding-top: clamp(64px, 9vw, 130px); }
 html:not(.film) section::before { content: ''; display: block; aspect-ratio: 21 / 9; margin-bottom: 40px; background: var(--graphite) center / cover no-repeat; }
