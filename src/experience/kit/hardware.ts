@@ -11,6 +11,8 @@ export const LOOK = {
   uFocus: { value: new THREE.Vector4(0, 0, 0, 0) },
   uFocusR: { value: 6 },
   uCarrier: { value: new THREE.Vector4(0, 0, 0, 0) },
+  /** onde de lumière au sol : centre (x, z), rayon, intensité */
+  uSweep: { value: new THREE.Vector4(0, 0, 0, 0) },
   uIce: { value: new THREE.Color('#a8d8ff') },
   uAccent: { value: new THREE.Color('#0066ff') },
 };
@@ -39,6 +41,10 @@ export const HAZE = /* glsl */ `
 #endif
   // Un seul pixel invalide, étalé par le halo, suffirait à noircir toute l'image
   gl_FragColor = clamp(gl_FragColor, 0., 200.);`;
+/** L'onde : un front net, une traîne douce derrière lui. */
+export const SWEEP = /* glsl */ `
+uniform vec4 uSweep;
+float sweep(vec3 p){ float d = distance(p.xz, uSweep.xy) - uSweep.z; return uSweep.w * (d > 0. ? exp(-d * d * 6.) : exp(d * .55)); }`;
 /** Ce qui frôle l'objectif se dissout au lieu d'être coupé net. */
 export const NEAR_FADE = /* glsl */ `
 if (vViewPosition.z < 2.2 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) > smoothstep(.5, 2.2, vViewPosition.z)) discard;`;
@@ -107,7 +113,7 @@ else if (pat == 10) { albedo = texture2D(uPrint, vPrint).rgb; }
 diffuseColor.rgb = albedo;`;
 
 const pars = `#include <common>\nvarying vec3 vObj, vObjN, vW3; varying vec4 vCol, vSurf; varying vec2 vPrint; varying float vAlive, vSeed;
-uniform sampler2D uPrint; uniform float uLed, uTime, uGlow, uFocusR; uniform vec3 uIce, uAccent; uniform vec4 uFocus, uCarrier;\n${NOISE}${BUMP}${HAZE_PARS}`;
+uniform sampler2D uPrint; uniform float uLed, uTime, uGlow, uFocusR; uniform vec3 uIce, uAccent; uniform vec4 uFocus, uCarrier;\n${NOISE}${BUMP}${HAZE_PARS}${SWEEP}`;
 
 function vertex(shader: THREE.WebGLProgramParametersWithUniforms) {
   shader.vertexShader = shader.vertexShader
@@ -140,7 +146,8 @@ export function createHardware(u: HardwareUniforms) {
         float pick = uFocus.w * (1. - smoothstep(uFocusR * .45, uFocusR, distance(vW3, uFocus.xyz)));
         float edgeF = pow(max(0., 1. - abs(dot(normalize(vViewPosition), normal))), 2.);
         totalEmissiveRadiance += pick * (uAccent * (.10 + .5 * edgeF) + uIce * .12 * edgeF);
-        vec3 cd = vW3 - uCarrier.xyz; totalEmissiveRadiance += uCarrier.w * exp(-dot(cd, cd) * .12) * mix(uAccent, uIce, .4) * (.12 + albedo);`)
+        vec3 cd = vW3 - uCarrier.xyz; totalEmissiveRadiance += uCarrier.w * exp(-dot(cd, cd) * .12) * mix(uAccent, uIce, .4) * (.12 + albedo);
+        if (uSweep.w > 0.) totalEmissiveRadiance += sweep(vW3) * (uAccent * .2 + uIce * 1.3 * edgeF);`)
       .replace('#include <fog_fragment>', HAZE);
   };
   m.customProgramCacheKey = () => 'hardware';

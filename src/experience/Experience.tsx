@@ -21,6 +21,8 @@ import { Swarm } from './swarm/Swarm';
 import { Volumes } from './Volumes';
 
 const still = new URLSearchParams(location.search).has('still');
+/** Mouvement réduit demandé, mais film choisi quand même : la caméra ne respire plus et ne suit plus le pointeur. */
+const calm = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Où le film va commencer : les décors de cet endroit se construisent d'abord. */
 const startingPoint = () => state.p || Number(new URLSearchParams(location.search).get('p')) || landing(location.hash.slice(1)) || 0;
@@ -31,7 +33,7 @@ function CameraRig() {
   const offset = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
-    if (still || !matchMedia('(pointer: fine)').matches) return;
+    if (calm || !matchMedia('(pointer: fine)').matches) return;
     const move = (e: PointerEvent) => { pointer.current.tx = (e.clientX / innerWidth) * 2 - 1; pointer.current.ty = (e.clientY / innerHeight) * 2 - 1; };
     window.addEventListener('pointermove', move, { passive: true });
     return () => window.removeEventListener('pointermove', move);
@@ -46,7 +48,7 @@ function CameraRig() {
     cam.position.set(...pose.pos); look.set(...pose.look);
     // Les initiales finales ne se lisent que d'un seul point : la caméra s'y tient
     const free = 1 - THREE.MathUtils.smoothstep(state.p, 97.4, 99.4) * 0.86, reach = Math.min(1.3, cam.position.distanceTo(look) * 0.018) * free;
-    const t = still ? 0 : clock.elapsedTime;
+    const t = calm ? 0 : clock.elapsedTime;
     // Respiration de la caméra et parallaxe du pointeur
     offset.set(m.x * reach + Math.sin(t * 0.21) * reach * 0.22, -m.y * reach * 0.6 + Math.cos(t * 0.17) * reach * 0.16, 0).applyQuaternion(cam.quaternion);
     cam.position.add(offset);
@@ -57,7 +59,7 @@ function CameraRig() {
     cam.fov = (Math.atan(half * Math.max(1, Math.min(2.05, need / aspect))) * 360) / Math.PI;
     if (portrait) {
       // Téléphones courts : le bloc de contact occupe presque tout l'écran, les initiales se rangent au-dessus du titre
-      const z = 1 + (aspect > 0.5 && aspect < 0.7 ? 0.42 * THREE.MathUtils.smoothstep(state.p, 94, 98.5) : 0);
+      const z = 1 + (size.width < 600 && aspect > 0.5 && aspect < 0.7 ? 0.42 * THREE.MathUtils.smoothstep(state.p, 94, 98.5) : 0);
       cam.setViewOffset(size.width, size.height, (size.width * (1 - z)) / 2, size.height * (0.15 + (z - 1) * 0.06), size.width * z, size.height * z);
     }
     else if (cam.view) cam.clearViewOffset();
@@ -185,7 +187,8 @@ export default function Experience({ onReady, onFail }: { onReady: () => void; o
         // Changer de résolution coûte une image longue : on ne le fait que si la machine peine durablement
         // Une baisse n'est pas définitive : quand la machine retrouve 58 images par seconde, la résolution remonte, jusqu'à sa valeur de départ
         bounds={() => [48, 58]}
-        onDecline={() => setDpr((d) => Math.max(0.65, d - 0.15))}
+        // Pendant l'ouverture, les images longues viennent du chargement, pas de la machine
+        onDecline={() => state.intro === 1 && setDpr((d) => Math.max(0.65, d - 0.15))}
         onIncline={() => setDpr((d) => Math.min(start, d + 0.15))}
       />
       <CameraRig />

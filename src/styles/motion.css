@@ -1,0 +1,60 @@
+/* Le mouvement hors défilement : ce qui s'anime quand on s'arrête, ouvre ou survole.
+   Règle : un mouvement montre un trajet ou un ordre de lecture. Rien ne bouge si le mouvement réduit est demandé. */
+
+/* Accueil : l'invitation à défiler. Elle s'efface au premier geste. */
+.cue { display: none; }
+@media (min-width: 900px) and (min-height: 700px) {
+  .film .cue { position: absolute; left: 50%; bottom: 0; display: grid; justify-items: center; gap: 12px; padding: 12px 12px 0; font-size: 0.86rem; font-weight: 500; color: var(--dim); opacity: calc(1 - var(--out) * 4); transform: translateX(-50%); transition: color 0.3s; }
+  .film .cue:hover { color: var(--ink); }
+  .cue::after { content: ''; width: 1px; height: 44px; background: linear-gradient(var(--glacier), var(--glacier)) 0 0 / 100% 0 no-repeat var(--hair); }
+}
+
+@media (prefers-reduced-motion: reduce) { .film :is(.name > span > span, .hero__row > div, [data-beat='hero'] .actions) { animation: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film .cue::after { animation: fall 2.6s var(--ease) 1.8s infinite; }
+  @keyframes fall { 0% { background-size: 100% 0; background-position: 0 0; } 45% { background-size: 100% 100%; background-position: 0 0; } 46% { background-size: 100% 100%; background-position: 0 100%; } 90%, 100% { background-size: 100% 0; background-position: 0 100%; } }
+
+  /* Panneaux : ils entrent et ressortent par le même côté, puis le contenu se pose dans l'ordre de lecture. */
+  .study { transition: overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+  .study::backdrop { opacity: 0; transition: opacity 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+  .study[open]::backdrop { opacity: 1; }
+  .study__in { transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.5, 0, 0.75, 0); }
+  .study[open] .study__in { transform: none; transition: transform 0.55s var(--ease); }
+  @starting-style {
+    .study[open]::backdrop { opacity: 0; }
+    .study[open] .study__in { transform: translateX(100%); }
+  }
+  .study[open] .study__in > :not(.study__head) { animation: settle 0.7s var(--ease) 0.2s backwards; }
+  .study[open] .study__in > :nth-child(2) { animation-delay: 0.08s; }
+  .study[open] .study__in > :nth-child(3) { animation-delay: 0.14s; }
+
+  /* Schéma d'architecture : la ligne se trace de nœud en nœud, puis une demande la parcourt en boucle. */
+  .study .flow li { --at: calc(1.5s + var(--i) * 0.5s); border-color: transparent; }
+  .study .flow li::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, #fff, transparent) -80px 0 / 80px 100% no-repeat var(--electric); transform-origin: 0 0; animation: draw 0.2s linear calc(0.45s + var(--i) * 0.2s) backwards, request 4.4s linear var(--at) infinite; }
+  .study .flow li:last-child::after { display: none; }
+  .study .flow li::before { z-index: 1; animation: settle-node 0.4s var(--ease) calc(0.4s + var(--i) * 0.2s) backwards, arrive 4.4s ease-out var(--at) infinite; }
+  @keyframes draw { from { transform: scale(0, 1); } }
+  @keyframes request { 0% { background-position: -80px 0; } 12%, 100% { background-position: calc(100% + 80px) 0; } }
+  @keyframes settle-node { from { transform: scale(0); } }
+  @keyframes arrive { 0% { background: var(--glacier); box-shadow: 0 0 0 5px rgb(0 102 255 / 0.5); } 16%, 100% { background: var(--electric); box-shadow: 0 0 0 0 rgb(0 102 255 / 0); } }
+
+  /* Menu : les chapitres se lèvent derrière leur cache, comme les titres du film. */
+  .menu__chapters li { overflow-y: clip; overflow-clip-margin: 0.1em; }
+  .menu[open] .menu__chapters a { animation: rise-in 0.8s var(--ease) calc(0.05s + var(--i) * 0.045s) backwards; }
+  @keyframes rise-in { from { transform: translateY(125%); } }
+  .menu[open] .menu__side > * { animation: settle 0.8s var(--ease) 0.3s backwards; }
+  .menu[open] .menu__side > :nth-child(2) { animation-delay: 0.36s; }
+  .menu[open] .menu__side > :nth-child(3) { animation-delay: 0.42s; }
+  .menu[open] .menu__side > :nth-child(4) { animation-delay: 0.48s; }
+
+  /* Boutons : l'icône part dans la direction qu'elle montre. */
+  .btn[target]:hover svg { transform: translate(2px, -2px); }
+  .btn:hover .icon-plus { transform: rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  .study .flow li::after { left: -1px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(transparent, #fff, transparent) 0 -60px / 100% 60px no-repeat var(--electric); animation-name: draw-down, request-down; }
+  @keyframes draw-down { from { transform: scale(1, 0); } }
+  @keyframes request-down { 0% { background-position: 0 -60px; } 12%, 100% { background-position: 0 calc(100% + 60px); } }
+}

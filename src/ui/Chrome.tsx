@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { contact, credits, domains, projects, source } from '../content/portfolio';
 import { CHAPTERS } from '../experience/chapters';
 import { CvButton } from './Cv';
@@ -35,7 +35,7 @@ export function Header() {
         <div className="menu__in">
           <button type="button" className="menu__close" onClick={close}>Fermer <Close /></button>
           <ol className="menu__chapters">
-            {CHAPTERS.map((c) => <li key={c.id}><a href={`#${c.id}`} onClick={travel(c.id, close)}><i>{c.n}</i>{c.label}</a></li>)}
+            {CHAPTERS.map((c, i) => <li key={c.id} style={{ '--i': i } as CSSProperties}><a href={`#${c.id}`} onClick={travel(c.id, close)}><i>{c.n}</i>{c.label}</a></li>)}
           </ol>
           <div className="menu__side">
             <div>

@@ -5,6 +5,7 @@ import '@fontsource-variable/geist';
 import '@fontsource/ibm-plex-mono/400.css';
 import './styles/base.css';
 import './styles/film.css';
+import './styles/motion.css';
 import './styles/document.css';
 
 const root = document.getElementById('root')!;

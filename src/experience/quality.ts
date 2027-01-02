@@ -20,7 +20,7 @@ export const TIERS: Record<Quality['tier'], Quality> = {
   high: { tier: 'high', blocks: 3060, density: 1, fine: true, dpr: 1.75, pixels: 5.2, bevel: true, shadows: 2048, ao: true, dof: true, mirror: true, msaa: 4 },
   // Sans ombres de contact : elles coûtaient plus cher que la pleine résolution, et l'image étirée crénelait le relief
   mid: { tier: 'mid', blocks: 3060, density: 0.85, fine: true, dpr: 1.5, pixels: 4.1, bevel: true, shadows: 1024, ao: false, dof: false, mirror: true, msaa: 2 },
-  low: { tier: 'low', blocks: 3040, density: 0.62, fine: false, dpr: 1.5, pixels: 1.3, bevel: false, shadows: 0, ao: false, dof: false, mirror: false, msaa: 2 },
+  low: { tier: 'low', blocks: 3040, density: 0.62, fine: false, dpr: 2, pixels: 1.3, bevel: false, shadows: 0, ao: false, dof: false, mirror: false, msaa: 2 },
 };
 
 export const pixelRatio = (q: Quality, w: number, h: number) => Math.max(0.65, Math.min(devicePixelRatio, q.dpr, Math.sqrt((q.pixels * 1e6) / (w * h))));

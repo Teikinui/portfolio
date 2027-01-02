@@ -40,7 +40,7 @@ Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fum�
 - **Geist Variable** : titres (620 à 680, interlettrage de -0,035 à -0,06 em) et texte.
 - **IBM Plex Mono 400** : dates et technologies, rien d'autre.
 - Le corps du nom vaut 12,8 % de la largeur d'écran (15,4 % en V1).
-- Aucun surtitre au-dessus d'un titre.
+- Aucun surtitre au-dessus d'un titre, sauf la date d'une étape du parcours.
 
 ## Composition
 
@@ -55,8 +55,12 @@ Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fum�
 - Lignes révélées derrière un cache, calées sur le défilement et non sur une durée.
 - Navigation : trajet réel jusqu'à deux écrans environ, au-delà un fondu enchaîné vers la scène d'arrivée, caméra en mouvement. Environ 1,3 s dans tous les cas.
 - Étude de cas et « En bref » : même panneau latéral, le film garde sa place et s'arrête.
-- Schémas d'architecture : une ligne, des nœuds carrés, jamais de boîtes. Verticaux sur téléphone.
-- Mouvement réduit demandé : la page devient le document illustré.
+- Schémas d'architecture : une ligne, des nœuds carrés, jamais de boîtes. Verticaux sur téléphone. Dans le film, la ligne se trace de nœud en nœud, puis une demande la parcourt en boucle.
+- À l'arrêt, un seul temps fort : sur l'accueil, toutes les 8 s, une onde de lumière part de Papeete et parcourt l'île.
+- Panneaux et menu : ils entrent en 0,55 s au plus et ressortent plus vite. Le texte est lisible avant la fin du mouvement.
+- Un mouvement montre un trajet ou un ordre de lecture, sinon il n'a pas sa place. Les animations hors défilement sont dans `src/styles/motion.css`.
+- Téléphone : un filet en haut de l'écran indique la progression.
+- Mouvement réduit demandé : la page devient le document illustré. Si le film est choisi quand même, la respiration de la caméra, l'onde et les animations d'interface s'arrêtent ; restent le défilement et la lumière qui court dans les lignes.
 
 ## À ne pas faire
 

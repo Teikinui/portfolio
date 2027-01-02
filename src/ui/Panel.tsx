@@ -25,7 +25,7 @@ export function Panel({ id, kind, title, children }: { id: string; kind: string;
     <dialog ref={ref} id={id} className="study" aria-labelledby={`${id}-title`} data-lenis-prevent onClick={(e) => { if (e.target === ref.current) closePanel(id); }}>
       <div className="study__in">
         <header className="study__head">
-          <div><p className="tech">{kind}</p><h2 id={`${id}-title`}>{title}</h2></div>
+          <div><h2 id={`${id}-title`}>{title}</h2><p className="tech">{kind}</p></div>
           <button type="button" className="study__close" onClick={() => closePanel(id)}>Fermer <Close /></button>
         </header>
         {children}

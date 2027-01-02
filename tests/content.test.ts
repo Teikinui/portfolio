@@ -56,6 +56,9 @@ describe('contenu', () => {
     for (const s of skills) expect(anchorOf(s.id), s.name).toBeDefined();
     processes.items.forEach((_, i) => expect(anchorOf(`process.${i}`)).toBeDefined());
   });
+  it('une étude de cas ouverte reçoit la molette et le clic, même dans un temps du film où le pointeur est coupé', () => {
+    expect(readFileSync('src/styles/film.css', 'utf8')).toMatch(/\.film \.study\[open\] \{[^}]*pointer-events: auto/);
+  });
   it('chaque moment du film a une ancre unique dans la page', () => {
     const ids = new Set([...BEAT_IDS, ...CHAPTERS.map((c) => c.id)]);
     for (const id of ids) expect(html.match(new RegExp(` id="${id}"`, 'g')), id).toHaveLength(1);

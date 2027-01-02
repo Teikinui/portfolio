@@ -2,12 +2,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { at } from './chapters';
 import { pose, state } from './director';
+import { PAPEETE, toHome } from './island';
 import { LOOK } from './kit/hardware';
 import type { Quality } from './quality';
 import { bakeStudio } from './studio';
 
 const color = new THREE.Color(), light = new THREE.Vector3();
+/** L'onde de l'accueil : toutes les 8 s, un signal part de Papeete et parcourt l'île. Absente si le mouvement réduit est demandé, et des images fixes. */
+const port = toHome(PAPEETE.x, 0, PAPEETE.z), SWEEP = { every: 8, lasts: 5.5, reach: 40 };
+const calm = () => new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Atmosphere({ quality }: { quality: Quality }) {
   const key = useRef<THREE.DirectionalLight>(null);
@@ -72,6 +77,8 @@ export function Atmosphere({ quality }: { quality: Quality }) {
     return { mesh, uniforms };
   }, []);
 
+  const waves = useMemo(() => !calm(), []), opened = useRef(0);
+
   useFrame(({ scene, camera, size, clock }) => {
     const { uHorizon, uZenith, uGlow, uGlowAt, uAspect } = sky.uniforms;
     uHorizon.value.set(state.horizon); uZenith.value.set(state.zenith); uGlow.value.set(state.glow);
@@ -84,8 +91,11 @@ export function Atmosphere({ quality }: { quality: Quality }) {
     LOOK.uTime.value = clock.elapsedTime; LOOK.uLed.value = state.led;
     LOOK.uFocus.value.set(state.focus.x, state.focus.y, state.focus.z, state.focusOn); LOOK.uFocusR.value = state.focusR;
     LOOK.uCarrier.value.set(state.carrier.x, state.carrier.y, state.carrier.z, state.carrierOn);
-    const at = light.project(camera), front = at.z < 1 ? 1 : 0;
-    uGlowAt.value.set(THREE.MathUtils.clamp(at.x, -1.6, 1.6) * front, THREE.MathUtils.clamp(at.y, -1, 1) * front, state.glowSize, state.glowOn);
+    if (state.intro < 1) opened.current = clock.elapsedTime;
+    const home = waves && state.intro === 1 && state.p < at('school', -0.5), u = home ? ((clock.elapsedTime - opened.current) % SWEEP.every) / SWEEP.lasts : 1;
+    LOOK.uSweep.value.set(port[0], port[2], u * SWEEP.reach, u < 1 ? Math.min(1, u * 8) * (1 - u * u) : 0);
+    const spot = light.project(camera), front = spot.z < 1 ? 1 : 0;
+    uGlowAt.value.set(THREE.MathUtils.clamp(spot.x, -1.6, 1.6) * front, THREE.MathUtils.clamp(spot.y, -1, 1) * front, state.glowSize, state.glowOn);
 
     const fog = (scene.fog ??= new THREE.FogExp2(0x000000, 0.01)) as THREE.FogExp2;
     fog.color.set(state.horizon); fog.density = state.fog * (size.width / size.height < 0.9 ? 0.64 : 1);

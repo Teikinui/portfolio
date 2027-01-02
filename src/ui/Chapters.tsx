@@ -35,6 +35,7 @@ export function Identity() {
           <a className="link" href="#journey" onClick={travel('journey')}>Mon parcours</a>
           <a className="link" href="#contact" onClick={travel('contact')}>Me contacter</a>
         </div>
+        <a className="cue" data-film-only href="#epitech" onClick={travel('epitech')}>Défiler</a>
       </Beat>
     </section>
   );

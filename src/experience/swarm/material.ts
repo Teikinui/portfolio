@@ -1,6 +1,6 @@
 /** Matière instanciée : N pièces chanfreinées qui passent d'une formation à l'autre dans le vertex shader. */
 import * as THREE from 'three';
-import { BUMP, HAZE, HAZE_PARS, LOOK, NEAR_FADE, NOISE } from '../kit/hardware';
+import { BUMP, HAZE, HAZE_PARS, LOOK, NEAR_FADE, NOISE, SWEEP } from '../kit/hardware';
 
 type SwarmUniforms = ReturnType<typeof swarmUniforms>;
 export function swarmUniforms(texture: THREE.DataTexture, rows: number) {
@@ -76,7 +76,7 @@ void swarm(out vec3 P, out vec3 N, vec3 n0){
 const FRAGMENT = /* glsl */ `
 uniform float uLed, uTime; uniform vec3 uAccent, uIce; uniform vec4 uCarrier;
 varying vec3 vLocal, vHalf, vFace, vW3; varying vec4 vMat; varying float vSeed, vNear;
-${NOISE}${BUMP}${HAZE_PARS}`;
+${NOISE}${BUMP}${HAZE_PARS}${SWEEP}`;
 
 /** Une face usinée : nuance, brossage dans le sens de la longueur, filet périphérique sur les grandes pièces. */
 const SURFACE = /* glsl */ `
@@ -118,7 +118,7 @@ export function createSwarmMaterial(uniforms: SwarmUniforms, mirrorY?: { value: 
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vMat.w + .04 + streak * .16 + cloud * .12 + cut * .3, .1, 1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(1. - .3 * (1. - tone), 0., max(ceramic, blue * .9));')
       .replace('#include <emissivemap_fragment>', `
-        totalEmissiveRadiance += mix(uIce, vec3(1.), .25) * max(0., vMat.y - 1.) * 1.3 * uLed;
+        totalEmissiveRadiance += mix(uIce, vec3(1.), .25) * max(0., vMat.y - 1.) * 1.3 * uLed * (1. + 1.6 * sweep(vW3));
         // Une diode par pièce équipée, discrète et nette
         float on = step(.001, vMat.y) * step(vMat.y, 1.) * step(.05, sh) * flatFace;
         float r = min(.024, sh * .2); vec2 q = abs(vec2(along, across) - vec2(la - .2, 0.));

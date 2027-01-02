@@ -1,14 +1,16 @@
+import type { CSSProperties } from 'react';
 import type { CaseStudy } from '../content/portfolio';
 import { useFilm } from './film';
 import { ArrowOut, Plus } from './icons';
 import { openPanel, Panel } from './Panel';
 
 function Body({ p }: { p: CaseStudy }) {
+  const film = useFilm();
   return (
     <>
-      <ol className="flow" aria-label="Schéma d’architecture">{p.flow.map((f) => <li key={f.name}><strong>{f.name}</strong><span>{f.role}</span></li>)}</ol>
+      <ol className="flow" aria-label="Schéma d’architecture">{p.flow.map((f, i) => <li key={f.name} style={{ '--i': i } as CSSProperties}><strong>{f.name}</strong><span>{f.role}</span></li>)}</ol>
       <dl className="study__list">{p.study.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.text}</dd></div>)}
-        <div><dt>Technologies</dt><dd className="tech">{p.tech.join(', ')}</dd></div>
+        {film && <div><dt>Technologies</dt><dd className="tech">{p.tech.join(', ')}</dd></div>}
       </dl>
       {p.id === 'jobboard' && (
         <div className="study__shots">
