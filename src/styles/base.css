@@ -83,13 +83,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #07090d; color: var(--polar); --ink: var(--polar); --paper: var(--carbon); --dim: #b3bac3; --hair: rgb(243 245 247 / 0.22); --accent: var(--glacier); opacity: 0; transition: opacity 0.35s var(--ease); overflow-y: auto; scroll-padding-top: 76px; }
 /* Sans `overlay`, un dialogue qui se ferme quitte le premier plan avant d'avoir fini : on le ferme alors d'un coup. */
 @supports (overlay: auto) { .menu { transition: opacity 0.35s var(--ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete; } }
-.menu[open] { opacity: 1; }
+.menu[open] { display: grid; opacity: 1; }
 @starting-style { .menu[open] { opacity: 0; } }
 .menu::backdrop { background: transparent; }
-.menu__in { min-height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 6vw; align-items: end; padding: calc(var(--my) * 3.4) var(--mx) calc(var(--my) * 1.6); }
-/* Reste à portée quand le menu défile ; le fond cache ce qui passe dessous. */
+.menu__in { grid-area: 1 / 1; min-height: 100%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 6vw; align-items: end; padding: calc(var(--my) * 3.4) var(--mx) calc(var(--my) * 1.6); }
+/* « Fermer » reste à portée quand le menu défile. La bande cache ce qui passe dessous et arrête le doigt : elle appartient au menu, donc elle le fait défiler, et un appui le ferme. */
+.menu { grid-template: minmax(max-content, 1fr) / 100%; }
+.menu::before { content: ''; grid-area: 1 / 1; align-self: start; position: sticky; z-index: 1; top: 0; height: calc(var(--my) * 3.4); background: linear-gradient(#07090d 80%, transparent); }
 .menu__close { position: fixed; z-index: 1; top: var(--my); right: var(--mx); display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; font-size: 0.94rem; }
-.menu__close::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: calc(var(--my) * 3.4); background: linear-gradient(#07090d 80%, transparent); pointer-events: none; }
 .menu__chapters { font-size: min(6.6vw, 10svh); font-weight: 640; letter-spacing: -0.05em; line-height: 1.02; }
 .menu__chapters a { display: flex; align-items: baseline; gap: 0.32em; transition: color 0.3s, transform 0.6s var(--ease); }
 .menu__chapters a:hover, .menu__chapters a:focus-visible { color: var(--glacier); transform: translateX(0.14em); }
