@@ -44,11 +44,11 @@ export function App() {
         </div>
       )}
       <Header />
-      <Rail />
       <Brief />
       <main style={{ '--film-wide': FILM_LENGTH.desktop, '--film-tall': FILM_LENGTH.mobile } as CSSProperties}>
         <Identity /><Epitech /><Expertise /><Projects /><Certifications /><Journey /><Contact />
       </main>
+      <Rail />
     </FilmContext>
   );
 }

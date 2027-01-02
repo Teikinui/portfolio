@@ -69,15 +69,15 @@ export function Header() {
 
 export function Rail() {
   return (
-    <nav className="rail" aria-label="Progression dans l’expérience">
-      <ol>
+    <div className="rail">
+      <nav aria-label="Progression dans l’expérience"><ol>
         {CHAPTERS.map((c) => (
           <li key={c.id} style={{ flexGrow: c.to - c.from }}>
             <a href={`#${c.id}`} data-chapter={c.id} onClick={travel(c.id)}><span><i>{c.n}</i> {c.label}</span></a>
           </li>
         ))}
-      </ol>
+      </ol></nav>
       <div className="rail__bar" aria-hidden="true" />
-    </nav>
+    </div>
   );
 }

@@ -180,7 +180,7 @@
 .study__in { position: absolute; inset: 0 0 0 auto; width: min(100%, 760px); overflow-y: auto; overscroll-behavior: contain; padding: 0 clamp(20px, 4vw, 56px) 48px; background: #0a0d12; }
 /* Les études de cas vivent dans un temps du film, où le pointeur est coupé : sans cela, ni molette ni clic sur le fond. */
 .film .study[open] { pointer-events: auto; }
-.study__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: clamp(18px, 3.4vw, 40px) 0 16px; background: linear-gradient(#0a0d12 82%, transparent); }
+.study__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: clamp(18px, 3.4vw, 40px) 0 16px; background: linear-gradient(#0a0d12 calc(100% - 12px), transparent); }
 .study__head h2 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); font-weight: 640; letter-spacing: -0.042em; line-height: 1; }
 .study__close { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; flex: none; }
 .study .lead { margin-top: 4px; }
@@ -210,7 +210,8 @@
 
 /* Progression */
 .rail { position: fixed; z-index: 25; right: calc(var(--mx) - 6px); top: 50%; height: min(52svh, 460px); transform: translateY(-50%); color: var(--ink); transition: color 0.35s; }
-.rail ol { height: 100%; display: flex; flex-direction: column; }
+.rail nav, .rail ol { height: 100%; }
+.rail ol { display: flex; flex-direction: column; }
 .rail li { min-height: 24px; }
 .rail a { display: flex; justify-content: flex-end; height: 100%; min-width: 30px; padding-right: 14px; font-size: 0.86rem; font-weight: 500; }
 .rail a span { height: 24px; line-height: 24px; white-space: nowrap; padding: 0 10px; color: transparent; transition: color 0.3s, background-color 0.3s; }
@@ -235,6 +236,9 @@
   .film .route { min-height: 17.4rem; }
   .phrase { margin-top: 0.9em; }
 }
+
+/* Portable court : les deux listes les plus longues passeraient sous l'en-tête. */
+@media (min-width: 900px) and (max-height: 700px) { .film :is(.tech--systems, .tech--ai) .phrase { display: none; } }
 
 /* Portrait : la scène en haut, le texte en bas. */
 @media (max-width: 899px) {
@@ -304,9 +308,9 @@
   .film .beat[data-beat='process'] .beat__stage::before { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 94%, transparent) 40%, color-mix(in srgb, var(--paper) 80%, transparent) 72%, transparent 88%); }
   /* Le film est long : un filet en haut de l'écran dit où l'on en est. */
   .film .rail { inset: 0 0 auto; height: 2px; transform: none; pointer-events: none; }
-  .rail ol { display: none; }
+  .rail nav { display: none; }
   .rail__bar { inset: 0; width: auto; background: none; }
-  .rail__bar::after { inset: 0; width: 100%; transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
+  .rail__bar::after { inset: 0; width: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
 }
 /* Tablette en portrait : il y a la place de respirer. */
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 800px) {

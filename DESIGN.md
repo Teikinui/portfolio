@@ -60,7 +60,7 @@ Métal brossé, sablé, tourné ou perforé, circuit imprimé gravé, verre fum�
 - Panneaux et menu : ils entrent en 0,55 s au plus et ressortent plus vite. Le texte est lisible avant la fin du mouvement.
 - Un mouvement montre un trajet ou un ordre de lecture, sinon il n'a pas sa place. Les animations hors défilement sont dans `src/styles/motion.css`.
 - Téléphone : un filet en haut de l'écran indique la progression.
-- Mouvement réduit demandé : la page devient le document illustré. Si le film est choisi quand même, la respiration de la caméra, l'onde et les animations d'interface s'arrêtent ; restent le défilement et la lumière qui court dans les lignes.
+- Mouvement réduit demandé : la page devient le document illustré. Si le film est choisi quand même, la respiration de la caméra, l'onde, l'ouverture et les animations d'interface s'arrêtent ; restent le défilement, le fondu du menu et la lumière qui court dans les lignes.
 
 ## À ne pas faire
 

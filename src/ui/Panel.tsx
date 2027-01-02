@@ -5,7 +5,7 @@ import { Close } from './icons';
 /** Ouvre un panneau de lecture depuis n'importe où ; le film attend derrière. */
 export const openPanel = (id: string) => {
   const d = document.getElementById(id) as HTMLDialogElement | null;
-  if (d && !d.open) { d.showModal(); hold(true); }
+  if (d && !d.open) { d.showModal(); d.firstElementChild!.scrollTop = 0; hold(true); }
 };
 export const closePanel = (id: string) => (document.getElementById(id) as HTMLDialogElement | null)?.close();
 

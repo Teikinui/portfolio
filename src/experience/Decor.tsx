@@ -72,9 +72,10 @@ export function Decor({ quality, atelier }: { quality: Quality; atelier: Atelier
 
   useFrame(({ clock }) => {
     const p = state.p;
-    // Une pièce livrée est montée tout de suite si sa scène approche, sinon une seule par image
+    // Une pièce livrée est montée tout de suite si sa scène approche, sinon une seule par image.
+    // L'ouverture attend une première pièce : là où aucun décor n'est proche (Job Board), la première livrée fait l'affaire.
     let budget = 1;
-    for (const id of atelier.models.keys()) { const { range, again } = STAGE[id], near = [range, again].some((r) => r && p > r[0] - 4 && p < r[1] + 1); if (near || (budget > 0 && state.warm === 0)) { mount(id); if (!near) budget--; } }
+    for (const id of atelier.models.keys()) { const { range, again } = STAGE[id], near = [range, again].some((r) => r && p > r[0] - 4 && p < r[1] + 1); if (near || (budget > 0 && (state.warm === 0 || !rig.live.size))) { mount(id); if (!near) budget--; } }
     for (const l of rig.live.values()) {
       const { cue } = l, on = state.warm === 1 || (!state.warm && [cue.range, cue.again].some((r) => r && p >= r[0] && p <= r[1]));
       l.root.visible = on;

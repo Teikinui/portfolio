@@ -92,8 +92,9 @@ export function Atmosphere({ quality }: { quality: Quality }) {
     LOOK.uFocus.value.set(state.focus.x, state.focus.y, state.focus.z, state.focusOn); LOOK.uFocusR.value = state.focusR;
     LOOK.uCarrier.value.set(state.carrier.x, state.carrier.y, state.carrier.z, state.carrierOn);
     if (state.intro < 1) opened.current = clock.elapsedTime;
-    const home = waves && state.intro === 1 && state.p < at('school', -0.5), u = home ? ((clock.elapsedTime - opened.current) % SWEEP.every) / SWEEP.lasts : 1;
-    LOOK.uSweep.value.set(port[0], port[2], u * SWEEP.reach, u < 1 ? Math.min(1, u * 8) * (1 - u * u) : 0);
+    // L'onde s'éteint avec le défilement, sans coupure
+    const home = waves && state.intro === 1 ? 1 - THREE.MathUtils.smoothstep(state.p, 0.3, at('school', -0.5)) : 0, u = home ? ((clock.elapsedTime - opened.current) % SWEEP.every) / SWEEP.lasts : 1;
+    LOOK.uSweep.value.set(port[0], port[2], u * SWEEP.reach, u < 1 ? home * Math.min(1, u * 8) * (1 - u * u) : 0);
     const spot = light.project(camera), front = spot.z < 1 ? 1 : 0;
     uGlowAt.value.set(THREE.MathUtils.clamp(spot.x, -1.6, 1.6) * front, THREE.MathUtils.clamp(spot.y, -1, 1) * front, state.glowSize, state.glowOn);
 

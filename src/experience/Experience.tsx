@@ -156,7 +156,7 @@ function Opening({ ready, onReady }: { ready: () => boolean; onReady: () => void
     if (++frames.current === 3) state.warm = 0;
     if (frames.current !== 5) return;
     onReady();
-    if (still) state.intro = 1;
+    if (calm) state.intro = 1;
     else gsap.to(state, { intro: 1, duration: 3.2, ease: 'power2.out' });
   });
   // Le rendu a lieu à la priorité 1 : les pièces entrent juste avant et ressortent juste après
